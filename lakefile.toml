@@ -1,6 +1,6 @@
 name = "subset-pairs"
 version = "0.1.0"
-defaultTargets = ["SubsetPairs", "TensorMatching", "PointStabilizer", "Icosahedral", "TraceGap"]
+defaultTargets = ["SubsetPairs", "TensorMatching", "PointStabilizer", "Icosahedral", "TraceGap", "ClassTower", "DelayedMismatch"]
 
 [[lean_lib]]
 name = "SubsetPairs"
@@ -16,3 +16,9 @@ name = "Icosahedral"
 
 [[lean_lib]]
 name = "TraceGap"
+
+[[lean_lib]]
+name = "ClassTower"
+
+[[lean_lib]]
+name = "DelayedMismatch"

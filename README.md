@@ -4,6 +4,20 @@ Under finite-image Artin reciprocity, there are infinitely many imaginary quadra
 
 The construction can force agreement above any specified finite set of rational primes. Taking products gives $2^r$ cuspidal representations of rank $14^r$ over a CM field. The exact matching density of two of them depends only on the Hamming distance between their labels. One trace, taken at the **140th power** of Frobenius, detects equality of the full polynomial throughout this family.
 
+## Two ways to hide a local difference
+
+**Keep the field fixed and increase the rank.** Given a finite set $S$ of rational primes and $b\ge\max(64,6+4\#S)$, one imaginary quadratic field works for every $n=2^a$, $a\ge1$. At rank $14n$ there are at least $2^{(b-1)n}$ pairs, all inequivalent up to twist. Every pair has the **same** Euler matching set of density $7/9$, including every place over $S$. Yet the ordinary traces of the entire family agree on a set of density at least $1-13/(28n)$. On one density-one set of places they even vanish eventually as the rank grows. The argument combines a tower with prescribed splitting, ray class constraints and induction. See [the proof over a fixed field](ClassTower.md) and [the Lean file](ClassTower.lean).
+
+**Keep the rank fixed and increase the discriminant.** For each fixed $0<\delta<1/6$ and $0<\beta<3/(16\log 2)$, every sufficiently large $X$ gives at least $X^\delta$ distinct imaginary quadratic fields of absolute discriminant at most $X$. Each supports a rank-14 pair with matching density $7/9$ and full agreement at every place above every rational prime
+
+$$
+p\le\beta\log X\,\log\log\log X.
+$$
+
+The proof counts all the allowed residue patterns, then bounds collisions of quadratic fields. It gives a relative asymptotic for the fields in this construction. See [the proof of the lower bound for the first mismatch](DelayedMismatch.md) and [the Lean file](DelayedMismatch.lean).
+
+Both constructions give finite-image Galois representations unconditionally. Their cuspidal interpretations use the Artin hypothesis below. The papers specify which parts of each proof have been formalized.
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |
@@ -199,7 +213,7 @@ $$
 
 For $d=1$ this simplifies to $1-\frac29(13/28)^{r-1}$, a useful check.
 
-## Reproduce the finite proofs
+## Reproduce the Lean proofs
 
 With Lean 4.34.1 on the path, run the following from a checkout.
 
@@ -213,13 +227,17 @@ There are no external Lean dependencies.
 |---|---|
 | [SubsetPairs.lean](SubsetPairs.lean) | Coverage of the sorted partitions, the character tables and inner products, class weights, power checks and exact counts for both densities |
 | [TensorMatching.lean](TensorMatching.lean) | Trace factorization for all powers, the power-140 criterion and the weighted coefficient recurrence for arbitrary finite words |
+| [ClassTower.lean](ClassTower.lean) | Finite quotient argument, discriminant lifts, dimension and packing bounds, twist obstruction, coefficient congruences and power traces |
+| [DelayedMismatch.lean](DelayedMismatch.lean) | Square-class arithmetic, spacing and collision bounds, progressions and an explicit primorial bound |
 
-The passage from permutations to characters, the field construction, Chebotarev and the automorphic consequences are written arguments. The Lean project checks the finite and combinatorial steps described in the table.
+The other three modules have scope descriptions in the linked proofs above. The field constructions, Chebotarev, the analytic estimates for the longer cutoff and the automorphic consequences are written arguments. None of these seven modules imports the upstream correspondence.
 
 For background, see [Walji on matching densities](https://doi.org/10.1090/proc/12996) and [Martin and Walji on distinguishing characters](https://doi.org/10.4064/aa170120-1-5). We make no claim of priority.
 
 ## Independent checks and references
 
 Run `node verify.mjs` with Node.js 22 or newer. The [verification script](verify.mjs) enumerates actual permutations, obtains Euler polynomials by Newton's identities and checks them against the orbits on subsets. It also compares all six pairs of words on the 81 ordered conjugacy-class pairs of $A_7^2$ and checks the reductions of the two defining polynomials at 2 and 3.
+
+Run `node verify-tower.mjs` to reproduce the [explicit field](ClassTower.md#a-reproducible-instance). The [script](verify-tower.mjs) certifies the 256 auxiliary primes and checks all 321 specified discriminant valuations with exact integers. This calculation may take several minutes.
 
 See [Related work and search scope](RELATED.md) for references and limitations.

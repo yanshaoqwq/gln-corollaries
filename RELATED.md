@@ -9,7 +9,7 @@ The literature on matching densities and character comparisons includes
 
 For unramified extensions of quadratic fields, related references are Kôji Uchida’s [*Unramified extensions of quadratic number fields I*](https://doi.org/10.2748/tmj/1178242868) and [*Unramified extensions of quadratic number fields II*](https://doi.org/10.2748/tmj/1178242816).
 
-Bibliographic verification through Crossref covered titles and DOIs only. The precise overlap with the results of these papers remains unassessed.
+The initial Crossref checks covered titles and DOIs. The references give context and do not amount to a complete comparison with these papers.
 
 ## Construction and computations
 
@@ -45,8 +45,14 @@ Finite-image Artin reciprocity with cuspidality and local compatibility would gi
 
 The upstream reference is the finite-image clauses of [`constantterm/gln` at commit `9924a35`](https://github.com/constantterm/gln/commit/9924a353b78b2920c20fdf585ae0e302d6206451). [Pull request #42](https://github.com/constantterm/gln/pull/42) concerns $\mathrm{PGL}_n$ and $\mathrm{GSp}_4$.
 
+## Fixed fields and delayed disagreement
+
+[ClassTower](ClassTower.md) uses prescribed splitting in an infinite unramified tower. For the general method of adding relations to impose local behavior, see Hajir, Maire and Ramakrishna, [*Cutting towers of number fields*](https://doi.org/10.1007/s40316-021-00156-8). For a different connection between ramification bounds and large degrees of irreducible representations, see [Rouse and Thorne](https://doi.org/10.2140/pjm.2014.271.243). The point here is the simultaneous family at **each** dyadic level, with a single matching set for all the pairs and a common density-one set of eventual trace vanishing. Neither unbounded degree nor high trace matching alone is a priority claim.
+
+[DelayedMismatch](DelayedMismatch.md) gives a lower bound for the first distinguishing prime ideal while the ground field varies. [Brumley](https://arxiv.org/abs/math/0306052) studies effective multiplicity one, giving a complementary upper-bound perspective. [Fiorilli and Jouve](https://doi.org/10.1017/S1474748023000154) study the distribution of Frobenius elements and prime races. The short-sum argument uses the arithmetic van der Corput method. Compare [Wu and Xi, with an appendix by Sawin](https://doi.org/10.2140/ant.2021.15.2123) on algebraic trace functions. Here the local test comes from a family of translated septic covers. The proof keeps track of the growing number of shifts and passes from the count of good parameters to a count of distinct quadratic fields without assuming squarefree values.
+
 ## Search scope and limitations
 
 The partial GitHub search included queries such as `"7/9" "cuspidal" "A_7" extension:tex` and `"A7" "GL14" "Chebotarev" extension:md`. A text search of 25 distinct candidate files from the returned hits checked for `GL14`, `matching density`, `776887` and `two 14-dimensional`.
 
-No exact instance of this construction was identified in the inspected files. The search was limited in coverage and establishes no claim of novelty or priority.
+Further searches used GitHub code search and OpenAlex for matching densities in class field towers, prescribed Frobenius conditions, effective multiplicity one and short sums over composite moduli. We inspected selected papers and public source files, including the claims in [langlands-research](https://github.com/arhancanli/langlands-research/tree/4df044874a565374987b75231cb1a359c3b7d993/claims). We did not identify the same combined statements in the material inspected. The search was limited in coverage and establishes no claim of novelty or priority.
