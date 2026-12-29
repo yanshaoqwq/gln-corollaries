@@ -217,3 +217,9 @@ There are no external Lean dependencies.
 The passage from permutations to characters, the field construction, Chebotarev and the automorphic consequences are written arguments. The Lean project checks the finite and combinatorial steps described in the table.
 
 For background, see [Walji on matching densities](https://doi.org/10.1090/proc/12996) and [Martin and Walji on distinguishing characters](https://doi.org/10.4064/aa170120-1-5). We make no claim of priority.
+
+## Independent checks and references
+
+Run `node verify.mjs` with Node.js 22 or newer. The [verification script](verify.mjs) enumerates actual permutations, obtains Euler polynomials by Newton's identities and checks them against the orbits on subsets. It also compares all six pairs of words on the 81 ordered conjugacy-class pairs of $A_7^2$ and checks the reductions of the two defining polynomials at 2 and 3.
+
+See [Related work and search scope](RELATED.md) for references and limitations.
