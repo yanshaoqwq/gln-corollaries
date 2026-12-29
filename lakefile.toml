@@ -1,0 +1,9 @@
+name = "subset-pairs"
+version = "0.1.0"
+defaultTargets = ["SubsetPairs", "TensorMatching"]
+
+[[lean_lib]]
+name = "SubsetPairs"
+
+[[lean_lib]]
+name = "TensorMatching"
