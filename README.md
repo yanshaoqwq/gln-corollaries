@@ -4,6 +4,14 @@ Under finite-image Artin reciprocity, there are infinitely many imaginary quadra
 
 The construction can force agreement above any specified finite set of rational primes. Taking products gives $2^r$ cuspidal representations of rank $14^r$ over a CM field. The exact matching density of two of them depends only on the Hamming distance between their labels. One trace, taken at the **140th power** of Frobenius, detects equality of the full polynomial throughout this family.
 
+## Further results and complete proofs
+
+| Result | Written proof | Lean verification |
+|---|---|---|
+| Restriction from A₇ to A₆ gives a common rank-nine summand. The remaining rank-five pair still matches at density **7/9**. | [Point stabilizer](PointStabilizer.md) | [PointStabilizer.lean](PointStabilizer.lean) |
+| Two icosahedral rank-three forms over infinitely many real quadratic fields match at density **3/5**. Their polynomials agree modulo √5 at every finite place. | [Icosahedral pair](Icosahedral.md) | [Icosahedral.lean](Icosahedral.lean) |
+| For complementary words as the length grows, ordinary trace matching tends to **1** and full polynomial matching tends to **0**. The argument also gives examples over a fixed number field if finite ramification is allowed. | [Trace gap](TraceGap.md) | [TraceGap.lean](TraceGap.lean) |
+
 ## Input and conventions
 
 We take as a hypothesis the finite-image correspondence in [the Artin clauses of constantterm/gln](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/GaloisRepresentations/Artin/Statement.lean#L33-L51), at [the pinned theorem entry point](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/GaloisRepresentations/Artin/Main.lean#L11). In particular, irreducible complex Artin representations give cuspidal representations over the number fields used here, with matching local parameters. We use the usual compatibility of the local correspondence with determinants, characters and unramifiedness. The upstream proof is outside the scope of this project.
