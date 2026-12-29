@@ -45,6 +45,12 @@ Finite-image Artin reciprocity with cuspidality and local compatibility would gi
 
 The upstream reference is the finite-image clauses of [`constantterm/gln` at commit `9924a35`](https://github.com/constantterm/gln/commit/9924a353b78b2920c20fdf585ae0e302d6206451). [Pull request #42](https://github.com/constantterm/gln/pull/42) concerns $\mathrm{PGL}_n$ and $\mathrm{GSp}_4$.
 
+## Joint Sato–Tate estimates
+
+Byoungwoo Lee, [*Location-Sensitive Sato–Tate Localization*](https://doi.org/10.5281/zenodo.24733411), gives matching fixed-dimensional bounds for reconstruction of rectangular masses from Chebyshev moments, with location-sensitive widths and a power of the logarithm. This is substantive overlap. We omit the separate fixed-dimensional minimax problem. The [joint estimates](JointSatoTate.md) track the cost as the number of curves grows and solve a different extremal problem for tests supported on an entire sign orthant.
+
+Comparisons for two curves include [Kumar, Kumari and Mishra](https://arxiv.org/abs/2604.17532) on effective joint distribution and [Lee](https://doi.org/10.5281/zenodo.22158512) on short intervals with a growing modulus. See also [Amri](https://arxiv.org/abs/2610.36464) on finite Galois conditions and [El Kaouni](https://arxiv.org/abs/2610.42022) on moving targets. The search included GitHub, OpenAlex, selected preprints and their theorem statements. We make no claim of priority for the remaining results.
+
 ## Fixed fields and delayed disagreement
 
 [ClassTower](ClassTower.md) uses prescribed splitting in an infinite unramified tower. For the general method of adding relations to impose local behavior, see Hajir, Maire and Ramakrishna, [*Cutting towers of number fields*](https://doi.org/10.1007/s40316-021-00156-8). For a different connection between ramification bounds and large degrees of irreducible representations, see [Rouse and Thorne](https://doi.org/10.2140/pjm.2014.271.243). The point here is the simultaneous family at **each** dyadic level, with a single matching set for all the pairs and a common density-one set of eventual trace vanishing. Neither unbounded degree nor high trace matching alone is a priority claim.

@@ -1,4 +1,20 @@
-# When equal Frobenius traces miss different Euler factors
+# Frobenius traces and joint Sato–Tate estimates
+
+## How many strict sign patterns can primes realize?
+
+Take $d$ non-CM elliptic curves over the rationals, pairwise non-isogenous over the algebraic closure. Under the [specified lift, Grand Riemann and equidistribution hypotheses](JointSatoTate.md#2-arithmetic-hypotheses), all $2^d$ strict signs of their Frobenius traces occur among the primes in $(X,2X]$ for sufficiently large $X$ if
+
+$$
+d\le\left(\frac{1}{2\log B}-\epsilon\right)\log X,\qquad
+B=4+\frac{256}{15\pi},\qquad
+1+\log N=X^{o(1)},
+$$
+
+where $\epsilon>0$ is fixed and $N$ is the product of the distinct primes of bad reduction. The coefficient of $\log X$ before subtracting $\epsilon$ is about **0.2228**. The constant $B^d$ is the exact minimum norm for a supported test of integral one. The true prime threshold remains open in this argument.
+
+[Joint Sato–Tate in logarithmic dimension](JointSatoTate.md) also gives a uniform relative estimate for products of intervals, a finite Galois condition, and a criterion for compatible signs of quadratic twists. [The Lean module](JointSatoTate.lean) proves the finite approximation and summation argument for the relative estimate. It assumes the bounds on individual smooth tests.
+
+## When equal Frobenius traces miss different Euler factors
 
 Under finite-image Artin reciprocity, there are infinitely many imaginary quadratic fields with two cuspidal representations of $\mathrm{GL}_{14}$ whose full local Euler polynomials agree at a set of finite places of density **$7/9$**. Both have conductor one, trivial central character and the same complex parameter. They are inequivalent even up to twisting. Their local polynomials agree modulo $3$ at **every** finite place.
 
@@ -26,7 +42,7 @@ Both constructions give finite-image Galois representations unconditionally. The
 | Two icosahedral rank-three forms over infinitely many real quadratic fields match at density **3/5**. Their polynomials agree modulo √5 at every finite place. | [Icosahedral pair](Icosahedral.md) | [Icosahedral.lean](Icosahedral.lean) |
 | For complementary words as the length grows, ordinary trace matching tends to **1** and full polynomial matching tends to **0**. The argument also gives examples over a fixed number field if finite ramification is allowed. | [Trace gap](TraceGap.md) | [TraceGap.lean](TraceGap.lean) |
 
-## Input and conventions
+## Artin input and conventions
 
 We take as a hypothesis the finite-image correspondence in [the Artin clauses of constantterm/gln](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/GaloisRepresentations/Artin/Statement.lean#L33-L51), at [the pinned theorem entry point](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/GaloisRepresentations/Artin/Main.lean#L11). In particular, irreducible complex Artin representations give cuspidal representations over the number fields used here, with matching local parameters. We use the usual compatibility of the local correspondence with determinants, characters and unramifiedness. The upstream proof is outside the scope of this project.
 
@@ -227,10 +243,11 @@ There are no external Lean dependencies.
 |---|---|
 | [SubsetPairs.lean](SubsetPairs.lean) | Coverage of the sorted partitions, the character tables and inner products, class weights, power checks and exact counts for both densities |
 | [TensorMatching.lean](TensorMatching.lean) | Trace factorization for all powers, the power-140 criterion and the weighted coefficient recurrence for arbitrary finite words |
+| [JointSatoTate.lean](JointSatoTate.lean) | Positive lower and upper bounds, exact counts of product terms, dyadic sums and transfer to two functionals |
 | [ClassTower.lean](ClassTower.lean) | Finite quotient argument, discriminant lifts, dimension and packing bounds, twist obstruction, coefficient congruences and power traces |
 | [DelayedMismatch.lean](DelayedMismatch.lean) | Square-class arithmetic, spacing and collision bounds, progressions and an explicit primorial bound |
 
-The other three modules have scope descriptions in the linked proofs above. The field constructions, Chebotarev, the analytic estimates for the longer cutoff and the automorphic consequences are written arguments. None of these seven modules imports the upstream correspondence.
+The other three modules have scope descriptions in the linked proofs above. The field constructions, Chebotarev, the analytic estimates for the longer cutoff and the automorphic consequences are written arguments. None of these eight modules imports the upstream correspondence. The Sato–Tate estimates also require analytic hypotheses and arguments described in the paper.
 
 For background, see [Walji on matching densities](https://doi.org/10.1090/proc/12996) and [Martin and Walji on distinguishing characters](https://doi.org/10.4064/aa170120-1-5). We make no claim of priority.
 
