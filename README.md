@@ -12,7 +12,7 @@ $$
 
 where $\epsilon>0$ is fixed and $N$ is the product of the distinct primes of bad reduction. The coefficient of $\log X$ before subtracting $\epsilon$ is about **0.2228**. The constant $B^d$ is the exact minimum norm for a supported test of integral one. The true prime threshold remains open in this argument.
 
-[Joint Sato–Tate in logarithmic dimension](JointSatoTate.md) also gives a uniform relative estimate for products of intervals, a finite Galois condition, and a criterion for compatible signs of quadratic twists. [The Lean module](JointSatoTate.lean) proves the finite approximation and summation argument for the relative estimate. It assumes the bounds on individual smooth tests.
+[Joint Sato–Tate in logarithmic dimension](JointSatoTate.md) also gives a uniform relative estimate for products of intervals, a finite Galois condition, and a criterion for compatible signs of quadratic twists. [The Lean module](JointSatoTate.lean) proves the finite approximation argument, the sign test’s dual inequality and norm remainder, and the passage from parity bounds to realized and missing words. The analytic estimates for smooth tests are inputs.
 
 ## When equal Frobenius traces miss different Euler factors
 
@@ -243,7 +243,7 @@ There are no external Lean dependencies.
 |---|---|
 | [SubsetPairs.lean](SubsetPairs.lean) | Coverage of the sorted partitions, the character tables and inner products, class weights, power checks and exact counts for both densities |
 | [TensorMatching.lean](TensorMatching.lean) | Trace factorization for all powers, the power-140 criterion and the weighted coefficient recurrence for arbitrary finite words |
-| [JointSatoTate.lean](JointSatoTate.lean) | Positive lower and upper bounds, exact counts of product terms, dyadic sums and transfer to two functionals |
+| [JointSatoTate.lean](JointSatoTate.lean) | Multiscale bounds, finite dual certificate, explicit norm remainder, Walsh inversion, missing words and parity conditions |
 | [ClassTower.lean](ClassTower.lean) | Finite quotient argument, discriminant lifts, dimension and packing bounds, twist obstruction, coefficient congruences and power traces |
 | [DelayedMismatch.lean](DelayedMismatch.lean) | Square-class arithmetic, spacing and collision bounds, progressions and an explicit primorial bound |
 

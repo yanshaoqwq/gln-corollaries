@@ -760,4 +760,19 @@ $$
 (18C)^d B_d(L)\big(2^{-L}+2^L e(\ell+L)\big).
 $$
 
-In the application $D=\alpha PH$, $e=FQ\sqrt X/H$ and $\ell=\mathcal L$. The file also proves a version without a time coordinate. The analytic estimates for individual products, the interpretation of the upstream clauses, the explicit formula, the exact norm and the prime applications remain written proofs. This module does not import the upstream project.
+In the application $D=\alpha PH$, $e=FQ\sqrt X/H$ and $\ell=\mathcal L$. The file also proves a version without a time coordinate. `Budget.B_exponential` proves $B_d(L)\le [4(k+1)]^d$ whenever $L\le kd$. For Corollary 2, `Budget.choose_level` and `Budget.hit` give a choice of $k$ and prove positivity from a single estimate at $L=kd$ and a size condition on $\sqrt X$.
+
+### Strict signs
+
+The following statements use finite sums over an ordered field. In `Sign` the parameter $p$ stands for $\pi$. The inequalities require only $p>3$.
+
+| Argument | Declarations | What is checked |
+|---|---|---|
+| Dual bound in (18) | `Sign.dual_bound`, `Sign.tensor_alignment`, `Sign.finite_dual` | The displayed dual values are bounded by the ranks. They attain the bound against the specified signed coefficients, including reflected products. The dual inequality holds for arbitrary finite coefficient arrays. |
+| Norm in (17) | `Sign.norm_identity`, `Sign.norm_gap` | For the coefficients in (16) normalized by a factor of eight, the rank-weighted absolute sum through rank $2N+3$ differs from $4+256/(15p)$ by an explicit positive remainder of at most $16/(2N+1)$. |
+| All signs and missing words | `Walsh.inversion`, `Walsh.parseval`, `Walsh.Smoothed.all_hit`, `Walsh.Smoothed.missing_bound` | Invert the finite transform and prove Parseval. From the parity estimates and support inequality, deduce positivity under the strict threshold and the mean-square bound behind (20). |
+| Prescribed parities | `Walsh.Smoothed.coset_hit` | Average over a parametrized subgroup. Only characters in its annihilator contribute to the error on a coset. |
+
+Here `Walsh.Smoothed` takes a lower bound $m$ on the main term, an error bound $e b_0^{d-|J|}b_1^{|J|}$ on each parity coefficient, and domination of the resulting smoothed sum by $8^d$ times the sharp count. Thus $e B^d<m$ suffices for all words. These inputs come from the written argument in Sections 5 and 6.
+
+The analytic estimates for individual products, the explicit formula, the evaluation of the integrals defining the coefficients and dual, the infinite series and uniqueness argument, and the arithmetic applications remain written proofs. This module imports no upstream code.

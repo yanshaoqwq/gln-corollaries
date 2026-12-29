@@ -1,11 +1,13 @@
 import Init
 
 /-!
-# Finite multiscale bounds for joint targets
+# Finite multiscale bounds, supported sign tests and Walsh sums
 
 The proofs concern finite sums. A coordinate is a family of functions on
 a common sample space. No product measure or independence of observations
 is assumed. Auxiliary analytic bounds enter as explicit hypotheses.
+Sections Sign and Walsh treat the numerical dual certificate and the
+passage from parity bounds to counts of strict sign patterns.
 -/
 
 namespace JointSatoTate
@@ -1246,5 +1248,1034 @@ theorem Good.pull {c : Cut Ω R} {Y : Type w} {f : Y → Ω} {y : Y}
   ⟨h.inc, h.edge, h.below, h.above, h.major⟩
 
 end Pullback
+
+/-! ## A discrete sign certificate and finite norm estimates -/
+section Magnitudes
+variable [CommRing R] [LE R] [LT R] [LawfulOrderLT R] [IsLinearOrder R]
+  [OrderedRing R] [DecidableLE R]
+
+def mag (x : R) : R := if 0 ≤ x then x else -x
+
+omit [LT R] [LawfulOrderLT R] [IsLinearOrder R] [OrderedRing R] in
+theorem mag_of_nn {x : R} (h : 0 ≤ x) : mag x = x := by unfold mag; simp [h]
+
+theorem mag_of_np {x : R} (h : x ≤ 0) : mag x = -x := by
+  unfold mag
+  split <;> grind
+
+theorem mag_nn (x : R) : 0 ≤ mag x := by unfold mag; split <;> grind
+
+theorem mag_le {x y : R} : mag x ≤ y ↔ -y ≤ x ∧ x ≤ y := by
+  unfold mag
+  split <;> grind
+
+theorem mag_neg (x : R) : mag (-x) = mag x := by
+  unfold mag
+  split <;> split <;> grind
+
+theorem mag_mul (x y : R) : mag (x*y) = mag x * mag y := by
+  rcases le_total (a := 0) (b := x) with hx | hx <;>
+    rcases le_total (a := 0) (b := y) with hy | hy
+  · rw [mag_of_nn (mul_nonneg hx hy), mag_of_nn hx, mag_of_nn hy]
+  · rw [mag_of_np (mul_nonpos_of_nonneg_of_nonpos hx hy), mag_of_nn hx, mag_of_np hy,
+        Ring.mul_neg]
+  · rw [mag_of_np (mul_nonpos_of_nonpos_of_nonneg hx hy), mag_of_np hx, mag_of_nn hy,
+        Ring.neg_mul]
+  · rw [mag_of_nn (mul_nonneg_of_nonpos_of_nonpos hx hy), mag_of_np hx, mag_of_np hy]
+    grind
+
+theorem mag_sum {A : Type w} (f : A → R) (l : List A) :
+    mag (total f l) ≤ total (fun a => mag (f a)) l := by
+  induction l with
+  | nil => rw [total, total, mag_of_nn (le_refl _)]; exact le_refl _
+  | cons a l ih =>
+    rw [total, total, mag_le]
+    have ha := mag_le.mp (le_refl (mag (f a)))
+    have hl := mag_le.mp ih
+    grind
+
+theorem near_iff_mag {x y e : R} : Near x y e ↔ mag (x-y) ≤ e := by
+  rw [mag_le]
+  unfold Near
+  grind
+
+end Magnitudes
+
+namespace Sign
+variable [Field R]
+
+/-- p stands for π. Only 3 < p is needed. -/
+def base (p : R) : R := 4 + 256 / (15*p)
+def lam (p : R) : R := -3 - 32 / (5*p)
+def alt (m : Nat) : R := (-1 : R)^m
+
+/-- Character values of the proposed functional at positive ranks.
+The phase for odd ranks is sin(kπ/2) = (-1)^⌊k/2⌋. -/
+def dual (p : R) (k : Nat) : R :=
+  if k % 2 = 0 then (if k = 2 then 4 else 0) + (k : R) * alt (k/2)
+  else (if k = 1 then base p else 0) +
+    alt (k/2) * (lam p + 32 / (p * ((k:R)^2 - 4)))
+
+/-- The coefficient formula (16), before normalization by 8. -/
+def coeff (p : R) (k : Nat) : R :=
+  if k % 2 = 0 then
+    4 * alt (k/2) * (k : R) / (p * ((k:R)^2-1) * ((k:R)^2-9))
+  else if k = 1 ∨ k = 3 then 1 / 8 else 0
+
+theorem alt_cases (n : Nat) : (alt n : R) = 1 ∨ (alt n : R) = -1 := by
+  induction n with
+  | zero => exact .inl (pow_zero _)
+  | succ n ih =>
+    unfold alt at *
+    rw [pow_succ]
+    grind
+
+variable [LE R] [LT R] [LawfulOrderLT R] [IsLinearOrder R] [OrderedRing R]
+
+theorem div_pos {a b : R} (ha : 0 < a) (hb : 0 < b) : 0 < a / b := by
+  rw [Field.div_eq_mul_inv]
+  exact mul_pos ha (Field.IsOrdered.inv_pos_iff.mpr hb)
+
+theorem div_le {a b c : R} (hb : 0 < b) : a/b ≤ c ↔ a ≤ c*b := by
+  rw [← Field.IsOrdered.mul_le_mul_iff_of_pos_right hb,
+      Field.div_mul_cancel (Ne.symm (ne_of_lt hb))]
+
+theorem dual_one {p : R} (hp : 3 < p) : dual p 1 = 1 := by
+  simp only [dual, base, alt, lam, show 1%2 ≠ 0 by decide, ite_false, ite_true,
+    show 1/2 = (0:Nat) by decide, pow_zero, natCast_one]
+  grind
+
+omit [LE R] [LT R] [LawfulOrderLT R] [IsLinearOrder R] [OrderedRing R] in
+theorem dual_two (p : R) : dual p 2 = 2 := by
+  simp only [dual, alt, show 2%2 = 0 by decide, ite_true,
+    show 2/2 = (1:Nat) by decide, pow_one]
+  grind
+
+theorem dual_three {p : R} (_hp : 3 < p) : dual p 3 = 3 := by
+  simp only [dual, alt, lam, show 3%2 ≠ 0 by decide, ite_false, show 3 ≠ 1 by decide,
+    show 3/2 = (1:Nat) by decide, pow_one]
+  grind
+
+private theorem odd_large {p k : R} (hp : 3 < p) (hk : 7 ≤ k) :
+    -k ≤ lam p + 32 / (p * (k^2-4)) ∧ lam p + 32 / (p * (k^2-4)) ≤ k := by
+  have hk' : 49 ≤ k^2 := by
+    have := product_le (a := (7:R)) (x := 7) (by grind) (by grind) hk hk
+    grind
+  have hd : 135 ≤ p * (k^2-4) := by
+    have := product_le (a := (3:R)) (x := 45) (by grind) (by grind)
+      (le_of_lt hp) (show 45 ≤ k^2-4 by grind)
+    grind
+  have h₁ : 0 < 32/(5*p) := div_pos (by grind) (by grind)
+  have h₂ : 32/(5*p) ≤ 3 := (div_le (by grind : 0 < 5*p)).mpr (by grind)
+  have h₃ : 0 < 32/(p*(k^2-4)) := div_pos (by grind) (by grind)
+  have h₄ : 32/(p*(k^2-4)) ≤ 1 := (div_le (by grind : 0 < p*(k^2-4))).mpr (by grind)
+  unfold lam
+  grind
+
+private theorem odd_five {p : R} (hp : 3 < p) :
+    -5 ≤ lam p + 32 / (p * (5^2-4)) ∧ lam p + 32 / (p * (5^2-4)) ≤ 5 := by
+  have he : lam p + 32 / (p * (5^2-4)) = -3 - 512/(105*p) := by
+    unfold lam
+    grind
+  have h₁ : 0 < 512/(105*p) := div_pos (by grind) (by grind)
+  have h₂ : 512/(105*p) ≤ 2 := (div_le (by grind : 0 < 105*p)).mpr (by grind)
+  grind
+
+variable [DecidableLE R]
+
+theorem mag_alt (n : Nat) : mag (alt n : R) = 1 := by
+  rcases alt_cases (R := R) n with h | h
+  · rw [h, mag_of_nn zero_le_one]
+  · rw [h, mag_neg, mag_of_nn zero_le_one]
+
+theorem dual_bound {p : R} (hp : 3 < p) (k : Nat) (hk : 1 ≤ k) :
+    mag (dual p k) ≤ (k : R) := by
+  by_cases h₁ : k = 1
+  · subst k; rw [dual_one hp, mag_of_nn zero_le_one, natCast_one]; exact le_refl _
+  by_cases h₂ : k = 2
+  · subst k; rw [dual_two, mag_of_nn (by grind)]; grind
+  by_cases h₃ : k = 3
+  · subst k; rw [dual_three hp, mag_of_nn (by grind)]; grind
+  by_cases he : k%2 = 0
+  · simp only [dual, he, ite_true, h₂, ite_false, AddCommMonoid.zero_add]
+    rw [mag_mul, mag_alt, mag_of_nn natCast_nonneg, mul_one]
+    exact le_refl _
+  simp only [dual, he, ite_false, h₁, AddCommMonoid.zero_add]
+  rw [mag_mul, mag_alt, one_mul, mag_le]
+  by_cases h₅ : k = 5
+  · subst k
+    simpa only [← ofNat_eq_natCast] using odd_five hp
+  have hk' := natCast_le_natCast_of_le (R := R) 7 k (by omega)
+  exact odd_large hp (by grind)
+
+omit [DecidableLE R] in
+private theorem den_pos {p : R} (hp : 3 < p) {k : Nat} (hk : 4 ≤ k) :
+    0 < p * ((k:R)^2 - 1) * ((k:R)^2 - 9) := by
+  have hc : 4 ≤ (k:R) := by
+    have := natCast_le_natCast_of_le (R := R) 4 k hk
+    grind
+  have hsq := product_le (a := (4:R)) (x := 4) (by grind) (by grind) hc hc
+  exact mul_pos (mul_pos (by grind) (by grind)) (by grind)
+
+omit [DecidableLE R] in
+theorem coeff_two (p : R) : coeff p 2 = 8/(15*p) := by
+  simp only [coeff, alt, show 2%2 = 0 by decide, ite_true, show 2/2 = (1:Nat) by decide, pow_one]
+  grind
+
+omit [LE R] [LT R] [LawfulOrderLT R] [IsLinearOrder R] [OrderedRing R] [DecidableLE R] in
+theorem coeff_even {p : R} {k : Nat} (he : k%2 = 0) :
+    coeff p k = alt (k/2) * (4 * (k : R) / (p * ((k:R)^2-1) * ((k:R)^2-9))) := by
+  simp only [coeff, he, ite_true, Field.div_eq_mul_inv]
+  grind
+
+/-- Equality in the rank bound after multiplication by the signed coefficient.
+At k = 2 both the exceptional dual term and the negative denominator matter. -/
+theorem alignment {p : R} (hp : 3 < p) (k : Nat) (hk : 1 ≤ k) :
+    coeff p k * dual p k = (k:R) * mag (coeff p k) := by
+  by_cases h₁ : k = 1
+  · subst k
+    rw [dual_one hp, mul_one, natCast_one, one_mul]
+    exact (mag_of_nn (show 0 ≤ coeff p 1 from le_of_lt
+      (div_pos (by grind : (0:R) < 1) (by grind : (0:R) < 8)))).symm
+  by_cases h₂ : k = 2
+  · subst k
+    rw [dual_two, coeff_two, mag_of_nn (le_of_lt (div_pos (by grind) (by grind)))]
+    grind
+  by_cases h₃ : k = 3
+  · subst k
+    have h : 0 ≤ coeff p 3 := le_of_lt (div_pos (by grind : (0:R) < 1) (by grind : (0:R) < 8))
+    rw [dual_three hp, mag_of_nn h]
+    grind
+  by_cases he : k%2 = 0
+  · have hn := den_pos hp (k := k) (by omega)
+    have hc := div_pos (show 0 < 4*(k:R) from
+      mul_pos (by grind) (pos_natCast_of_pos _ hk)) hn
+    rw [coeff_even he, mag_mul, mag_alt, mag_of_nn (le_of_lt hc)]
+    simp only [dual, he, h₂, ite_true, ite_false, AddCommMonoid.zero_add]
+    rcases alt_cases (R := R) (k/2) with h | h <;> rw [h] <;> grind
+  · simp only [coeff, he, h₁, h₃, ite_false, or_self, mag_of_nn (le_refl _), zero_mul, mul_zero]
+
+/-! Each entry stores a positive rank and whether to reflect the sign.
+A tensor of dual values acts on arbitrary finite arrays of coefficients. -/
+abbrev Index := List (Nat × Bool)
+
+def rank : Index → Nat
+  | [] => 1
+  | (k,_) :: ks => k * rank ks
+
+def phase (k : Nat) (neg : Bool) : R := if neg then alt (k-1) else 1
+
+def tensor (f : Nat → R) : Index → R
+  | [] => 1
+  | (k,s) :: ks => phase k s * f k * tensor f ks
+
+def valid (ks : Index) : Prop := ∀ a ∈ ks, 1 ≤ a.1
+
+theorem phase_mag (k : Nat) (s : Bool) : mag (phase k s : R) = 1 := by
+  cases s with
+  | false => exact mag_of_nn zero_le_one
+  | true => exact mag_alt _
+
+theorem tensor_bound {p : R} (hp : 3 < p) (ks : Index) (hk : valid ks) :
+    mag (tensor (dual p) ks) ≤ (rank ks : R) := by
+  induction ks with
+  | nil => rw [tensor, rank, mag_of_nn zero_le_one, natCast_one]; exact le_refl _
+  | cons a ks ih =>
+    rcases a with ⟨k,s⟩
+    rw [tensor, rank, Semiring.natCast_mul, mag_mul, mag_mul, phase_mag, one_mul]
+    exact product_le (mag_nn _) natCast_nonneg (dual_bound hp k (hk _ List.mem_cons_self))
+      (ih (fun b hb => hk b (List.mem_cons_of_mem _ hb)))
+
+theorem tensor_alignment {p : R} (hp : 3 < p) (ks : Index) (hk : valid ks) :
+    tensor (coeff p) ks * tensor (dual p) ks = (rank ks : R) * mag (tensor (coeff p) ks) := by
+  induction ks with
+  | nil => rw [tensor, tensor, rank, mag_of_nn zero_le_one, natCast_one]
+  | cons a ks ih =>
+    rcases a with ⟨k,s⟩
+    have ht := ih (fun b hb => hk b (List.mem_cons_of_mem _ hb))
+    have hh := alignment hp k (hk _ List.mem_cons_self)
+    have hph : (phase k s : R) * phase k s = 1 := by
+      cases s with
+      | false => exact one_mul _
+      | true =>
+        change (alt (k-1) : R) * alt (k-1) = 1
+        rcases alt_cases (R := R) (k-1) with h | h <;> rw [h] <;> grind
+    rw [tensor, tensor, rank, Semiring.natCast_mul, mag_mul, mag_mul, phase_mag]
+    calc
+      _ = (phase k s * phase k s) * (coeff p k * dual p k) *
+          (tensor (coeff p) ks * tensor (dual p) ks) := by grind
+      _ = _ := by rw [hph, hh, ht]; grind
+
+/-- No product assumption on the coefficient array, whose entries can be signed. -/
+theorem finite_dual {p : R} (hp : 3 < p) {A : Type w} (l : List A)
+    (ks : A → Index) (a : A → R) (hk : ∀ i ∈ l, valid (ks i)) :
+    mag (total (fun i => a i * tensor (dual p) (ks i)) l) ≤
+      total (fun i => (rank (ks i) : R) * mag (a i)) l := by
+  apply le_trans (mag_sum _ _)
+  apply total_le
+  intro i hi
+  rw [mag_mul, mul_comm]
+  exact mul_le_mul_of_nonneg_right (tensor_bound hp _ (hk i hi)) (mag_nn _)
+
+/-- A telescoping remainder for normalized even rank masses, starting at k ≥ 4. -/
+def denom (p x : R) : R := p * (x-3) * (x-1) * (x+1)
+def remainder (p x : R) : R := 16*x*(x-2) / denom p x
+
+omit [DecidableLE R] in
+theorem denom_pos {p x : R} (hp : 3 < p) (hx : 4 ≤ x) : 0 < denom p x :=
+  mul_pos (mul_pos (mul_pos (by grind) (by grind)) (by grind)) (by grind)
+
+omit [DecidableLE R] in
+private theorem remainder_step {p x : R} (hp : 3 < p) (hx : 4 ≤ x)
+    (hd : 0 < p * (x^2-1) * (x^2-9)) :
+    8*x * (4*x / (p * (x^2-1) * (x^2-9))) + remainder p (x+2) = remainder p x := by
+  let D := p * (x^2-1) * (x^2-9)
+  have h₁ : D = denom p x * (x+3) := by unfold D denom; grind
+  have h₂ : D = denom p (x+2) * (x-3) := by unfold D denom; grind
+  have hr : remainder p x * D = 16*x*(x-2)*(x+3) := by
+    rw [h₁, remainder, ← mul_assoc, Field.div_mul_cancel (Ne.symm (ne_of_lt (denom_pos hp hx)))]
+  have ht : remainder p (x+2) * D = 16*(x+2)*(x+2-2)*(x-3) := by
+    rw [h₂, remainder, ← mul_assoc,
+        Field.div_mul_cancel (Ne.symm (ne_of_lt (denom_pos hp (by grind : 4 ≤ x+2))))]
+  have cancel {a b : R} (h : a * D = b * D) : a = b := by
+    have := congrArg (fun t => t * D⁻¹) h
+    have hz : D ≠ 0 := Ne.symm (ne_of_lt hd)
+    simpa only [mul_assoc, Field.mul_inv_cancel hz, mul_one] using this
+  apply cancel
+  rw [right_distrib, hr, ht, mul_assoc (8*x), Field.div_mul_cancel (Ne.symm (ne_of_lt hd))]
+  grind
+
+def weight (p : R) (k : Nat) : R := 8 * (k:R) * mag (coeff p k)
+
+theorem even_step {p : R} (hp : 3 < p) {k : Nat} (hk : 4 ≤ k) (he : k%2 = 0) :
+    weight p k + remainder p ((k:R)+2) = remainder p (k:R) := by
+  have hn := den_pos hp hk
+  have hc := div_pos (show 0 < 4*(k:R) from
+    mul_pos (by grind) (pos_natCast_of_pos _ (by omega))) hn
+  have hk' := natCast_le_natCast_of_le (R := R) _ _ hk
+  rw [weight, coeff_even he, mag_mul, mag_alt, mag_of_nn (le_of_lt hc)]
+  rw [one_mul]
+  exact remainder_step hp (by grind) hn
+
+theorem odd_weights (p : R) (N : Nat) :
+    sumTo (fun i => weight p (2*i+1)) (N+1) = 4 := by
+  have h1 : coeff p 1 = 1/8 := rfl
+  have h3 : coeff p 3 = 1/8 := rfl
+  have nn : (0:R) ≤ 1/8 := le_of_lt (div_pos (by grind) (by grind))
+  induction N with
+  | zero =>
+    change weight p 1 + weight p 3 = 4
+    rw [weight, weight, h1, h3, mag_of_nn nn]
+    grind
+  | succ N ih =>
+    have ho : coeff p (2*(N+1+1)+1) = 0 := by
+      unfold coeff
+      split
+      · omega
+      split
+      · omega
+      · rfl
+    rw [sumTo, ih, weight, ho, mag_of_nn (le_refl _), mul_zero, add_zero]
+
+theorem even_weights {p : R} (hp : 3 < p) (N : Nat) :
+    sumTo (fun i => weight p (2*i+2)) N + remainder p ((2*N+4 : Nat) : R) =
+      256 / (15*p) := by
+  induction N with
+  | zero =>
+    change weight p 2 + remainder p ((4:Nat):R) = _
+    rw [weight, coeff_two, mag_of_nn (le_of_lt (div_pos (by grind) (by grind)))]
+    unfold remainder denom
+    grind
+  | succ N ih =>
+    rw [sumTo, show 2*(N+1)+2 = 2*N+4 by omega,
+      show 2*(N+1)+4 = 2*N+4+2 by omega, Semiring.natCast_add (2*N+4) 2,
+      ← ofNat_eq_natCast 2, add_assoc, even_step hp (by omega) (by omega)]
+    exact ih
+
+/-- All normalized weights through rank 2N+3, separated by parity. -/
+def partialNorm (p : R) (N : Nat) : R :=
+  sumTo (fun i => weight p (2*i+1)) (N+1) + sumTo (fun i => weight p (2*i+2)) N
+
+theorem norm_identity {p : R} (hp : 3 < p) (N : Nat) :
+    partialNorm p N + remainder p ((2*N+4 : Nat) : R) = base p := by
+  rw [partialNorm, odd_weights, add_assoc, even_weights hp]
+  rfl
+
+omit [DecidableLE R] in
+theorem remainder_bound {p x : R} (hp : 3 < p) (hx : 4 ≤ x) :
+    0 < remainder p x ∧ remainder p x ≤ 16/(x-3) := by
+  have hD := denom_pos hp hx
+  constructor
+  · exact div_pos (mul_pos (by grind) (by grind)) hD
+  rw [remainder, div_le hD, denom,
+      show p*(x-3)*(x-1)*(x+1) = (x-3)*(p*(x-1)*(x+1)) by grind,
+      ← mul_assoc, Field.div_mul_cancel (by grind : x-3 ≠ 0)]
+  have h₁ := mul_le_mul_of_nonneg_right (le_of_lt hp) (by grind : 0 ≤ x-1)
+  have h₂ := mul_le_mul_of_nonneg_right h₁ (by grind : 0 ≤ x+1)
+  have h₃ := product_le (a := (4:R)) (x := 4) (by grind) (by grind) hx hx
+  grind
+
+/-- Quantified form of the one-variable norm calculation, with no appeal
+to a theory of infinite sums. -/
+theorem norm_gap {p : R} (hp : 3 < p) (N : Nat) :
+    0 < base p - partialNorm p N ∧
+    base p - partialNorm p N ≤ 16 / (2*(N:R)+1) := by
+  have hi := norm_identity hp N
+  have hx := natCast_le_natCast_of_le (R := R) 4 (2*N+4) (by omega)
+  obtain ⟨h₁,h₂⟩ := remainder_bound hp (show 4 ≤ ((2*N+4 : Nat) : R) by grind)
+  have he : ((2*N+4 : Nat) : R) - 3 = 2*(N:R)+1 := by
+    rw [Semiring.natCast_add, Semiring.natCast_mul]
+    grind
+  rw [he] at h₂
+  rw [show base p - partialNorm p N = remainder p ((2*N+4 : Nat) : R) by grind]
+  exact ⟨h₁,h₂⟩
+
+end Sign
+
+/-! ## An elementary exponential bound and a finite hitting test -/
+namespace Budget
+
+/-- A single term of the binomial expansion. -/
+theorem binom_term (x n k : Nat) : binom n k * x^(n-k) ≤ (x+1)^n := by
+  induction n generalizing k with
+  | zero =>
+    cases k with
+    | zero => exact Nat.le_refl _
+    | succ k => simp [binom]
+  | succ n ih =>
+    cases k with
+    | zero =>
+      rw [binom, Nat.one_mul, Nat.sub_zero]
+      exact Nat.pow_le_pow_left (Nat.le_succ x) _
+    | succ k =>
+      by_cases hk : k < n
+      · rw [binom, Nat.add_sub_add_right, Nat.add_mul, Nat.pow_succ, Nat.mul_add,
+            Nat.mul_one, Nat.add_comm ((x+1)^n*x)]
+        apply Nat.add_le_add (ih k)
+        have h := Nat.mul_le_mul_right x (ih (k+1))
+        rwa [Nat.mul_assoc, ← Nat.pow_succ, show (n-(k+1)).succ = n-k by omega] at h
+      · by_cases h : n = k
+        · subst k
+          rw [binom_diag, Nat.sub_self, Nat.pow_zero, Nat.one_mul]
+          exact Nat.pow_pos (by omega)
+        · rw [binom_above _ _ (by omega), Nat.zero_mul]
+          omega
+
+private theorem bernoulli (x n : Nat) (h : n ≤ x) :
+    (x+1)^n * (x-n) ≤ x^n * x := by
+  induction n with
+  | zero => exact Nat.le_refl _
+  | succ n ih =>
+    have h₁ : (x+1)*(x-(n+1)) ≤ (x-n)*x := by
+      have he : x-n = x-(n+1)+1 := by omega
+      rw [he, Nat.add_mul, Nat.add_mul, Nat.mul_comm x]
+      omega
+    rw [Nat.pow_succ, Nat.pow_succ, Nat.mul_assoc ( (x+1)^n)]
+    exact Nat.le_trans (Nat.mul_le_mul_left _ h₁)
+      (by rw [← Nat.mul_assoc]; exact Nat.mul_le_mul_right _ (ih (by omega)))
+
+theorem small_power (m : Nat) (hm : 0 < m) : (2*m+1)^m ≤ 2*(2*m)^m := by
+  have h := bernoulli (2*m) m (by omega)
+  rw [show 2*m-m = m by omega, ← Nat.mul_assoc, Nat.mul_comm _ 2] at h
+  exact Nat.le_of_mul_le_mul_right h hm
+
+/-- Taking k = ceil(L/d) gives a bound of the form [4(k+1)]^d.
+The proof uses integer inequalities throughout. -/
+theorem B_exponential {d L k : Nat} (hL : L ≤ k*d) :
+    B d L ≤ (4*(k+1))^d := by
+  have mono : B d L ≤ B (d+1) (k*d) :=
+    Nat.le_trans (B_mono_dim _ (Nat.le_succ d)) (B_mono_level _ hL)
+  apply Nat.le_trans mono
+  let x := 2*(k+1)
+  have hx : 0 < x := by unfold x; omega
+  have h := binom_term x (k*d+d) d
+  rw [Nat.add_sub_cancel, show k*d+d = (k+1)*d by rw [Nat.add_mul, Nat.one_mul],
+      Nat.pow_mul (x+1)] at h
+  have hs : (x+1)^(k+1) ≤ 2*x^(k+1) := small_power (k+1) (by omega)
+  have hb := Nat.le_trans h (Nat.pow_le_pow_left hs d)
+  have he : 2*x^(k+1) = 4*(k+1)*x^k := by rw [Nat.pow_succ]; unfold x; grind
+  rw [he, Nat.mul_pow (4*(k+1)), ← Nat.pow_mul, Nat.add_mul k 1 d, Nat.one_mul] at hb
+  exact Nat.le_of_mul_le_mul_right hb (Nat.pow_pos hx)
+
+end Budget
+
+namespace Budget
+
+theorem square_le_pow (k : Nat) (hk : 4 ≤ k) : k*k ≤ 2^k := by
+  induction hk with
+  | refl => decide
+  | @step n hn ih =>
+    change 4 ≤ n at hn
+    have h := Nat.mul_le_mul_right n hn
+    rw [Nat.pow_succ, Nat.succ_mul, Nat.mul_succ]
+    omega
+
+/-- A constructive choice once an integer upper bound A on the base is given. -/
+theorem choose_level (A : Nat) : ∃ k : Nat, 4*A*(4*(k+1)) ≤ 2^k := by
+  let k := 32*(A+1)
+  refine ⟨k, Nat.le_trans ?_ (square_le_pow k (by unfold k; omega))⟩
+  calc
+    _ ≤ 4*A*(4*(2*k)) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (by unfold k; omega))
+    _ = (32*A)*k := by grind
+    _ ≤ k*k := Nat.mul_le_mul_right k (by unfold k; omega)
+
+theorem linear_cost (d k : Nat) (hd : 0 < d) : 1+k*d ≤ (2*(k+1))^d := by
+  have h₂ : d ≤ 2^d := by
+    induction d with
+    | zero => omega
+    | succ n ih =>
+      cases n with
+      | zero => decide
+      | succ n =>
+        have hn := ih (by omega)
+        rw [Nat.pow_succ]; omega
+  have hk : k+1 ≤ (k+1)^d := by
+    simpa using Nat.pow_le_pow_right (Nat.zero_lt_succ k) (show 1 ≤ d from hd)
+  rw [Nat.mul_pow]
+  apply Nat.le_trans _ (Nat.mul_le_mul h₂ hk)
+  rw [Nat.mul_add, Nat.mul_one, Nat.mul_comm d k]
+  omega
+
+variable [Field R] [LE R] [LT R] [LawfulOrderLT R] [IsLinearOrder R] [OrderedRing R]
+
+theorem power_le {x y : R} (hx : 0 ≤ x) (hxy : x ≤ y) (d : Nat) : x^d ≤ y^d := by
+  induction d with
+  | zero => rw [pow_zero, pow_zero]; exact le_refl _
+  | succ d ih =>
+    rw [pow_succ, pow_succ]
+    exact product_le (power_nn hx d) (le_trans hx hxy) ih hxy
+
+/-- Cost of a dyadic interval after selecting L = kd. -/
+def thresholdBase (K : R) (k : Nat) : R :=
+  K * ((4*(k+1) : Nat) : R) * 2^k * ((2*(k+1) : Nat) : R)
+
+omit [LE R] [LT R] [LawfulOrderLT R] [IsLinearOrder R] [OrderedRing R] in
+theorem power_mul (x : R) (k d : Nat) : x^(k*d) = (x^k)^d := by
+  induction d with
+  | zero => rw [Nat.mul_zero, pow_zero, pow_zero]
+  | succ n ih => rw [pow_succ, Nat.mul_succ, pow_add, ih]
+
+theorem first_charge {K : R} {d k A : Nat} (hd : 0 < d) (hK : 0 ≤ K) (hA : K ≤ (A:R))
+    (hk : 4*A*(4*(k+1)) ≤ 2^k) :
+    4 * (K^d * (B d (k*d) : R) * decay (k*d)) ≤ 1 := by
+  let b := 4*(k+1)
+  have hb : (B d (k*d) : R) ≤ (b:R)^d := by
+    rw [← Semiring.natCast_pow]
+    exact natCast_le_natCast_of_le _ _ (B_exponential (Nat.le_refl _))
+  have h₄ : (4:R) ≤ 4^d := by
+    have h := natCast_le_natCast_of_le (R := R) 4 (4^d)
+      (by simpa using Nat.pow_le_pow_right (by decide : 0 < 4) hd)
+    rw [Semiring.natCast_pow] at h
+    simpa only [← ofNat_eq_natCast] using h
+  have hu : (4:R) * K * (b:R) ≤ (2:R)^k := by
+    have h := natCast_le_natCast_of_le (R := R) _ _ hk
+    rw [Semiring.natCast_mul, Semiring.natCast_mul, Semiring.natCast_pow] at h
+    apply le_trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left hA (by grind : (0:R) ≤ 4)) (natCast_nonneg (a := b)))
+    simpa only [← ofNat_eq_natCast] using h
+  calc
+    _ = 4 * (K^d * (B d (k*d) : R)) * decay (k*d) := by simp only [mul_assoc]
+    _ ≤ (4^d * (K^d * (b:R)^d)) * decay (k*d) :=
+      mul_le_mul_of_nonneg_right
+        (product_le (by grind) (mul_nonneg (power_nn hK d) (power_nn natCast_nonneg _))
+          h₄ (mul_le_mul_of_nonneg_left hb (power_nn hK d))) (decay_nn _)
+    _ = ((4:R)*K*(b:R))^d * decay (k*d) := by simp only [mul_pow, mul_assoc]
+    _ ≤ ((2:R)^k)^d * decay (k*d) :=
+      mul_le_mul_of_nonneg_right (power_le
+        (mul_nonneg (mul_nonneg (by grind) hK) natCast_nonneg) hu d) (decay_nn _)
+    _ = 1 := by
+      rw [mul_comm, ← power_mul, decay_cancel]
+
+theorem second_charge {K Z Y ell : R} {d k : Nat} (hd : 0 < d) (hK : 0 ≤ K)
+    (hZ : 0 ≤ Z) (hY : 0 < Y) (hell : 1 ≤ ell)
+    (hsize : 4 * (thresholdBase K k)^d * Z * ell ≤ Y) :
+    4 * (K^d * (B d (k*d) : R) * (2^(k*d) * (Z/Y) * (ell + ((k*d : Nat) : R)))) ≤ 1 := by
+  let b := 4*(k+1)
+  let c := 2*(k+1)
+  have hb : (B d (k*d) : R) ≤ (b:R)^d := by
+    rw [← Semiring.natCast_pow]
+    exact natCast_le_natCast_of_le _ _ (B_exponential (Nat.le_refl _))
+  have hl : ell + ((k*d : Nat) : R) ≤ (c:R)^d * ell := by
+    have hc : 1 + ((k*d : Nat) : R) ≤ (c:R)^d := by
+      have h := natCast_le_natCast_of_le (R := R) _ _ (linear_cost d k hd)
+      rw [Semiring.natCast_add, natCast_one, Semiring.natCast_pow] at h
+      exact h
+    have h₁ := mul_le_mul_of_nonneg_right hc (by grind : 0 ≤ ell)
+    have h₂ := mul_le_mul_of_nonneg_left hell (natCast_nonneg (R := R) (a := k*d))
+    grind
+  have hz : 0 ≤ Z/Y := by
+    rw [Field.div_eq_mul_inv]
+    exact mul_nonneg hZ (Field.IsOrdered.inv_nonneg_iff.mpr (le_of_lt hY))
+  have hnl := plus_nn (show 0 ≤ ell by grind) (natCast_nonneg (R := R) (a := k*d))
+  calc
+    _ ≤ 4 * (K^d * (b:R)^d * (2^(k*d) * (Z/Y) * ((c:R)^d * ell))) := by
+      apply mul_le_mul_of_nonneg_left _ (by grind)
+      exact product_le (mul_nonneg (power_nn hK d) natCast_nonneg)
+        (mul_nonneg (mul_nonneg (growth_nn _) hz) (le_trans hnl hl))
+        (mul_le_mul_of_nonneg_left hb (power_nn hK _))
+        (mul_le_mul_of_nonneg_left hl (mul_nonneg (growth_nn _) hz))
+    _ = (4 * (thresholdBase K k)^d * Z * ell)/Y := by
+      rw [power_mul, thresholdBase, mul_pow, mul_pow, mul_pow]
+      unfold b c
+      simp only [Field.div_eq_mul_inv]
+      grind
+    _ ≤ 1 := (Sign.div_le hY).mpr (by rw [one_mul]; exact hsize)
+
+/-- Finite hitting implication in Corollary 2, with Y in the role of √X.
+The input bound is needed only for the specified level k*d. -/
+theorem hit {S D K Z Y ell : R} {d k A : Nat} (hd : 0 < d) (hD : 0 < D)
+    (hK : 0 ≤ K) (hA : K ≤ (A:R)) (hk : 4*A*(4*(k+1)) ≤ 2^k)
+    (hZ : 0 ≤ Z) (hY : 0 < Y) (hell : 1 ≤ ell)
+    (hsize : 4 * (thresholdBase K k)^d * Z * ell ≤ Y)
+    (h : Near (S/D) 1
+      (K^d * (B d (k*d) : R) * (decay (k*d) + 2^(k*d) * (Z/Y) * (ell + ((k*d : Nat) : R))))) :
+    0 < S := by
+  have h₁ := first_charge hd hK hA hk
+  have h₂ := second_charge hd hK hZ hY hell hsize
+  apply h.hit_relative hD
+  rw [left_distrib]
+  grind
+
+end Budget
+
+/-! ## Real Walsh sums on the sign cube -/
+namespace Walsh
+
+abbrev Word := List Bool
+
+/-- All words of length d, counted once. False denotes the positive sign. -/
+def cube [CommSemiring R] (f : Word → R) : Nat → R
+  | 0 => f []
+  | d+1 => cube (fun w => f (false :: w)) d + cube (fun w => f (true :: w)) d
+
+def cost [CommSemiring R] (b₀ b₁ : R) : Word → R
+  | [] => 1
+  | b :: s => (if b then b₁ else b₀) * cost b₀ b₁ s
+
+section Algebra
+variable [CommRing R]
+
+/-- Character indexed by s. Values on words of unequal length will not
+be used for the orthogonality and averaging statements. -/
+def chi : Word → Word → R
+  | [], _ => 1
+  | _ :: _, [] => 1
+  | b :: s, a :: w => (if b && a then -1 else 1) * chi s w
+
+def synthesis (c : Word → R) (d : Nat) (w : Word) : R :=
+  cube (fun s => c s * chi s w) d
+
+theorem cube_congr {f g : Word → R} {d : Nat}
+    (h : ∀ w, w.length = d → f w = g w) : cube f d = cube g d := by
+  induction d generalizing f g with
+  | zero => exact h [] rfl
+  | succ d ih =>
+    rw [cube, cube, ih (f := fun w => f (false :: w)) (g := fun w => g (false :: w))
+      (fun w hw => h _ (by simp [hw])),
+      ih (f := fun w => f (true :: w)) (g := fun w => g (true :: w))
+      (fun w hw => h _ (by simp [hw]))]
+
+theorem cube_const (d : Nat) (x : R) : cube (fun _ => x) d = 2^d * x := by
+  induction d with
+  | zero => rw [cube, pow_zero, one_mul]
+  | succ d ih => rw [cube, ih, pow_succ]; grind
+
+theorem cube_add (d : Nat) (f g : Word → R) :
+    cube (fun w => f w + g w) d = cube f d + cube g d := by
+  induction d generalizing f g with
+  | zero => rfl
+  | succ d ih => simp only [cube, ih]; grind
+
+theorem cube_scale (d : Nat) (x : R) (f : Word → R) :
+    cube (fun w => x * f w) d = x * cube f d := by
+  induction d generalizing f with
+  | zero => rfl
+  | succ d ih => simp only [cube, ih, left_distrib]
+
+theorem cube_flip (d n : Nat) (f : Word → Word → R) :
+    cube (fun w => cube (f w) n) d = cube (fun s => cube (fun w => f w s) d) n := by
+  induction d generalizing f with
+  | zero => rfl
+  | succ d ih =>
+    rw [cube, ih (fun w => f (false :: w)), ih (fun w => f (true :: w))]
+    simp only [cube, cube_add]
+
+theorem cube_cost (d : Nat) (a b : R) : cube (cost a b) d = (a+b)^d := by
+  induction d with
+  | zero => rw [cube, cost, pow_zero]
+  | succ d ih =>
+    simp only [cube, cost, Bool.false_eq_true, ite_false, ite_true, cube_scale, ih, pow_succ]
+    grind
+
+theorem cost_sq (a b : R) (s : Word) : (cost a b s)^2 = cost (a^2) (b^2) s := by
+  induction s with
+  | nil => rw [cost, cost, one_pow]
+  | cons i s ih => cases i <;> simp only [cost, mul_pow, ih, Bool.false_eq_true, ite_false, ite_true]
+
+theorem plus (d : Nat) (c : Word → R) (w : Word) :
+    synthesis c (d+1) (false :: w) =
+    synthesis (fun s => c (false :: s)) d w + synthesis (fun s => c (true :: s)) d w := by
+  simp [synthesis, cube, chi, one_mul]
+
+theorem minus (d : Nat) (c : Word → R) (w : Word) :
+    synthesis c (d+1) (true :: w) =
+    synthesis (fun s => c (false :: s)) d w - synthesis (fun s => c (true :: s)) d w := by
+  unfold synthesis
+  rw [cube]
+  simp only [chi, Bool.false_and, Bool.true_and, Bool.false_eq_true, ite_false, ite_true, one_mul]
+  have aux (s : Word) : c (true :: s) * (-1 * chi s w) = -1 * (c (true :: s) * chi s w) :=
+    mul_left_comm _ _ _
+  simp only [aux, cube_scale]
+  rw [Ring.neg_mul, one_mul, Ring.sub_eq_add_neg]
+
+/-- Parseval for the unnormalized synthesis map. -/
+theorem parseval (d : Nat) (c : Word → R) :
+    cube (fun w => (synthesis c d w)^2) d = 2^d * cube (fun s => (c s)^2) d := by
+  induction d generalizing c with
+  | zero => simp only [cube, synthesis, chi, mul_one, pow_zero, one_mul]
+  | succ d ih =>
+    rw [cube, ← cube_add, cube.eq_2 (fun s => (c s)^2)]
+    let f := synthesis (fun s => c (false :: s)) d
+    let g := synthesis (fun s => c (true :: s)) d
+    calc
+      _ = cube (fun w => 2 * (f w ^ 2 + g w ^ 2)) d := by
+        apply cube_congr
+        intro w _
+        rw [plus, minus]
+        unfold f g
+        grind
+      _ = _ := by
+        unfold f g
+        rw [cube_scale, cube_add, ih, ih, pow_succ]
+        grind
+
+end Algebra
+
+section Inversion
+variable [CommRing R]
+
+theorem synthesis_add (d : Nat) (c b : Word → R) (w : Word) :
+    synthesis (fun s => c s + b s) d w = synthesis c d w + synthesis b d w := by
+  simp only [synthesis, right_distrib, cube_add]
+
+theorem synthesis_sub (d : Nat) (c b : Word → R) (w : Word) :
+    synthesis (fun s => c s - b s) d w = synthesis c d w - synthesis b d w := by
+  have h : (fun s => c s - b s) = (fun s => c s + -1*b s) := by funext s; grind
+  rw [h, synthesis_add]
+  unfold synthesis
+  simp only [mul_assoc, cube_scale]
+  grind
+
+/-- Applying the same transform twice recovers 2^d times the input. -/
+theorem inversion (d : Nat) (c : Word → R) {w : Word} (hw : w.length = d) :
+    synthesis (synthesis c d) d w = 2^d * c w := by
+  induction d generalizing c w with
+  | zero =>
+    have : w = [] := List.eq_nil_of_length_eq_zero hw
+    subst w
+    simp only [synthesis, cube, chi, mul_one, pow_zero, one_mul]
+  | succ d ih =>
+    cases w with
+    | nil => contradiction
+    | cons a w =>
+      have hw' : w.length = d := Nat.succ.inj hw
+      cases a <;>
+        simp only [plus, minus, synthesis_add, synthesis_sub, ih _ hw', pow_succ] <;> grind
+
+end Inversion
+
+section Errors
+variable [Field R] [LE R] [LT R] [LawfulOrderLT R] [IsLinearOrder R] [OrderedRing R]
+  [DecidableLE R]
+
+omit [LawfulOrderLT R] [DecidableLE R] in
+theorem cube_le {d : Nat} {f g : Word → R}
+    (h : ∀ w, w.length = d → f w ≤ g w) : cube f d ≤ cube g d := by
+  induction d generalizing f g with
+  | zero => exact h [] rfl
+  | succ d ih =>
+    rw [cube, cube]
+    exact add_le_add (ih (fun w hw => h _ (by simp [hw]))) (ih (fun w hw => h _ (by simp [hw])))
+
+theorem cube_mag (d : Nat) (f : Word → R) :
+    mag (cube f d) ≤ cube (fun w => mag (f w)) d := by
+  induction d generalizing f with
+  | zero => exact le_refl _
+  | succ d ih =>
+    rw [cube, cube, mag_le]
+    have h₁ := mag_le.mp (ih (fun w => f (false :: w)))
+    have h₂ := mag_le.mp (ih (fun w => f (true :: w)))
+    grind
+
+theorem mag_chi {R : Type u} [CommRing R] [LE R] [LT R] [LawfulOrderLT R]
+    [IsLinearOrder R] [OrderedRing R] [DecidableLE R] (s w : Word) : mag (chi s w : R) = 1 := by
+  induction s generalizing w with
+  | nil => exact mag_of_nn zero_le_one
+  | cons i s ih =>
+    cases w with
+    | nil => exact mag_of_nn zero_le_one
+    | cons a w =>
+      rw [chi, mag_mul, ih, mul_one]
+      split
+      · rw [mag_neg, mag_of_nn zero_le_one]
+      · exact mag_of_nn zero_le_one
+
+/-- Coefficient bounds supplied by the smoothed moment estimate, by parity. -/
+def Controlled (c : Word → R) (d : Nat) (e a b : R) : Prop :=
+  ∀ s, s.length = d → mag (c s) ≤ e * cost a b s
+
+theorem uniform {c : Word → R} {d : Nat} {e a b : R} (h : Controlled c d e a b)
+    (w : Word) : mag (synthesis c d w) ≤ e * (a+b)^d := by
+  rw [← cube_cost, ← cube_scale]
+  apply le_trans (cube_mag _ _)
+  apply cube_le
+  intro s hs
+  rw [mag_mul, mag_chi, mul_one]
+  exact h s hs
+
+theorem mean_square {c : Word → R} {d : Nat} {e a b : R} (h : Controlled c d e a b) :
+    cube (fun w => (synthesis c d w)^2) d ≤ 2^d * (e^2 * (a^2+b^2)^d) := by
+  rw [parseval, ← cube_cost, ← cube_scale d (e^2)]
+  apply mul_le_mul_of_nonneg_left _ (growth_nn _)
+  apply cube_le
+  intro s hs
+  rw [← cost_sq, ← mul_pow]
+  have hs' := h s hs
+  have hm : mag (c s)^2 = (c s)^2 := by unfold mag; split <;> grind
+  rw [← hm, pow_two, pow_two]
+  exact product_le (mag_nn _) (le_trans (mag_nn _) hs') hs' hs'
+
+/-- Missing words force a squared loss of at least m^2 each. -/
+theorem missing {c : Word → R} {d : Nat} {e a b m : R} (h : Controlled c d e a b)
+    (miss : Word → Bool) (hm : 0 ≤ m)
+    (forced : ∀ w, w.length = d → miss w = true → synthesis c d w ≤ -m) :
+    m^2 * cube (fun w => if miss w then (1:R) else 0) d ≤ 2^d * (e^2 * (a^2+b^2)^d) := by
+  apply le_trans _ (mean_square h)
+  rw [← cube_scale]
+  apply cube_le
+  intro w hw
+  split
+  · next hmiss =>
+    have hl : m ≤ -synthesis c d w := by have := forced w hw hmiss; grind
+    have hs := product_le hm (le_trans hm hl) hl hl
+    grind
+  · rw [mul_zero]; exact sq_nonneg
+
+end Errors
+
+section Application
+variable [Field R] [LE R] [LT R] [LawfulOrderLT R] [IsLinearOrder R] [OrderedRing R]
+  [DecidableLE R]
+
+omit [DecidableLE R] in
+theorem eight_pos (d : Nat) : 0 < (8:R)^d := by
+  induction d with
+  | zero => rw [pow_zero]; exact zero_lt_one
+  | succ d ih => rw [pow_succ]; exact mul_pos ih (by grind)
+
+/-- The smoothed quantity is normalized using 8f in each coordinate.
+The three fields separate the common mean, parity estimates and support. -/
+structure Smoothed (p m e : R) (d : Nat) (sharp : Word → R) where
+  c : Word → R
+  main : R
+  mean : m ≤ main
+  coeff : Controlled c d e 4 (256 / (15*p))
+  support : ∀ w, w.length = d → main + synthesis c d w ≤ 8^d * sharp w
+
+variable {p m e : R} {d : Nat} {sharp : Word → R}
+
+theorem Smoothed.lower (s : Smoothed p m e d sharp) (w : Word) (hw : w.length = d) :
+    m - e * (Sign.base p)^d ≤ 8^d * sharp w := by
+  have hl := (mag_le.mp (uniform s.coeff w)).1
+  have hh := s.support w hw
+  have hm := s.mean
+  unfold Sign.base
+  grind
+
+theorem Smoothed.all_hit (s : Smoothed p m e d sharp) (h : e * (Sign.base p)^d < m)
+    (w : Word) (hw : w.length = d) : 0 < sharp w := by
+  have he := s.lower w hw
+  have hp := eight_pos (R := R) d
+  exact (Field.IsOrdered.mul_lt_mul_iff_of_pos_left hp).mp (by rw [mul_zero]; grind)
+
+theorem Smoothed.missing_bound (s : Smoothed p m e d sharp) (hm : 0 ≤ m) :
+    m^2 * cube (fun w => if sharp w ≤ 0 then (1:R) else 0) d ≤
+    2^d * (e^2 * (4^2 + (256/(15*p))^2)^d) := by
+  have h := missing s.coeff (fun w => decide (sharp w ≤ 0)) hm (by
+    intro w hw hw'
+    have hn : sharp w ≤ 0 := of_decide_eq_true hw'
+    have hs := s.support w hw
+    have he := mul_nonpos_of_nonneg_of_nonpos (power_nn (by grind : (0:R) ≤ 8) d) hn
+    have hl := s.mean
+    grind)
+  simpa only [decide_eq_true_eq] using h
+
+end Application
+
+section Cosets
+
+def xor : Word → Word → Word
+  | [], _ => []
+  | _, [] => []
+  | a :: u, b :: v => (a ^^ b) :: xor u v
+
+theorem xor_length {u v : Word} {d : Nat} (hu : u.length = d) (hv : v.length = d) :
+    (xor u v).length = d := by
+  induction u generalizing d v with
+  | nil => exact hu
+  | cons a u ih =>
+    cases v with
+    | nil => simp at hu hv; omega
+    | cons b v =>
+      simp only [List.length_cons] at hu hv
+      rw [xor, List.length_cons, ih (d := u.length) rfl (by omega)]
+      exact hu
+
+variable [CommRing R]
+
+theorem cube_translate {d : Nat} {u : Word} (hu : u.length = d) (f : Word → R) :
+    cube (fun v => f (xor u v)) d = cube f d := by
+  induction u generalizing d f with
+  | nil => subst d; rfl
+  | cons a u ih =>
+    subst d
+    rw [List.length_cons, cube, cube]
+    cases a <;> simp only [xor, Bool.false_xor, Bool.true_xor, Bool.not_false, Bool.not_true,
+      ih (d := u.length) rfl (fun v => f (false :: v)),
+      ih (d := u.length) rfl (fun v => f (true :: v))] <;> grind
+
+theorem chi_xor {u v : Word} {d : Nat} (hu : u.length = d) (hv : v.length = d)
+    (s : Word) : (chi s (xor u v) : R) = chi s u * chi s v := by
+  induction u generalizing d v s with
+  | nil =>
+    have : v = [] := List.eq_nil_of_length_eq_zero (by simp at hu; omega)
+    subst v; cases s <;> simp only [chi, xor, mul_one]
+  | cons i u ih =>
+    cases v with
+    | nil => simp at hu hv; omega
+    | cons j v =>
+      cases s with
+      | nil => rw [chi, chi, chi, one_mul]
+      | cons k s =>
+        have hl : v.length = u.length := by simp at hu hv; omega
+        rw [xor, chi, chi, chi, ih rfl hl s]
+        cases i <;> cases j <;> cases k <;> simp <;> grind
+
+/-- A linear parametrization of a subgroup. Redundant parameters are allowed. -/
+structure Subspace (r d : Nat) where
+  image : Word → Word
+  size : ∀ w, w.length = r → (image w).length = d
+  linear : ∀ u v, u.length = r → v.length = r → image (xor u v) = xor (image u) (image v)
+
+variable {r d : Nat}
+
+def annihilates (R : Type u) [CommRing R] (V : Subspace r d) (s : Word) : Prop :=
+  ∀ u, u.length = r → (chi s (V.image u) : R) = 1
+
+variable [LE R] [LT R] [LawfulOrderLT R] [IsLinearOrder R] [OrderedRing R]
+  [DecidableLE R]
+
+theorem character_vanish (V : Subspace r d) (s : Word) (h : ¬ annihilates R V s) :
+    cube (fun v => (chi s (V.image v) : R)) r = 0 := by
+  apply Classical.byContradiction
+  intro hn
+  apply h
+  intro u hu
+  let F := fun v => (chi s (V.image v) : R)
+  have he : cube F r = F u * cube F r := by
+    rw [← cube_scale]
+    apply Eq.trans (cube_translate hu F).symm
+    apply cube_congr
+    intro v hv
+    unfold F
+    rw [V.linear u v hu hv, chi_xor (V.size _ hu) (V.size _ hv)]
+  have hm := mag_chi (R := R) s (V.image u)
+  change mag (F u) = 1 at hm
+  change cube F r ≠ 0 at hn
+  change F u = 1
+  unfold mag at hm
+  split at hm
+  · exact hm
+  · have hneg : F u = -1 := by grind
+    rw [hneg, Ring.neg_mul, one_mul] at he
+    grind
+
+open Classical in
+noncomputable def dualCost (V : Subspace r d) (a b : R) : R :=
+  cube (fun s => if annihilates R V s then cost a b s else 0) d
+
+omit [LawfulOrderLT R] [DecidableLE R] [LT R] [IsLinearOrder R] [OrderedRing R] [LE R] in
+theorem cube_exchange (d r : Nat) (c : Word → R) (f : Word → Word) :
+    cube (fun w => synthesis c d (f w)) r =
+      cube (fun s => c s * cube (fun w => chi s (f w)) r) d := by
+  unfold synthesis
+  rw [cube_flip r d (fun w s => c s * chi s (f w))]
+  simp only [cube_scale]
+
+
+
+end Cosets
+
+section Average
+variable [Field R] [LE R] [LT R] [LawfulOrderLT R] [IsLinearOrder R]
+  [OrderedRing R] [DecidableLE R]
+variable {d r : Nat} {a b e : R} {c : Word → R}
+
+theorem coset_bound (V : Subspace r d) {w : Word} (hw : w.length = d)
+    (h : Controlled c d e a b) :
+    mag (cube (fun v => synthesis c d (xor w (V.image v))) r) ≤
+    2^r * (e * dualCost V a b) := by
+  classical
+  rw [cube_exchange d r c (fun v => xor w (V.image v)), dualCost,
+      ← cube_scale d e, ← cube_scale d ((2:R)^r)]
+  apply le_trans (cube_mag _ _)
+  apply cube_le
+  intro s hs
+  have ht : cube (fun v => (chi s (xor w (V.image v)) : R)) r =
+      chi s w * cube (fun v => chi s (V.image v)) r := by
+    rw [← cube_scale]
+    exact cube_congr (fun v hv => chi_xor hw (V.size _ hv) s)
+  rw [ht]
+  split
+  · next ha =>
+    have hu : cube (fun v => (chi s (V.image v) : R)) r = 2^r := by
+      rw [cube_congr (g := fun _ => (1:R)) ha, cube_const, mul_one]
+    rw [hu, mag_mul, mag_mul, mag_chi, mag_of_nn (growth_nn r), one_mul, mul_comm]
+    exact mul_le_mul_of_nonneg_left (h s hs) (growth_nn r)
+  · next ha =>
+    rw [character_vanish V s ha, mul_zero, mul_zero, mag_of_nn (le_refl _), mul_zero, mul_zero]
+    exact le_refl _
+
+/-- The coset conclusion follows from averaging the error. No assumption
+on cancellation between errors is required. -/
+theorem Smoothed.coset_hit {p m : R} {sharp : Word → R} (s : Smoothed p m e d sharp)
+    (V : Subspace r d) {w : Word} (hw : w.length = d)
+    (h : e * dualCost V 4 (256/(15*p)) < m) :
+    ∃ v, v.length = r ∧ 0 < sharp (xor w (V.image v)) := by
+  apply Classical.byContradiction
+  intro hn
+  have he : cube (fun v => synthesis s.c d (xor w (V.image v))) r ≤
+      cube (fun _ => -m) r := by
+    apply cube_le
+    intro v hv
+    have hh : sharp (xor w (V.image v)) ≤ 0 := by
+      apply Classical.byContradiction
+      intro hg
+      exact hn ⟨v, hv, not_le.mp hg⟩
+    have hs := s.support _ (xor_length hw (V.size v hv))
+    have hm := s.mean
+    have hl := mul_nonpos_of_nonneg_of_nonpos (le_of_lt (eight_pos d)) hh
+    grind
+  rw [cube_const] at he
+  have hb := (mag_le.mp (coset_bound V hw s.coeff)).1
+  have h₂ : (0 : R) < 2^r := by
+    have := pos_natCast_of_pos (R := R) (2^r) (Nat.pow_pos (by decide))
+    rw [Semiring.natCast_pow] at this
+    simpa only [← ofNat_eq_natCast] using this
+  have := mul_lt_mul_of_pos_left h h₂
+  grind
+
+end Average
+end Walsh
 
 end JointSatoTate
