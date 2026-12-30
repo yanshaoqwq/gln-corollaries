@@ -182,6 +182,12 @@ For rational binary forms of degree at least three with nonzero discriminant, [F
 
 [Higher-root minima](HigherRootMinima.md) proves sharpness of Chen's Proposition 4.1 when $e=0$ and $p\ge7$, including $7$ and $31$, and of Hayani's $p-1$ construction at every Fermat prime. At $11$ and $13$ the respective upper bounds $5632$ and $6656$ in Chen's §4.2 are halved by two complements of order $256$. A restriction on all orders below $24p^2$ proves minimality. The bounds concern a single pair. [Root tables](RootTables.md) treats simultaneous prescription and equality patterns in a common group.
 
+## Prime-root counts with equal class sizes
+
+[Hayani, Definition 3.1 and Question 2](https://arxiv.org/abs/2607.23150v1) studies pairs first distinguished at a given squarefree index. For prime index $p$, [Jingzhi Chen, Theorem 1.2](https://doi.org/10.5281/zenodo.25683915) gives the unrestricted minimum $4p$. Equal class sizes appear in the fusion criterion of [Fiorilli and Jouve, Theorem 1.1 and the following remark](https://arxiv.org/abs/2012.12245v2) for square-root counts.
+
+[Prime-root counts](PrimeTables.md) fixes the exponent $pq$, the target order $q$ and the number of distinct counts in a metabelian group. At $L=p$, [Root tables](RootTables.md#theorem-1) already gives arithmetic progressions and logarithmic growth of $\log |G|$ in their length for fixed primes. The new bounds match up to absolute constants as both primes vary. The lower bound counts the possible fixed dimensions and failures of linear equations in the derived subgroup.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
