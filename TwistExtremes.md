@@ -1,0 +1,878 @@
+# Simultaneous edge values in all quadratic subfields of a multiquadratic field
+
+**Abstract.** For distinct primes $q_1,\ldots,q_r\in(X,2X]$ in a fixed arithmetic progression, consider the $2^r-1$ quadratic subfields of $\mathbb{Q}(\sqrt{q_1},\ldots,\sqrt{q_r})$. We twist a fixed list of mixed symmetric powers of elliptic curves by the corresponding quadratic characters and study the values at the unitary edge $s=1$. The curves are non-CM and pairwise geometrically nonisogenous. Each mixed power has odd total degree. A pattern prescribes a large or a small value independently in each coordinate. Under the hypotheses of §2, the largest common signed logarithmic margin in the worst pattern is asymptotic to
+
+$$
+\frac{c}{D_r}\bigl(\log\log\log X-\log(r\log 2)\bigr)
+\qquad (2\le r=o(\log\log X)).
+$$
+
+Here $c$ is a joint trace integral and $D_r$ is a Walsh norm, equal to $(2^r-1)2^{-r/2}$ in even rank. The same asymptotic holds for logarithms relative to the untwisted values, which encode quadratic base change. It also describes the unscaled radius of a cube in which every target can be approximated by many prime tuples. For the converse we fix the pattern before deleting the classes occupied by small primes from a dual test. In growing even rank an additive formula determines when the scaled margin loses $c\log(r\log 2)+O(1)$ from $c\log\log\log X$ and when the loss stays bounded.
+
+## 1. Statements
+
+### Curves, fields and coordinates
+
+Let $E_1,\ldots,E_d$ be non-CM elliptic curves over $\mathbb{Q}$, pairwise nonisogenous over $\overline{\mathbb{Q}}$. Fix $k\ge1$ distinct nonzero multi-indices $m(j)\in\mathbb{Z}_{\ge0}^d$ of **odd total degree**. Write $\Pi_j$ for the unitary normalization of
+
+$$
+\bigotimes_{i=1}^d\operatorname{Sym}^{m(j)_i} H^1(E_i).
+$$
+
+We use the full finite $L$-function, including bad primes. For weight $h=\sum_i m(j)_i$ the edge $s=1$ corresponds to $1+h/2$ in motivic coordinates. The center in unitary coordinates is $1/2$.
+
+Fix a finite set $S$ of primes containing $2$ and every prime of bad reduction of any $E_i$. Put $M=8\prod_{p\in S,\,p>2}p$. For an integer $r\ge1$ let $\boldsymbol{q}$ range over ordered $r$-tuples of distinct primes $X<q_i\le 2X$ with $q_i\equiv1\bmod M$. Set
+
+$$
+G=\mathbb{F}_2^r,\qquad G^{\ast}=G\setminus\{0\},\qquad
+N=2^r,\qquad \chi_b(g)=(-1)^{b\cdot g}.
+$$
+
+For $b\in G^{\ast}$ let $d_b=\prod_{i:b_i=1}q_i$ and let $\xi_b$ be the Kronecker character $\left(\frac{d_b}{\,\cdot\,}\right)$. Our two arrays are
+
+$$
+Z_{jb}=\log\frac{L(1,\Pi_j\otimes\xi_b)}{L(1,\Pi_j)},\qquad
+Z^{\mathrm{raw}}_{jb}=\log L(1,\Pi_j\otimes\xi_b).
+$$
+
+The $L$-values are positive under our hypotheses. The fields $K_b=\mathbb{Q}(\sqrt{d_b})$ exhaust the quadratic subfields of $\mathbb{Q}(\sqrt{q_1},\ldots,\sqrt{q_r})$ without repetition. Quadratic base change gives
+
+$$
+Z_{jb}=\log\frac{L(1,\mathrm{BC}_{K_b}\Pi_j)}{L(1,\Pi_j)^2}.
+$$
+
+Write $l_j=\log L(1,\Pi_j)$ and let $\mathbf{l}$ have the column $l=(l_j)_{j=1}^k$ at every $b$. Then $Z^{\mathrm{raw}}=Z+\mathbf{l}$.
+
+### The two constants
+
+On $[-2,2]^d$ take the product probability measure $\mu$ with marginal $\sqrt{4-x^2}\,dx/(2\pi)$. Define $U_m$ by $U_m(\cos\theta)=\sin((m+1)\theta)/\sin\theta$ with the continuous endpoint values. Put
+
+$$
+A_j(x)=\prod_i U_{m(j)_i}(x_i/2),\qquad
+c=\min_{\substack{v\in\mathbb{R}^k\\ \|v\|_1=1}}\int |v\cdot A(x)|\,d\mu(x).
+$$
+
+All entries use the same $x$. For instance $x_1,x_2,x_3,x_1x_2x_3$ can occur together. The polynomials $A_j$ are orthonormal by sine orthogonality with measure $(2/\pi)\sin^2\theta\,d\theta$ in each angle. For $\|v\|_1=1$ this gives
+
+$$
+1/k\le\|v\|_2^2=\int (v\cdot A)^2\,d\mu
+\le\max_j\|A_j\|_\infty\int|v\cdot A|\,d\mu.
+$$
+
+Thus $c>0$, and the minimum exists by compactness.
+
+For $s_b\in\{-1,1\}$ on $G^{\ast}$ define
+
+$$
+J_s(g)=\sum_{b\ne0}s_b\chi_b(g),\qquad
+D_r=\max_s\mathbb{E}_g|J_s(g)|,\qquad
+\mathbb{E}_g=N^{-1}\sum_{g\in G}.
+$$
+
+We prove $D_r\asymp\sqrt N$ in §4.1, with $D_1=1$ and $D_r=(N-1)/\sqrt N$ for even $r$. For a single standard trace, $c=\pi^{-1}\int_0^2 x\sqrt{4-x^2}\,dx=8/(3\pi)$. In rank two the three simultaneous twists therefore have worst unscaled leading coefficient $16/(9\pi)$.
+
+### The worst margin and the interpolation radius
+
+Use natural logarithms and put
+
+$$
+Y=\log X,\qquad B=\log Y,\qquad L_N=\log N=r\log 2,\qquad H=\log(B/L_N).
+$$
+
+The arithmetic assertions of all four theorems assume the hypotheses in §2. Unless otherwise specified, $X$ is sufficiently large and
+
+$$
+r\ge2,\qquad N\le Y/B^{12}. \tag{1}
+$$
+
+In particular $H>0$. All estimates are uniform in this range with constants depending only on the fixed data unless further dependence is indicated. For $Q=Z$ or $Z^{\mathrm{raw}}$ and a sign array $\sigma\in\{\pm1\}^{k\times G^{\ast}}$ put
+
+$$
+t_\sigma(Q)=\min_{j,b}\sigma_{jb}D_r Q_{jb},\qquad
+P_Q=\min_{\sigma}\max_{\boldsymbol{q}} t_\sigma(Q(\boldsymbol{q})).
+$$
+
+The tuple may depend on the entire pattern. For $\eta\ge0$ let $I_Q(\eta)$ be the supremum of radii $R\ge0$ such that every real array $\|t\|_\infty\le R$ admits a tuple with $\|D_r Q(\boldsymbol{q})-t\|_\infty\le\eta$. Set $I_Q(\eta)=0$ if no such radius exists. Both quantities use the scale $D_r$. Approximating a vertex $R\sigma$ gives $t_\sigma(Q)\ge R-\eta$. A lower bound on signed margins alone does not give simultaneous approximation.
+
+**Theorem 1 (simultaneous law).** Let $\eta=CB^{-2}$ or $CB^{-3}$ for a sufficiently large fixed $C$. For either array, if $H\to\infty$, equivalently $r=o(B)$, then
+
+$$
+P_Q\sim cH,\qquad I_Q(\eta)\sim cH. \tag{2}
+$$
+
+For the additive estimates in this range put
+
+$$
+V_0=\max(8,N/H),\qquad J_0=\log(B/\log V_0).
+$$
+
+In either parity $P_Q$ and $I_Q(\eta)$ are each at least $cJ_0-O(1)$. In **even rank** we have
+
+$$
+P_Q=cJ_0+O(1),\qquad I_Q(\eta)=cJ_0+O(1). \tag{3}
+$$
+
+In either parity, $H\ge c_0N$ for fixed $c_0>0$ gives $c\log B+O_{c_0}(1)$ for both quantities. For every fixed $r\ge1$ both quantities equal $c\log B+O_r(1)$. Section 8.2 gives the extension to $r=1$.
+
+For **ratios**, if both $H\to\infty$ and $N/H\to\infty$, the two-sided approximation bounds sharpen to
+
+$$
+\begin{aligned}
+ I_Z(\eta)&\ge cJ_0-o(1) &&\text{in either parity},\\
+ I_Z(\eta)&\le cJ_0+c\log 2+o(1) &&\text{in even rank}.
+\end{aligned}
+$$
+
+All interpolation lower bounds here hold with the per-target count of Theorem 2.
+
+### When the growth penalty applies
+
+At fixed rank, replacing $\log B$ by $H$ changes the answer by a bounded amount. In particular, at fixed even rank the **unscaled** worst margin is $c\sqrt N\,\log B/(N-1)+O_r(1)$. At fixed odd rank the corresponding coefficient is $c/D_r$.
+
+For **growing even rank** with $H\to\infty$, (3) makes the loss from $c\log B$ in either scaled quantity equal to
+
+$$
+c\log\log V_0+O(1).
+$$
+
+This loss is $c\log(r\log 2)+O(1)$ precisely along sequences on which $H\le N^{1-\epsilon}$ eventually for some fixed $\epsilon>0$. Indeed $J_0-H=\log(L_N/\log V_0)$ stays bounded exactly when $\log V_0\asymp L_N$. As $L_N\to\infty$, this is equivalent to $V_0=N/H\ge N^\epsilon$ eventually for some $\epsilon>0$. In this range both quantities are $cH+O_\epsilon(1)$. This covers $H=O(r\sqrt N)$, in particular $H=O(\sqrt N)$, and gives $c(1-\alpha)\log B+O(1)$ for even $r\asymp B^\alpha$, $0<\alpha<1$.
+
+The loss is bounded exactly when $N/H=O(1)$ in this growing even regime. Intermediate losses occur. For example $H=N/\log N$ gives $c\log\log\log N+O(1)$. On taking $\log B=N^2$ and $r\to\infty$, condition (1) holds and $H=N^2-\log L_N$. Here the loss is bounded in **both** parities although $c\log(r\log 2)$ diverges.
+
+For **growing odd rank**, (2) controls relative error. The error in the one-sided obstruction (30) depends on the convergence of finite Walsh maxima, from which we draw no general $O(1)$ additive bound. Two-sided approximation permits a different test. For example, §6.2 proves $I_Q(\eta)=cH+O_\epsilon(1)$ for either parity if $H\to\infty$ and $H\le N^{1/2-\epsilon}$ with fixed $\epsilon>0$. The distinction between relative and additive precision applies to both arrays.
+
+### Quantitative lower bounds
+
+**Theorem 2 (interpolation).** Throughout (1), there are constants $C_1,C_2,C_3>0$ such that every real target with
+
+$$
+\|t\|_\infty\le cH-C_1\frac{\log(2r)}{r}-\Delta_Q,\qquad
+\Delta_Z=0,\qquad \Delta_{Z^{\mathrm{raw}}}=2\|l\|_\infty \tag{4}
+$$
+
+admits at least $\exp(rY-C_2rY/B)=X^{r(1-o(1))}$ ordered tuples satisfying
+
+$$
+\|D_r Q(\boldsymbol{q})-t\|_\infty\le C_3 B^{-3}.
+$$
+
+A negative radius makes no assertion. For $r>B/(3\log 2)$ the same conclusion holds for $Z$ with radius $(6c\log B-O(1))/B$. In particular $L_N/B\to\rho\in(0,1)$ allows ratio interpolation to radius $c\log(1/\rho)-o(1)$. We do not obtain a matching constant for bounded $H$.
+
+### Fixed demands for upper bounds
+
+Fix a minimizer $v$ for $c$. For any frequency signs $s_b$ set $\sigma_{jb}=\operatorname{sgn}(v_j)s_b$, choosing either sign at zeros. Each demand below may depend on $r$ and the list. It is fixed before the tuple is chosen and works for **every** tuple.
+
+**Theorem 3 (obstructions).** Assume (1). In even rank split $b=(b',b'')$ in equal halves and use $s_b=(-1)^{b'\cdot b''}$. For both arrays,
+
+$$
+t_\sigma(Q)\le
+ c\log\frac{2B+L_N}{L_N/2}
+ +O\left(\frac{1+H}{r\sqrt N}+\frac{1}{r}+\frac{\log B}{B}\right). \tag{5}
+$$
+
+If $\|D_r Q-a\sigma\|_\infty\le\eta$, $a,\eta\ge0$, then
+
+$$
+a\le c\log\frac{2B+L_N}{L_N}
+  +O\left(\frac{1+H}{r}+\frac{\log B}{B}+\eta\right). \tag{6}
+$$
+
+In every rank a maximizing $s$ for $D_r$ gives the uniform bound $t_\sigma(Q)\le c\log B+O(1)$, including the above even demand. For this maximizing demand and either array, if $a,\eta\ge0$ and $\|D_r Q-a\sigma\|_\infty\le\eta$, then
+
+$$
+a\le c\log\frac{2B+L_N}{L_N}
+ +O\left(\frac{1+H}{\sqrt r}+\frac{\log B}{B}+\eta\right). \tag{7}
+$$
+
+Here $(1+H)/\sqrt r$ may be replaced by $(1+H+\log r)/r$. In growing odd rank there is a possibly different fixed demand with $t_\sigma(Q)\le (1+o_r(1))(cH+O(1))$ for both arrays. Section 6 gives the dependence on a finite spectral maximum. No rate of convergence for that maximum is assumed.
+
+Testing a single vertex bounds the interpolation radius. In particular, if $r\to\infty$, $H=o(r)$ and $\eta$ is as in Theorem 1, (4) and the sharper form of (7) give in either parity
+
+$$
+cH-o(1)\le I_Z(\eta)\le cH+c\log(2+L_N/B)+o(1).
+$$
+
+This includes bounded $H$. When $H\to\infty$, §6.2 extends the bound with limiting gap at most $c\log 2$ to $\log H=o(\log N)$ in either parity. The even-rank estimate around $cJ_0$ in Theorem 1 covers the wider range $N/H\to\infty$ with $H\to\infty$. None of these bounds identifies an optimal additive constant.
+
+### Fixed rank and individual patterns
+
+For real arrays $\lambda$ with columns $\lambda_b\in\mathbb{R}^k$ define
+
+$$
+\begin{aligned}
+W(g)&=\sum_{b\ne0}\lambda_b\chi_b(g),\qquad R=\max_g\|W(g)\|_1,\\
+h_{\mathcal{K}}(\lambda)&=\int\max_{g\in G} A(x)\cdot W(g)\,d\mu(x).
+\end{aligned} \tag{8}
+$$
+
+By the finite-dimensional support function theorem this continuous sublinear function is the support function of a unique compact convex set $\mathcal{K}$. The inradius computation in §4 shows that it has interior. We use the entrywise $\ell^1$ norm of arrays.
+
+**Theorem 4 (fixed rank).** For each fixed $r\ge1$, $\mathcal{K}$ is centrally symmetric with exact centered sup-norm inradius $c/D_r$. The actual set of arrays $Q(\boldsymbol{q})$ has sup-norm Hausdorff distance $O_r(1)$ from $(\log B)\mathcal{K}$. For each pattern,
+
+$$
+\max_{\boldsymbol{q}}\min_{j,b}\sigma_{jb}Q_{jb}
+=(\log B)\min_{\substack{p_{jb}\ge0\\\sum p_{jb}=1}}
+ h_{\mathcal{K}}\big((\sigma_{jb}p_{jb})_{jb}\big)+O_r(1). \tag{9}
+$$
+
+### Relation to Artin values
+
+Asif Zaman and Haonan Zhao, *Extreme values of Artin $L$-functions at $s=1$* ([arXiv:2610.40267v1](https://arxiv.org/abs/2610.40267v1), Theorems 1.4 and 4.1), treat fixed nontrivial finite abelian groups $G$ unconditionally. For each $g\in G$, Theorem 1.4 gives infinitely many $G$-extensions of $\mathbb{Q}$ on which the absolute leading Laurent coefficients at $1$ have orders $(\log\log(3q(\chi)))^{\Re\chi(g)-\langle\chi,1\rangle}$ simultaneously for all characters $\chi$, with $q(\chi)$ the analytic conductor. Theorem 4.1 prescribes Frobenius elements $c_p$ varying with $p$ and ensures that the primes $\lambda(G)\le p\le(\log q(\chi))^\delta$ are unramified, for some $\delta>0$. It gives simultaneous short prime sums with bounded errors for $\log L(1,\chi)$ and comparable logarithmic conductors for the nontrivial irreducible characters. This includes fixed elementary abelian $2$-groups. We also prescribe small-prime Frobenius, here for twists of nonzero mixed elliptic coefficient systems of odd total degree. We prescribe large or small values independently for every system and every nontrivial character. Our conditional law allows $r=o(\log\log X)$, with quantitative interpolation throughout (1).
+
+### Plan of the proof
+
+Sections 2 and 3 give a uniform short Euler product and a joint harmonic trace estimate. Section 4 determines the exact cube constant and controls the error in growing dimension. Section 5 realizes targets with prime tuples. Section 6 chooses the demands before any prime classes are known. Section 7 exchanges mass between an early prime interval and a continuous distribution of classes to obtain the additive refinement. Section 8 completes the proofs and interprets the unscaled values. Section 9 describes the finite inequalities verified in Lean.
+
+## 2. Arithmetic hypotheses and normalization
+
+We assume the clauses specified below from [`constantterm/gln`, revision `9924a353b78b2920c20fdf585ae0e302d6206451`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37619-L37670) in their usual mathematical interpretation. All source links in this section refer to statements in the pinned `Challenge.lean`. The finite Walsh inequalities in §4.1 and the support bounds (19) are unconditional. We use classical theorems in their standard forms.
+
+Section 3 needs the untwisted products for **every nonzero multi-index of either parity**, with no degree bound. For the fixed target list it also needs all the quadratic twists in §1. In each case, with the full local factors described below, the completion
+
+$$
+F(s)=C^{s/2}\prod_{\nu=1}^{n}\Gamma_{\mathbb{R}}(s+\mu_\nu)L(s),
+\qquad \Gamma_{\mathbb{R}}(s)=\pi^{-s/2}\Gamma(s/2)
+$$
+
+is entire of order at most one, satisfies $F(s)=\varepsilon\overline{F(1-\bar s)}$ with $|\varepsilon|=1$, and has all its zeros on $\Re s=1/2$. Here $C$ denotes the conductor. We need the analogous input for all primitive nonprincipal Dirichlet characters, including nonreal ones, and RH for the Riemann zeta function in the prime count. No uniform constant in the entire-function order bound is needed.
+
+### 2.1. Irreducibility and cuspidality
+
+Use étale $H^1$ with **geometric** Frobenius. Its good polynomial is $t^2-a_i(p)t+p$ where $a_i(p)=p+1-\#E_i(\mathbb{F}_p)$. Work over $\overline{\mathbb{Q}}_\ell$. The Weil pairing identifies each determinant with the inverse cyclotomic character. By Serre's open image theorem the connected algebraic monodromy of the joint representation projects onto every $\mathrm{GL}_2$. The derived Lie algebra lies in the product of the $\mathfrak{sl}_2$ and surjects on each. Its solvable radical has solvable ideal image in each projection, hence vanishes. Exactly one simple summand maps onto each factor, isomorphically, since distinct images commute.
+
+If a simple summand covered two factors, their projection would be diagonal after conjugation, by innerness of automorphisms of $\mathfrak{sl}_2$. Any pair $(X,Y)$ in the projection of the full Lie algebra normalizes that diagonal, so $[X-Y,Z]=0$ for all traceless $Z$. The difference is scalar and is traceless by equality of the two determinant characters. Thus the two standard representations admit an intertwiner fixed by the connected group in characteristic zero. The inverse image of the identity component in Galois is closed of finite index, hence open. Faltings's isogeny theorem over the corresponding finite extension contradicts geometric nonisogeny. Invariants in this Hom space commute with scalar extension since finitely many linear equations suffice in finite dimension. It follows that the derived group contains the full product of the special linear groups.
+
+For a nonzero $m$ set $h=\sum_i m_i$ and $n=\prod_i(m_i+1)>1$. The external tensor product of the irreducible symmetric powers of these special linear groups is irreducible, allowing trivial factors. Zariski density gives absolute Galois irreducibility. Scalar twisting preserves it. Continuity comes from étale cohomology. Smooth proper base change gives unramifiedness outside $\ell$ and the bad primes, and de Rham comparison for smooth proper varieties gives the de Rham condition at $\ell$. These properties persist under tensor operations, passage to summands and finite image twists. The good roots have modulus $\sqrt p$ by Hasse's theorem, so all the product roots have modulus $p^{h/2}$ away from a finite set.
+
+Use [`Results.words`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37621-L37625) to fix common local correspondence data via [`LocalCorrespondence.LLC`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8289), the [automorphic dictionary](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23653-L23654), [`Model.MultiplicityOne`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23634) and [`Field.Choices`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L24303-L24304). In particular we may choose a number field chart and a field isomorphism $\iota:\overline{\mathbb{Q}}_\ell\simeq\mathbb{C}$. The representation just constructed satisfies [`Geometric`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23677-L23685) and [`Field.IsPure`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L24164-L24167). In the latter statement the inverse of an arithmetic Frobenius lift acts on the representation.
+
+Apply [`Results.purity_and_riemann_hypothesis`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37643-L37645), specifically [`Field.PureRepresentations`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L24284-L24285), to this entire representation. It supplies a parameter family $\psi$, factor data and a multiplicity satisfying [`IsLFunction`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L24241-L24245) and [`IsGaloisSide`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L24258-L24264). The family is isobaric with exponent set $\{-h/2\}$. By irreducibility, `IsGaloisSide.cuspidal` gives a cuspidal representation with this parameter. Consequently [`Forms.unique` and `Forms.isobaric`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23587-L23597) identify its isobaric multiset as a singleton of rank $n$.
+
+Normalize by the **real** norm twist $+h/2$. In [`Results.functoriality_all_representations`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37658-L37659) use [`SectionsAndComplements.Close.FunctorialLifts.Result` and `OverField`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L32878-L32881). The clause [`Operations.twist`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L32757) shifts the local arguments by $+h/2$ and sends the exponent set to $\{0\}$. By [`Models` with `Along.twist`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L32807-L32816), the multiset is mapped by `normTwist`, preserving its cardinality. This gives a unitary singleton. The separate clause [`Commutes.twist`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L32792) concerns integral Tate twists and cannot perform this normalization for odd $h$. A quadratic character enters as a tensor factor.
+
+The [`poles`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L21812-L21820) multiset counts purely imaginary norm characters. Our singleton has rank $n>1$, so none occurs. An arbitrary isobaric sum of rank greater than one could contain such a character. Equivalently, the multiplicity in `IsGaloisSide.pole` is zero by [`IsTateMultiplicity`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L24169), directly for odd weight and by irreducibility in dimension greater than one for even weight. This last point is needed for the even moments in §3.
+
+### 2.2. Local factors and conductor
+
+**Compatibility at every place.** Before normalizing, [`Corresponds`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L32312-L32313) asks for geometricity, semisimplicity, isobaricity and [matching](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23713-L23714). The last condition is [unramified Frobenius matching](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L9400-L9401) outside a finite set and follows from `IsGaloisSide.matching` applied to the family itself.
+
+Use [`Galois`, `Commutes.composite` and `Commutes.tensor`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L32786-L32804) with [`Lifts` and `Operations.product`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L32760-L32772). Apply the symmetric power in the monomial basis, a polynomial representation over $\mathbb{Q}$, to each curve with $m_i>0$. Form the [Galois tensor product](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23448-L23449) successively and include the quadratic factor when present. The latter comes from the weight-zero finite character by the same purity clause. The resulting parameter family corresponds to the same Galois representation as in §2.1, so `IsGaloisSide.matching` identifies the two families up to isomorphism.
+
+At every finite place [`IsLift`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L32302-L32305) intertwines the Weil actions and the exponentials of monodromy, hence monodromy by differentiation. For products [`Fam.IsTensorFamily`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8851-L8852) and [`IsTensorProductWD`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8081-L8083) use the tensor of the Weil actions and the monodromy $N_1\otimes 1+1\otimes N_2$. See also [`Model.LocalFactors`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23599-L23608). We take inertia invariants **after** forming the tensor.
+
+Run the construction with two auxiliary primes. The unnormalized Frobenius polynomials are rational and agree outside a finite set by the common good roots and quadratic signs. At those places the roots determine the semisimple unramified parameters. Multiplicity one identifies the two families. Thus at any finite $p$ we may use an auxiliary prime $\ell\ne p$. In the [compatible models](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L24249-L24256), `IsCompatible.factors` uses the [chart version of `IsSerreFactors`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L19564-L19578), while `IsGaloisSide.factors` uses the [intrinsic predicate and its compatibility with charts](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L24137-L24156). The clause [`Forms.places`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23587-L23588) supplies local models, and [`Model.Has`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23573-L23575) compares parameters through [`FamPar`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L9101-L9102) and [`FinPar`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8924-L8925). Both [Frobenius semisimplification](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L1210-L1212) and the [real norm twist](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L32297-L32298) preserve inertia and monodromy up to isomorphism. This comparison includes the Artin exponents and leaves no exceptional factor at the auxiliary prime.
+
+**Uniform bounds.** By [`Forms.bijection`, `Forms.cuspidal` and `OneRepresentation`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23579-L23590) the normalized family is the parameter of a unitary cuspidal representation. Thus [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37630-L37632), specifically [`Model.Ramanujan`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23632), gives temperedness. The [`Words` clause](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L22785-L22786) also gives finite and infinite temperedness for unitary multisets. Write each normalized finite factor as $\prod_{\nu=1}^n(1-\alpha_{p,\nu}p^{-s})^{-1}$, padding the list of roots with zeros. With $d'$ the twist discriminant, or $1$ in the untwisted case, we claim
+
+$$
+|\alpha_{p,\nu}|\le1,\qquad 0\le\mu_\nu\le h+2,\qquad
+\log C=n\log d'+O(n). \tag{10}
+$$
+
+In the [tempered block decomposition](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8088-L8094), the [Weil–Deligne relation](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8061-L8067) gives successive norm exponents $-a/2,-a/2+1,\ldots,a/2$ on a block of length $a+1$. Their sum is zero, so the determinant condition gives the underlying irreducible Weil representation a determinant of modulus one. Its inertia invariants vanish unless it is unramified, in which case it is a character. The monodromy kernel is the last term. Since geometric Frobenius has [norm](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8037-L8039) $p^{-1}$, each surviving root is a phase times $p^{-a/2}$. The equivalent description by a bounded Weil action and $\mathrm{SU}(2)$ gives the same rule in [`IsArtinFactor`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L21922-L21923) and [`euler`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L9838). For $p\notin S$ write $x_i(p)=a_i(p)/\sqrt p=2\cos\theta_i$. The two normalized roots $e^{\pm i\theta_i}$ give the untwisted first trace $\prod_i U_{m_i}(x_i(p)/2)$.
+
+At infinity the Hodge types of $H^1$ are $(1,0),(0,1)$. Its normalized real Weil parameter has circle weights $1,-1$ and trivial radial part. For the product singleton, [`IsCompatible.compatible`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L24249-L24252) invokes [`IsExact.weights`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L19510-L19512). A [Hodge–Tate index](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L24131-L24135) $j$ gives the pair $(h-2j,-h/2)$ on $\mathbb{C}^\times$, with second component the exponent of $|z|^2$. The norm twist sends it to $(h-2j,0)$. Thus the circle weights are sums of $h$ weights $\pm1$ and there are no imaginary shifts. Each pair of nonzero weights $\pm b$ with $b>0$ gives shifts $b/2,b/2+1$ by gamma duplication. At weight zero the real characters give shifts $0$ or $1$. Equivalently [`Factors.gamma`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L24119-L24123) uses the Hodge indices, sums of zeros and ones paired about $h/2$. This controls the shifts uniformly in the degrees.
+
+For [`IsConductor`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L22049-L22053) use [`IsArtinExponent`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L19613-L19617) and the [ramification sum](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L7133-L7143). At each fixed bad prime the original Weil parts kill a common sufficiently high upper ramification group, as do their symmetric powers and tensor products. Bounding codimensions by $n$ in the Swan integral gives $O(n)$ there. The tame term and the extra drop from the inertia invariants to their monodromy kernel are each at most $n$. At primes of $S$ the twisting character is locally trivial since $d'$ is a square locally by the congruences modulo $8$ and the odd primes of $S$. At each $q_i\mid d'$ a nontrivial tame scalar twist of an unramified parameter removes all inertia invariants, giving exponent exactly $n$. All other exponents vanish, and the base field has discriminant $1$. This proves (10).
+
+### 2.3. Completion and positivity
+
+Apply [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37634-L37637), specifically [`GrandRiemannIsobaric`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L22064-L22065), to the unitary singleton. In [`polar`, `IsEntireCompletedLFunction` and `Riemann`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L22044-L22060) the polar polynomial is $1$ and $\Xi$ includes the gamma factors without the conductor power. The dual has conjugate factors in unitary normalization. Indeed dualizing the bounded Weil part conjugates its phases and leaves the lengths of the special blocks unchanged. The invariant subspaces for inertia dualize as well. Comparison on the Euler half-plane therefore identifies the dual completion with $\overline{\Xi(\bar s)}$. The equation becomes
+
+$$
+\Xi(s)=\varepsilon C^{1/2-s}\overline{\Xi(1-\bar s)}.
+$$
+
+Multiplication by $C^{s/2}$ gives the asserted equation for $F$, preserving [order at most one](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L21843) and the zero line. The determinant pairing makes each normalized curve parameter self-dual. Symmetric powers, tensor products and quadratic twists preserve self-duality. Thus the finite roots at each prime are stable under conjugation, including on the invariant parts of each block length. By (10) real roots contribute positive factors for real $s>1$, and nonreal roots occur in conjugate pairs. Absolute convergence gives positivity there. Nonvanishing and regular gamma factors at $1$ then give positivity at the edge.
+
+The same input also follows from `IsLFunction.completed` and `IsLFunction.analytic` via [`Field.IsCompleted`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L24158-L24162) and [`Field.IsAnalytic`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L24175-L24181). With multiplicity zero [`LocalLanglandsTheory.Completes`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L9833-L9836) already includes $C^{s/2}$ and conjugate reflection after shifting the motivic argument to $s+h/2$. The clause `IsCompatible.conductor` specifies the [Artin conductor](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L19619-L19623).
+
+**Relation to the compact lift formulation.** The proof above suffices. For comparison, [`Results.riemann_hypothesis_automorphic_and_sato_tate`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37664-L37670) contains [`Lift.GrandRiemann`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L22006-L22015) and [`GrandRiemannLifts`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L22075-L22079). With all fields equal to the base, the [coset permutation action](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L9974-L9983) is trivial. Symmetric powers and tensor products of the unitary factors, with invariant Hermitian metrics and, when needed, the quadratic character on the Galois factor, give a continuous representation. The [local trace conditions](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L21920-L21962) and [`ListsConstituents`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L21974-L21976) specify the semisimple unitary parameters, including the nonidentity coset of $\mathbb{C}^\times$ in the real Weil group. The common constituent specification determines the same constituents in both clauses. Agreement at almost all finite places identifies the unitary lift with the singleton above. Cuspidality relies on the irreducibility argument of §2.1. Existence of an isobaric lift or the assertion [`GrandRiemannPairs`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L22069-L22073) alone would not supply it.
+
+### 2.4. Rank one and quadratic base change
+
+Use [`Model.StrongArtin`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23645-L23649) in [`Results.base_change_induction_strong_artin`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37639-L37641). For a primitive nonprincipal Dirichlet character $\chi$ modulo $q$, compose the action on the $q$th roots of unity with $\chi^{-1}$. Geometric Frobenius at $p\nmid q$ then gives $\chi(p)$. The clause [`Fam.Gal`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8854-L8859) gives the local data. For $p\mid q$ inertia maps onto the unit group of the $p$-primary factor of $q$ and acts trivially on the other factors. Primitivity makes the character nontrivial there, so the invariant space is zero and the local factor is $1$. At infinity complex conjugation acts by $\chi(-1)=(-1)^\kappa$, $\kappa\in\{0,1\}$. For the quadratic characters of §2.2 this family agrees with the one obtained by purity, by matching almost everywhere with the same finite character over $\overline{\mathbb{Q}}_\ell$.
+
+Global invariants vanish, so [`Model.Riemann`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23629-L23630) applies with empty polar list. Choose auxiliary data with `Aux.c` equal to $1$ by [`CompletedLDataExist`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L9328-L9329) in `Results.words`. By the [finite](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8115) and [archimedean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L9262-L9268) factor formulas with [geometric Frobenius](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L9284-L9299), the classical entire function $E(s)=\Gamma_{\mathbb{R}}(s+\kappa)L(s,\chi)$ satisfies `HasCompletedEulerProduct` for $\Re s>1$. Hence $E$ has order at most one and all its zeros are on the critical line. Restore $q^{s/2}$ and use the classical primitive character equation $F(s)=\varepsilon_\chi\overline{F(1-\bar s)}$, also for nonreal $\chi$. For zeta use the explicit RH clause in [the standard and pairs assertion](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37637).
+
+Finally the $q_i$ have independent square classes by their valuations. Each $d_b$ is squarefree and $1\bmod 4$, hence a fundamental discriminant. The index-two subgroups give precisely the fields in §1. By [`Model.Transfers`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L23641-L23643) and [`Fam.Res`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8840-L8842) we may restrict the local parameters to $K_b$. The local calculation is Artin formalism with $\operatorname{Ind}_{K_b}^{\mathbb{Q}}1=1\oplus\xi_b$, as in the [base change and induction parameters](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L22922-L22928) and the [transfer assertions](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L22941-L22954). Split primes give two copies of the original factor. At inert primes the roots $\alpha,-\alpha$ pair to give $1-\alpha^2p^{-2s}$ in the inverse factor. At ramified primes $q_i\mid d_b$ only the original factor survives. All primes in $S$ split. Thus
+
+$$
+L(s,\mathrm{BC}_{K_b}\Pi_j)=L(s,\Pi_j)L(s,\Pi_j\otimes\xi_b)
+$$
+
+on the Euler half-plane and by continuation at $1$. This proves the formula for $Z$.
+
+## 3. Uniform prime estimates
+
+### 3.1. From the zero line to a short Euler product
+
+Set $\mathcal{Q}(t)=\log C+n\log(h+|t|+3)$, taking $n=1,h=0$ for primitive nonprincipal Dirichlet characters. Let $\Lambda_L(p^a)=(\log p)\sum_\nu\alpha_{p,\nu}^a$, zero elsewhere, be the coefficients of $-L'/L$. Write $\Psi_L(u)=\sum_{m\le u}\Lambda_L(m)$. For $u,T\ge8$ we have
+
+$$
+\begin{aligned}
+|\Psi_L(u)|&\ll\sqrt u\,\log^2u\,\mathcal{Q}(u), \\
+\log L(1)&=\sum_{p\le T}\sum_{a\ge1}
+  \frac{\sum_\nu\alpha_{p,\nu}^a}{a p^a}
+  +O\left(T^{-1/2}\log T\,\mathcal{Q}(T)\right).
+\end{aligned} \tag{11}
+$$
+
+For complex characters the logarithm is continued from the Euler branch.
+
+The Euler product shows that $F$ is not identically zero, and the zero line gives $F(0)\ne0$. For $s,s_0$ away from the zeros, Hadamard factorization gives
+
+$$
+\frac{F'}{F}(s)-\frac{F'}{F}(s_0)
+=\sum_\rho\left(\frac{1}{s-\rho}-\frac{1}{s_0-\rho}\right).
+$$
+
+The exponential constant cancels, and the difference series converges absolutely since $\sum_\rho(1+|\rho|)^{-2}<\infty$. Choose $s_0$ on the critical line away from the zeros. Reflection makes $F'(s_0)/F(s_0)$ purely imaginary, as is each $1/(s_0-\rho)$. Taking real parts at $s=2+it$ gives, with multiplicities,
+
+$$
+\sum_{\rho=1/2+i\gamma}\frac{3/2}{9/4+(t-\gamma)^2}
+ =\Re\frac{F'}{F}(2+it)\ll\mathcal{Q}(t).
+$$
+
+The bound uses (10), absolute convergence and Stirling's digamma estimate in the right half-plane. Now subtract at $2+it$. For $1/2+\delta\le\sigma\le2$, $0<\delta\le1/2$, each reciprocal difference is $\ll\delta^{-1}/(1+(t-\gamma)^2)$ by splitting at $|t-\gamma|=1$. Removing completion terms yields
+
+$$
+\left|\frac{L'}{L}(\sigma+it)\right|\ll\delta^{-1}\mathcal{Q}(t).
+$$
+
+Average $\Psi_L(ue^v)$ over $0\le v\le a_0=u^{-1/2}$. Integrated Perron inversion gives
+
+$$
+\frac{1}{a_0}\int_0^{a_0}\Psi_L(ue^v)\,dv
+=\frac{1}{2\pi i}\int_{\Re s=2}
+  -\frac{L'}{L}(s)\,u^s\frac{e^{a_0s}-1}{a_0s^2}\,ds.
+$$
+
+The integral is absolutely convergent. Move to $\Re s=1/2+1/\log u$ without crossing poles. On the strip the multiplier satisfies
+
+$$
+\left|\frac{e^{a_0s}-1}{a_0s^2}\right|
+\ll\min\big((1+|t|)^{-1},\sqrt u(1+|t|)^{-2}\big)
+$$
+
+by the integral and difference expressions for the numerator. Horizontal integrals vanish. On the new line $|u^s|=e\sqrt u$. Integrating this last bound times $\mathcal{Q}(t)$ up to $\sqrt u$ costs $O(\mathcal{Q}(u)\log u)$ and beyond costs $O(\mathcal{Q}(u))$ by integration by parts. The remaining factor $\delta^{-1}$ costs $\log u$. Undoing the average crosses $O(\sqrt u)$ integers with individual cost $O(n\log u)$. This proves the first bound.
+
+Partial summation against $1/(t\log t)$ bounds the endpoint and tail integral by $O(T^{-1/2}\log T\,\mathcal{Q}(T))$, using $\mathcal{Q}(t)\le\mathcal{Q}(T)+n\log(t/T)$ for $t\ge T$. The convergent series $\sum_{m\ge2}\Lambda_L(m)/(m\log m)$ thus equals $\log L(1)$ by Abel passage from the right. Among primes up to $T$, restoring powers above $T$ costs $O(n/T)$ per prime for $p\le\sqrt T$ by a geometric tail and $O(n/p^2)$ per larger prime. This gives the second formula of (11).
+
+### 3.2. Joint harmonic moments
+
+In sums over $p$ involving $x(p)$ or local classes, omit $S$. Write $\|f\|_{\mathrm{Lip}}=\|f\|_\infty+\operatorname{Lip}(f)$. Write $\mathcal{L}(z,y)=\log(\log y/\log z)$. For any real Lipschitz function on the box and $y\ge z\ge8$,
+
+$$
+\sum_{z<p\le y}\frac{f(x(p))}{p}
+=\mathcal{L}(z,y)\int f\,d\mu+O\left(\frac{\|f\|_{\mathrm{Lip}}}{(\log z)^2}\right). \tag{12}
+$$
+
+On a possibly partial interval $(u,u']$, $u'\le2u$, rescale to the unit box and use the product Bernstein polynomial of degree $J=\lceil(\log u)^6\rceil$ per coordinate. The binomial expectation formula bounds its sup norm by $\|f\|_\infty$ and the approximation error by $O_d(\operatorname{Lip}(f)/\sqrt J)$ using variance. In the full orthonormal product basis $\prod_i U_{m_i}(x_i/2)$ with $0\le m_i\le J$, all coefficients have modulus at most $\|f\|_\infty$, and the constant coefficient is the integral of the polynomial. There are $(J+1)^d$ terms, $n\le(J+1)^d$, $h\le dJ$ and $\log C\ll n$.
+
+For a nonconstant term apply (11) at the endpoints of each subinterval, removing powers of exponent at least two at cost $O(n\sqrt u\log^2u)$ and the fixed exceptional primes. The log-weighted bound is $O_d(n\sqrt u\log^3u)$ and partial summation with $1/(t\log t)$ gives $O_d(nu^{-1/2}\log^2u)$ with harmonic weight. The combined contribution is $O_d(\|f\|_\infty u^{-1/2}(\log u)^{12d+2})$. This step requires mixed degrees of both parities growing with $u$.
+
+For the constant term the classical prime number theorem with the error from its zero-free region gives $\mathcal{L}(u,u')+O((\log u)^{-4})$ for the harmonic mass by partial summation, allowing for the fixed set $S$. The harmonic mass is $O(1/\log u)$, so the approximation costs $O_d(\|f\|_{\mathrm{Lip}}(\log u)^{-4})$ in the sum and integral together. Summing on dyadic intervals proves (12), enlarging constants for small $z$. A maximum of any finite collection with common sup and Lipschitz bounds retains those bounds. There will be no factor for the number of classes in this error.
+
+### 3.3. The logarithmic array
+
+Take
+
+$$
+T=NY^2B^{10}\le Y^3B^{-2}<X,\qquad
+\log T=2B+L_N+10\log B.
+$$
+
+For $p\le T$ outside $S$ define $g_p\in G$ by $(-1)^{(g_p)_i}=(q_i/p)$. Then $\xi_b(p)=\chi_b(g_p)$. With $P_j(p)$ the normalized untwisted Satake matrix, put
+
+$$
+a_{p,j}=\sum_{\substack{a\ge1\\a\ \mathrm{odd}}}
+ \frac{\operatorname{tr}(P_j(p)^a)}{a p^a},\qquad
+T_g(u)_{jb}=u_j(\chi_b(g)-1)\quad (u\in\mathbb{R}^k).
+$$
+
+The real vector $a_p=(a_{p,j})_j$ satisfies $a_p=A(x(p))/p+O_\infty(p^{-3})$ by (10). No generator occurs up to $T$. The local factors at $S$ cancel in the ratio, as do all even powers in the remaining truncated factors. For the fixed list $\log C\ll1+rY$, so the error in (11) is $\ll (1+rY)B/(\sqrt N\,Y B^5)$. Since $r=O(B)$ we obtain
+
+$$
+Z=\sum_{p\le T}T_{g_p}(a_p)+O_\infty(B^{-3}/\sqrt N), \tag{13}
+$$
+
+where the error denotes a uniform entrywise bound. Keeping the odd powers avoids a fixed error per entry before scaling. Since $\int A\,d\mu=0$, (12) gives
+
+$$
+\left\|\sum_{z<p\le y}a_p\right\|_\infty\ll(\log z)^{-2},
+\qquad
+\left\|\sum_{p\le y}a_p\right\|_\infty\ll1. \tag{14}
+$$
+
+The first estimate is for $y\ge z\ge8$. For the minimizing $v$, (12) applied to $|v\cdot A|$ also gives
+
+$$
+S(P_0)=\sum_{P_0<p\le T}|v\cdot a_p|
+=c\mathcal{L}(P_0,T)+O((\log P_0)^{-2})\qquad(8\le P_0\le T). \tag{15}
+$$
+
+## 4. The exact finite constant and the convex body
+
+### 4.1. A sharp half-range inequality
+
+For real functions $f$ on $G$ set $\widehat f(b)=\mathbb{E}_g f(g)\chi_b(g)$. Orthogonality gives inversion and Parseval with probability measure on the original space and counting measure on frequencies. Maximizing in either order gives
+
+$$
+\max_{|f|\le1}\sum_{b\ne0}|\widehat f(b)|
+=\max_{|f|\le1}\max_s\mathbb{E}_g f(g)J_s(g)
+=\max_s\mathbb{E}_g|J_s(g)|=D_r. \tag{16}
+$$
+
+For real coefficients $u_b$ put $U(g)=\sum_{b\ne0}u_b\chi_b(g)$ and take $s_b$ the sign of $u_b$, arbitrary at zero. Then $\sum|u_b|=\mathbb{E} UJ_s$. Subtract the midpoint of the range of $U$ since $\mathbb{E} J_s=0$. This proves
+
+$$
+\sum_{b\ne0}|u_b|\le D_r\frac{\max U-\min U}{2}. \tag{17}
+$$
+
+For maximizing $s$ take $f=\operatorname{sgn}J_s$ and $w_b=\widehat f(b)$. The odd integers $J_s(g)$ have mean zero, so $f$ takes both signs. Now $D_r=\sum_{b\ne0}s_bw_b\le\sum_{b\ne0}|w_b|\le D_r$. Thus $s_bw_b\ge0$ at each nonzero frequency, and $U=f-w_0$ gives equality in (17).
+
+For even rank write $K=\sqrt N$. It is an even integer. The pointwise gap $(|J_s|-K)^2\ge1$ and $\mathbb{E} J_s^2=N-1$ give $K\mathbb{E}|J_s|\le N-1$. For the quadratic bent signs $s_b=(-1)^{b'\cdot b''}$ on **all** of $G$,
+
+$$
+\sum_{b\in G}s_b\chi_b(g)=K s_g, \tag{18}
+$$
+
+since summing over $b''$ leaves just $b'=g''$. Thus $J_s(g)=K s_g-1$ makes the gap an equality everywhere and $D_r=(N-1)/K$. In any rank Cauchy–Schwarz gives $D_r\le\sqrt{N-1}$. For odd $r\ge3$ retain the optimal signs on the nonzero frequencies in the subspace with last bit zero, of order $N/2$. Extend the signs arbitrarily to the other frequencies. Averaging $J_s$ over the last spatial bit kills precisely the new terms. Jensen gives $D_r\ge(N/2-1)/\sqrt{N/2}$. Directly $D_1=1$.
+
+As a check $D_3=9/4$. For odd integers $j$, $4|j|\le j^2+3$. Summing bounds the absolute sum on eight points by $20$. Equality requires six absolute threes and two absolute ones by the second moment. All values are congruent modulo four since a change of point flips four terms. The six threes must therefore have one sign and the two ones the opposite sign, contradicting the zero mean. The absolute sum is even, hence at most $18$. One minus sign among seven gives values $5,-3,-3,-3,1,1,1,1$ in some order, attaining $18$.
+
+### 4.2. Support bounds
+
+The common reversal $x\mapsto-x$ sends $A$ to $-A$. Consequently $h_{\mathcal{K}}$ is even and equals the integral of half the range of $A(x)\cdot W(g)$ over $g$. Apply (17) pointwise to $u_b=A(x)\cdot\lambda_b$ and integrate. Also the range dominates $|A(x)\cdot W(g_0)|$ at each fixed $g_0$ since $\mathbb{E}_g W(g)=0$. Hence
+
+$$
+h_{\mathcal{K}}(\lambda)\ge c\|\lambda\|_1/D_r,\qquad
+h_{\mathcal{K}}(\lambda)\ge cR/2. \tag{19}
+$$
+
+To attain equality in the first bound take $\lambda_b=w_bv$ with $w$ from the extremizer in (16) and $v$ minimizing $c$. Then $W(g)=v(f(g)-w_0)$ and $\|\lambda\|_1=D_r$. Since $f$ takes both signs, half the range is $|v\cdot A(x)|$ and $h_{\mathcal{K}}(\lambda)=c$. By support comparison the centered cube radius is exactly $c/D_r$. The argument uses odd total degrees for common reversal. Repeated indices can force $c=0$, and geometric isogenies can invalidate the product measure.
+
+For $0\le z\le y\le T$ let $K(z,y)$ be the Minkowski sum over $z<p\le y$ outside $S$ of the convex hulls of $\{T_g(a_p):g\in G\}$. This relaxation allows all classes even beyond $Y$. We will prescribe classes only up to $Y$. Its support at $\lambda$ is
+
+$$
+\begin{aligned}
+h_{K(z,y)}(\lambda)
+&=\sum_{z<p\le y}\big(\max_g a_p\cdot W(g)-a_p\cdot W(0)\big)\\
+&=\mathcal{L}(z,y)h_{\mathcal{K}}(\lambda)+O(R/(\log z)^2)
+\quad(z\ge8).
+\end{aligned} \tag{20}
+$$
+
+Indeed the maximum in (8) has Lipschitz norm $O(R)$ in (12). Use (14) on the subtraction and $O(R/z^2)$ for the odd-power remainders.
+
+Let $l_Q=0$ for $Z$ and $l_Q=l$ for $Z^{\mathrm{raw}}$. Denote the constant-column array with column $l_Q$ by $\mathbf{l}_Q$. By the **second** bound in (19), (20) implies
+
+$$
+h_{K(z,y)}(\lambda)\ge
+\left(\mathcal{L}(z,y)-\frac{C_4}{(\log z)^2}\right)h_{\mathcal{K}}(\lambda)
+$$
+
+for some fixed $C_4$. A nonnegative coefficient gives containment of that multiple of $\mathcal{K}$. A translation by $\mathbf{l}_Q$ adds the pairing $l_Q\cdot W(0)$, whose magnitude is at most $\|l_Q\|_\infty R\le (2\|l_Q\|_\infty/c)h_{\mathcal{K}}(\lambda)$. Only now apply the first bound in (19). Since the support of the unit sup-norm cube is $\|\lambda\|_1$, separation gives a centered cube in $D_r(\mathbf{l}_Q+K(z,y))$ of radius
+
+$$
+c\left(\mathcal{L}(z,y)-\frac{C_4}{(\log z)^2}\right)-\Delta_Q \tag{21}
+$$
+
+whenever this radius is nonnegative. Comparing both errors with the support before passing to the cube keeps the losses independent of the number of columns.
+
+## 5. Realizing the cube
+
+### 5.1. Rounding twice
+
+Fix a sufficiently large constant $C_0$ and put
+
+$$
+z=C_0 N r^6,\qquad U=Y^{1-1/r}.
+$$
+
+If $r\le B/(3\log 2)$, then $\log z\le B/3+O(\log B)$ and $\log U\ge B/2$. Otherwise $U\ge Y/8$ and $\log z\le B-6\log B+O(1)$ by (1). Thus $8\le z<U<Y$ uniformly. Set $g_p=0$ through $z$, giving exactly zero in (13) there. On $(z,U]$ formula (21) gives the following radius whenever it is nonnegative.
+
+$$
+c\left[H+\log(1-1/r)
+ -\log\left(1+\frac{6\log r+\log C_0}{L_N}\right)
+ -\frac{C_4}{(\log z)^2}\right]-\Delta_Q. \tag{22}
+$$
+
+This is at least the right side of (4) for a suitable $C_1$, since $-\log(1-1/r)\le 2/r$ and $L_N=r\log 2$. In the second range of $r$, $\mathcal{L}(z,U)\ge(\log U-\log z)/\log U\ge(6\log B-O(1))/B$, proving the extra ratio assertion at the upper end. On $(U,Y]$ use (21) without translation. It gives at least $c/(2r)$ since $-\log(1-1/r)\ge1/r$, $r=O(B)$ and $(\log U)^{-2}=O(B^{-2})$.
+
+For a point of a sum of convex hulls choose one representing distribution at each prime and draw independently at distinct primes. In a block starting at $w$, the sum of squared ranges in each scaled coordinate is $O(N\sum_{p>w}p^{-2})=O(N/w)$. Hoeffding's inequality at $C_5\sqrt{Nr/w}$ gives failure at most $2\exp(-c_5 C_5^2r)$ per coordinate for fixed $c_5>0$. Choose $C_5$ so the union bound over $k(N-1)$ coordinates is less than one. No independence between coordinates is needed.
+
+Round the first block to the target, including its translation when applicable. The error is at most $C_5 C_0^{-1/2}r^{-5/2}\le c/(4r)$ on choosing $C_0$ after $C_5$. Aim the second block at the entire negative error vector. Its rounding error is $O(\sqrt{Nr/U})$, bounded in the two ranges respectively by $O(\sqrt B\,e^{-B/12})$ and $O(B^{-11/2})$. Thus for any target in (4) we have actual classes up to $Y$ with
+
+$$
+\left\|D_r\left(\mathbf{l}_Q+\sum_{p\le Y}T_{g_p}(a_p)\right)-t\right\|_\infty
+\ll B^{-11/2}.
+$$
+
+The translation occurs only once. The correction on $(U,Y]$ always uses the untranslated body.
+
+### 5.2. Prime generators and the unprescribed tail
+
+Let $m_0$ count primes outside $S$ up to $Y$. For each generator index $i$ prescribe $q\equiv1\bmod M$ and $(q/p)=(-1)^{(g_p)_i}$ at those primes. The pool of primes $q\in(X,2X]$ satisfying these conditions has size
+
+$$
+\frac{\operatorname{Li}(2X)-\operatorname{Li}(X)}{\varphi(M)2^{m_0}}
+ +O(\sqrt X\,Y^{O(1)})\ \ge\ \exp(Y-O(Y/B)). \tag{23}
+$$
+
+Expand the progression by characters modulo $M$ and each sign condition by $(1\pm(q/p))/2$. The sum of absolute coefficients is 1 and coprimality of the separate moduli makes the all-trivial term the only principal one. Chebyshev's estimates give $m_0=O(Y/B)$ and log modulus $O(Y)$. This last bound still holds after multiplication by $\prod_{p\in J}(q/p)$ for any nonempty set of at most $2\lceil B\rceil$ primes in $(Y,T]$, since the extra log modulus is $O(B\log T)$. Then there is no principal term.
+
+All primes in $(X,2X]$ are coprime to the moduli. Passage to the inducing primitive character leaves their summands unchanged, even if the modulus exceeds $X$. Apply (11) at $u\asymp X$ to nonprincipal characters, remove prime powers and partially sum. This costs $O(\sqrt X\,Y^{O(1)})$ uniformly. The von Koch bound under RH supplies the principal term with the indicated precision. This proves (23). For a nonempty $J$ as above, division by the pool size bounds the absolute pool average of the extra product by $X^{-1/2+o(1)}\le X^{-1/3}$.
+
+Draw independently and uniformly from the $r$ pools, allowing repetitions for now. Fix a nonzero column $b$ and put $s=\lceil B\rceil$. In any product of at most $2s$ signs $\chi_b(g_p)$ from $(Y,T]$, cancel identical pairs. The expectation is 1 if nothing remains and has absolute value at most $X^{-1/3}$ otherwise by using any index $i$ with $b_i=1$. The number of pairings of $2s$ positions is at most $(2s)^s$. Thus for each $j,b$,
+
+$$
+\begin{aligned}
+\mathbb{E}\left|\sum_{Y<p\le T}a_{p,j}\chi_b(g_p)\right|^{2s}
+&\le (2s)^s\left(\sum_{Y<p\le T}|a_{p,j}|^2\right)^s\\
+&\quad +X^{-1/3}\left(\sum_{Y<p\le T}|a_{p,j}|\right)^{2s}\\
+&\le (C_6s/Y)^s+X^{-1/3}C_7^{2s}.
+\end{aligned} \tag{24}
+$$
+
+Here $\sum_{p>Y}p^{-2}\ll1/Y$, and the absolute sum in (24) is bounded by Mertens's estimate since $\log T/B$ is bounded. Markov's inequality at $B/\sqrt Y$ and a union bound over $kN\le kY$ give failure probability at most
+
+$$
+kY\left[\left(\frac{C_6s}{B^2}\right)^s+
+X^{-1/3}\left(\frac{C_7\sqrt Y}{B}\right)^{2s}\right]=o(1).
+$$
+
+The logarithms of the two contributions are at most $-B\log B+O(B)$ and $-Y/3+O(B^2)$ respectively.
+
+For the deterministic subtraction in (13) apply the **second formula of (11)** at $Y,T$ to the fixed untwisted products. For these products $\mathcal{Q}(Y),\mathcal{Q}(T)\ll B$. Subtracting the two estimates and removing even powers at cost $O(1/Y)$ gives $\|\sum_{Y<p\le T}a_p\|_\infty\ll B^2/\sqrt Y$. Estimate (14) alone would be too weak. After scaling, the random and deterministic errors are respectively $O(B^{-5})$ and $O(B^{-4})$ by (1). Collisions between two draws have probability at most the reciprocal of the smaller pool size, even for identical pools. Discarding collisions costs $O(r^2 X^{-1+o(1)})$ in probability.
+
+Consequently a proportion $1-o(1)$ of the product of the pools works for any fixed successful prescription. The error of (13) after scaling is $O(B^{-3})$. This proves Theorem 2 and the claimed per-target count. The same pool argument works for any choice of the classes up to $Y$ and includes $r=1$. The set of ramified finite primes of the top field is exactly $\{q_1,\ldots,q_r\}$, by the discriminants of its quadratic generators and ramification in each generator field. At most $r!$ ordered tuples therefore give the same field. Since $\log(r!)\ll r\log(2r)=o(rY/B)$, the lower count also holds for distinct top fields admitting a suitable ordering, after increasing $C_2$.
+
+## 6. Fixed demands and deletion of occupied classes
+
+For a real function $F$ on $G$ put $w_b=\widehat F(b)$. Inversion gives
+
+$$
+\sum_{b\ne0}w_b(\chi_b(g)-1)=F(g)-F(0),\qquad
+\sum_{b\ne0}w_b=F(0)-w_0. \tag{25}
+$$
+
+In particular the absent column at frequency zero matters for translations. Contract (13) with $D_r w_bv_j$. Using the translation from §4.2 gives
+
+$$
+\begin{aligned}
+\mathcal{T}_Q&=\sum_{b\ne0}w_b v\cdot(D_r Q_{\cdot b})\\
+&=D_r\sum_{p\le T}(v\cdot a_p)(F(g_p)-F(0))\\
+&\quad +D_r(F(0)-w_0)v\cdot l_Q
+  +O\left(B^{-3}\sum_{b\ne0}|w_b|\right).
+\end{aligned} \tag{26}
+$$
+
+Set $L_{\ast}=\sum_{b\ne0}s_bw_b$. Recall that $\sigma_{jb}=\operatorname{sgn}(v_j)s_b$. If $s_bw_b\ge0$ for every $b\ne0$, then $\mathcal{T}_Q\ge t_\sigma(Q)L_{\ast}$ since $\|v\|_1=1$. If $\|D_r Q-a\sigma\|_\infty\le\eta$, then regardless of the signs of the weights we have $\mathcal{T}_Q\ge aL_{\ast}-\eta\sum_{b\ne0}|w_b|$. Only the latter inequality allows sign changes.
+
+For a maximizing $s$, the unmodified $F=\operatorname{sgn}J_s$ has aligned weights of total absolute mass $D_r$ by (16). Bound the first term of (26) by (15) above a fixed cutoff and use (14) on the $-F(0)$ subtraction. The translation costs $O(D_r)$. Since $\log\log T=\log B+O(1)$, division gives the uniform untrimmed bound in Theorem 3.
+
+For a given tuple let $E$ consist of 0 and the occupied classes $g_p$ with $p\le P_0$ outside $S$. Put $e=|E|\le1+\pi(P_0)$. By making $F$ vanish on $E$, the prime term in (26) becomes at most $D_r\|F\|_\infty S(P_0)$. The function after deletion may depend on the tuple. In the arguments below **all signs of the demand are selected before the tuple**.
+
+### 6.1. Even rank
+
+Use the full signs of (18) and $F(g)=K s_g 1_{g\notin E}$. Orthogonality, (18) and Parseval give
+
+$$
+\begin{aligned}
+w_b&=s_b-K^{-1}\sum_{g\in E}s_g\chi_b(g),&
+|w_b-s_b|&\le e/K,\\
+L_{\ast}&=N-e-w_0,&
+\sum_b w_b^2&=N-e,\qquad \sum_b|w_b|\le N.
+\end{aligned} \tag{27}
+$$
+
+Indeed pairing $F$ with the full sign transform gives $N-e$ before removing the term at zero. The last estimate follows by Cauchy–Schwarz from the sum of squares. By (26) and $D_rK=N-1$,
+
+$$
+\mathcal{T}_Q\le(N-1)S(P_0)-D_r w_0\, v\cdot l_Q+O(NB^{-3}). \tag{28}
+$$
+
+Take $P_0=K$. For sufficiently large $r$, Chebyshev's estimate gives $e\ll K/r$, hence $e<K$ and every sign persists. We have $w_0=1+O(e/K)$ and $(N-1)/L_{\ast}=1+O(e/N)$. The translation costs $O(N^{-1/2})$ after division. Formula (15) has error $O(r^{-2})$, and replacing $\log T$ by $2B+L_N$ inside the logarithm costs $O(\log B/B)$. The main logarithm is $H+\log(4+2L_N/B)$. Thus division by the signed mass contributes $O((1+H)/(r\sqrt N))$ to the error, proving (5).
+
+For approximation take $P_0=N$. Then $e=O(N/r)$, $|w_0|\le1+e/K$ and $L_{\ast}=N(1+O(1/r))$. Apply the sign-free lower estimate $aL_{\ast}-\eta N$ to (28). The translation costs $O(N^{-1/2}+e/N)$ after division. This proves (6). Bounded exceptional ranks in both arguments are covered by the untrimmed bound, since $\operatorname{sgn}J_s=s$ for (18) and approximation implies $t_\sigma(Q)\ge a-\eta$.
+
+A one-sided test needs control of individual signs. In rank four take $u=(1,0)$, $b=(0,u)$ and $E=\{(x,0):x\in\mathbb{F}_2^2\}\cup\{(u,u)\}$. Here $s_b=1$ and $s_g\chi_b(g)=1$ at all five deleted points. Formula (27) gives $w_b=1-5/4=-1/4$. Thus arbitrary deletion can invalidate the one-sided test even though (28) still applies to a two-sided target.
+
+### 6.2. Approximation in either parity
+
+Take a maximizing $s$ and $F=1_{G\setminus E}\operatorname{sgn}J_s$. By (16) the punctured absolute mass is at most $D_r$. By Cauchy–Schwarz,
+
+$$
+D_r-L_{\ast}=\mathbb{E}_g 1_E(g)|J_s(g)|\le\sqrt{(e/N)(N-1)}.
+$$
+
+For a tuple approximating $a\sigma$ in the ratio array, (26) therefore gives
+
+$$
+aL_{\ast}\le D_r\big(S(P_0)+\eta+O(B^{-3})\big),
+\qquad 0\le 1-L_{\ast}/D_r\ll\sqrt{e/N}.
+$$
+
+At $P_0=N$ we lose $O(D_r/\sqrt r)$ in signed mass. Divide by $L_{\ast}$ for large $r$ and apply (15). This gives (7), using the untrimmed estimate for bounded ranks. Taking $P_0=N/r$ instead gives $e=O(N/r^2)$ and changes the main logarithm by $O(\log r/r)$, proving the sharpening.
+
+For raw values we must bound the translation. Put $f=\operatorname{sgn}J_s$ before deletion. Multiplication of $f$ by $\chi_b$ permutes its Fourier coefficients, moving $\widehat f(b)$ to zero. If $|\widehat f(b)|<|\widehat f(0)|$, this would increase its punctured absolute mass beyond $D_r$, contradicting (16). Thus $|\widehat f(0)|\le N^{-1/2}$ by Parseval. Deletion changes it by at most $e/N$. Since $F(0)=0$, the additional term in (26) after division by $L_{\ast}\asymp D_r$ is $O(N^{-1/2}+e/N)$. This is absorbed in (7) and its sharpening. The raw lower estimate still has the allowance $\Delta_{Z^{\mathrm{raw}}}$.
+
+**A further range for two-sided approximation.** Suppose $H\to\infty$ and $V_1=N/H^2\to\infty$. Use $P_0=V_1$ and put $J_1=\log(B/\log V_1)$. Chebyshev's estimate gives
+
+$$
+\sqrt{e/N}\ll\frac{1}{H\sqrt{\log V_1}},\qquad
+J_1=H+\log\left(1+\frac{2\log H}{\log V_1}\right)=O(H).
+$$
+
+Hence the loss from division by $L_{\ast}$ and the cost of translation are both $o(1)$ on the additive scale. Since $\log T/B\to2$, (15) and the preceding comparison yield, at either tolerance of Theorem 1,
+
+$$
+I_Q(\eta)\le cJ_1+c\log 2+o(1).
+$$
+
+Thus for growing rank of either parity with $H\to\infty$ and $H\le N^{1/2-\epsilon}$ for some fixed $\epsilon>0$, (4) and $\log V_1\ge2\epsilon L_N$ give $I_Q(\eta)=cH+O_\epsilon(1)$. If $\log H=o(L_N)$ then $J_1=H+o(1)$ and (4) gives the following bounds for ratios.
+
+$$
+cH-o(1)\le I_Z(\eta)\le cH+c\log 2+o(1).
+$$
+
+These deductions concern interpolation. The deleted coefficients need not have the signs required for a one-sided upper bound.
+
+### 6.3. Growing odd rank
+
+For each dimension $a\ge1$ write
+
+$$
+M_a=\max_{f:\mathbb{F}_2^a\to\{\pm1\}}\sum_b|\widehat f(b)|,\qquad
+\beta_a=2^{-a/2}M_a .
+$$
+
+Here the zero frequency is included. By Parseval $\beta_a\le1$. The witness for $D_a$ in (16) is sign-valued, so $M_a\ge D_a$. Multiplication by a character translates the spectrum. Thus a maximizer for $M_a$ can have its smallest absolute coefficient at zero, of size at most $2^{-a/2}$ by Parseval. Omitting that coefficient and using (16) gives
+
+$$
+0\le M_a-D_a\le 2^{-a/2}.
+$$
+
+Tensoring with the rank-two signs of (18) multiplies the full mass by 2 because the Fourier coefficients multiply. Hence $\beta_{a+2}\ge\beta_a$ and along odd dimensions $\beta_a$ tends to a positive limit $\beta$. Thus $D_r/\sqrt N\to\beta$ for odd $r$. We use neither its value nor a convergence rate.
+
+Let $a$ be the largest odd integer at most $r/3$, $m=2^a\asymp N^{1/3}$. In a maximizer for $M_a$ change the value at the origin to zero. Each Fourier coefficient changes by a number of absolute value $1/m$, costing at most one in total mass. Every numerator is now a sum of $m-1$ signs, hence odd. Tensor this modified function with the bent sign on the remaining even-dimensional factor to obtain $F_0$, with $\|F_0\|_\infty\le1$. Then
+
+$$
+\min_b|\widehat F_0(b)|\ge\frac{1}{\sqrt{mN}}\ge N^{-2/3},
+\qquad
+\sum_{b\ne0}|\widehat F_0(b)|\ge
+\sqrt N(\beta_a-m^{-1/2})-1. \tag{29}
+$$
+
+Indeed the normalized transform of the bent factor has constant modulus $\sqrt{m/N}$ and total absolute mass $\sqrt{N/m}$. The short factor has minimum modulus at least $1/m$ and mass at least $M_a-1$. The last subtraction in (29) allows for the missing frequency zero. Fix $s_b=\operatorname{sgn}\widehat F_0(b)$ now.
+
+Take $P_0=N^{1/4}$ and $F=F_0 1_{G\setminus E}$. Each coefficient changes by at most $e/N=O(N^{-3/4})$, smaller than the minimum in (29) for large $r$. The sum of the absolute changes is at most $e$. Thus the signs survive. Since $D_r\le M_r=\sqrt N\,\beta_r$ and $e/\sqrt N\ll N^{-1/4}$, (16) and (29) give
+
+$$
+0\le 1-L_{\ast}/D_r\ll\beta_r-\beta_a+N^{-1/6}=o_r(1).
+$$
+
+In (26) the translation costs $O(1)$ after division since $F(0)=0$ and $|w_0|\le1$. The main logarithm of (15) is $H+\log(8+4L_N/B)+O(\log B/B)$. Therefore
+
+$$
+t_\sigma(Q)\le cH+O\big(1+H(\beta_r-\beta_a+N^{-1/6})\big). \tag{30}
+$$
+
+This proves Theorem 3. The factor multiplying $H$ in the error tends to zero, with no rate assumed for $\beta_r-\beta_a$. Its product with $H$ need not be bounded by this argument.
+
+## 7. The additive estimate and the approximation limit
+
+### 7.1. Exchanging mass to include smaller primes
+
+Assume $H\to\infty$. The first construction, in §5, assigns every prime outside $S$ up to $z=C_0Nr^6$ to class zero. To use some of these primes as well, we work in **unscaled** coordinates and use a continuous representation of the body in (8),
+
+$$
+\mathcal{K}=\left\{\sum_g\int T_g(A(x))\,d\nu_g(x)
+       \ \bigg|\ \nu_g\ge0,\ \sum_g\nu_g=\mu\right\}. \tag{31}
+$$
+
+Here the $\nu_g$ are finite Borel measures on the box. The right side is compact and convex by weak compactness of positive measures of bounded mass on a compact metric space, closedness of the constraint and continuity of the integrands. Maximizing in each fiber, with ties resolved in a fixed order, is measurable and gives (8) since the common subtraction integrates to zero. Equality follows by separation. Replacing the total measure by $\tau\mu$ gives $\tau\mathcal{K}$ for $\tau>0$.
+
+Keep $z,U$ from §5. Put $V=\max(8,C_{\ast}N/H)$ with $C_{\ast}\ge1$ a sufficiently large fixed constant. Then $V_0\le V\le C_{\ast}V_0$ and eventually $V<z$. By (20)–(22),
+
+$$
+W_{\ast}=\mathcal{L}(z,U)-C_4/(\log z)^2=H+O(\log(2r)/r),
+\qquad W_{\ast}\mathcal{K}\subseteq K(z,U).
+$$
+
+Reserve $\kappa_V=C_8/\log V$ of this coefficient for a correction, where $C_8$ depends only on the fixed data. The balance $\tau=W_{\ast}-\kappa_V$ is at least $H/2$ eventually. We claim that every point of
+
+$$
+K(V,z)+\tau\mathcal{K} \tag{32}
+$$
+
+is a sum of one actual choice $T_{g_p}(a_p)$ per prime in $(V,z]$ and a point of $K(z,U)$. All primes up to $V$ will be assigned class zero.
+
+Begin with distributions $\theta_{p,g}$ at each prime representing the first summand and measures of total $\tau\mu$ representing the second. Process the primes $V<p\le z$ outside $S$ one at a time. Put
+
+$$
+\gamma=2/(3d),\qquad \delta_p=(V/p)^\gamma,\qquad
+Q_p=\{x\in[-2,2]^d:\|x-x(p)\|_\infty\le\delta_p\}.
+$$
+
+There is a constant $b_d>0$ with $\mu(Q_p)\ge b_d\delta_p^{3d/2}=b_d V/p$. In each coordinate choose an interval of length $\delta_p$ inside the intersection. Its middle half is at distance at least $\delta_p/4$ from both endpoints of the ambient interval, so has mass $\gg\delta_p^{3/2}$. Multiply over coordinates. Since there are $N$ classes, some current label $g_p$ satisfies
+
+$$
+\nu_{g_p}(Q_p)\ge \frac{\tau b_d V}{pN}\ge\frac{1}{p}
+$$
+
+if $C_{\ast}\ge2/b_d$. Scale the restriction of this measure to $Q_p$ to obtain a submeasure $\zeta_p$ of mass $1/p$. Assign the prime wholly to $g_p$ and update
+
+$$
+\nu_g\ \longleftarrow\ \nu_g+(\theta_{p,g}-1_{g=g_p})\zeta_p.
+$$
+
+Only the measure at $g_p$ can decrease, by at most $\zeta_p$. Nonnegativity and the sum $\tau\mu$ are preserved at each step, regardless of overlaps between the boxes.
+
+The change of the combined array at this step is
+
+$$
+\sum_g(1_{g=g_p}-\theta_{p,g})\,
+ T_g\left(a_p-\int A\,d\zeta_p\right).
+$$
+
+The argument of $T_g$ is $O_\infty(p^{-3}+\delta_p/p)$ by the Lipschitz bound on $A$. The pairing with $\lambda$ costs $O(R(p^{-3}+\delta_p/p))$ since $\langle\lambda,T_g(u)\rangle=u\cdot(W(g)-W(0))$ and the absolute coefficient sum is at most two. Chebyshev's bound on $(2^jV,2^{j+1}V]$ gives
+
+$$
+\sum_{p>V}(p^{-3}+\delta_p/p)
+ \ll_d V^{-2}+\sum_{j\ge0}\frac{2^{-j\gamma}}{\log(2^jV)}
+ \ll_d \frac{1}{\log V}.
+$$
+
+Thus the pairing of the total change with every $\lambda$ is $O(R/\log V)$. By the second bound of (19) and separation, its negative belongs to $\kappa_V\mathcal{K}$ for a suitable $C_8$ independent of $V,\tau,r$. Adding this correction to the updated point of $\tau\mathcal{K}$ yields a point of $W_{\ast}\mathcal{K}\subseteq K(z,U)$, proving the claim.
+
+### 7.2. The two lower bounds
+
+Apply the lower support estimate from (20) to $K(V,z)$ and add $\tau h_{\mathcal{K}}$. By separation the set (32) contains the multiple of $\mathcal{K}$ with coefficient
+
+$$
+\begin{aligned}
+A_{\ast}&=\mathcal{L}(V,U)-\kappa_V-\frac{C_4}{(\log z)^2}-\frac{C_4}{(\log V)^2}\\
+   &=J_0+O\left(\frac{1}{r}+\frac{1}{\log V_0}\right).
+\end{aligned}
+$$
+
+Indeed $\log U=(1-1/r)B$ and $0\le\log V-\log V_0\le\log C_{\ast}$. Only the sum of the support coefficients needs to be positive. This holds eventually since $J_0\ge H-O(1)$. Apply (19) with the translation allowance from (21) to obtain scaled radius $cA_{\ast}-\Delta_Q$.
+
+After assigning the primes in $(V,z]$, round the point of $K(z,U)$, correct on $(U,Y]$ and apply §5.2. The count and final tolerance are unchanged. The two constructions can be used separately for each target, so one can take the larger of the radii (22) and $cA_{\ast}-\Delta_Q$. In particular this proves the lower radius $cJ_0-O(1)$ in either parity and, if $N/H\to\infty$, the ratio radius $cJ_0-o(1)$ since then both $r$ and $V_0$ tend to infinity. Taking signed vertices and subtracting the tolerance gives the corresponding one-sided lower bounds.
+
+### 7.3. Matching the scale in even rank
+
+If $V_0=8$, then $J_0=\log B+O(1)$ and the untrimmed bound in §6 applies in either parity. More generally the same conclusion holds with $O_{c_0}(1)$ whenever $H\ge c_0N$. This covers bounded ranks as $H\to\infty$.
+
+For $V_0>8$ and sufficiently large even rank take $P_0=\min(\sqrt N,V_0)$ in §6.1. Eventually $V_0=N/H\le N$, so $\log P_0\ge(\log V_0)/2$. Also $e\le1+\pi(\sqrt N)<\sqrt N$, so all signs persist. By (15) and (27)–(28),
+
+$$
+\begin{aligned}
+S(P_0)&=cJ_0+O(1),\\
+t_\sigma(Q)&\le \left(1+O(e/N)\right)S(P_0)+O(N^{-1/2}+B^{-3}).
+\end{aligned}
+$$
+
+Here $\log T/B$ is bounded above and below. The denominator loss is $O(1)$ because $J_0\le H+O(1+\log r)$ and
+
+$$
+\frac{e}{N}(1+H+\log r)
+\ll\frac{1+\log r}{\sqrt N}+\frac{H V_0}{N}\ll1.
+$$
+
+Testing the same vertex bounds $I_Q(\eta)$ up to the tolerance. Together with §7.2 this proves (3).
+
+### 7.4. Two-sided ratio approximation
+
+Let $H\to\infty$ and $N/H\to\infty$. In even rank take $P_0=V_0=N/H$ in the two-sided test (27)–(28), without the restriction $P_0\le\sqrt N$. Chebyshev's bound and (27) give
+
+$$
+\frac{e}{N}\ll\frac{1}{H\log V_0},\qquad
+L_{\ast}=N-1+O(e),\qquad
+J_0=H+\log\left(1+\frac{\log H}{\log V_0}\right).
+$$
+
+In particular $J_0=O(H)$, $L_{\ast}\sim N$ and $(1+J_0)e/N=o(1)$. For a tuple approximating $a\sigma$ in the ratio array, (28) and the absolute mass bound give
+
+$$
+aL_{\ast}\le (N-1)S(V_0)+O\big(N(B^{-3}+\eta)\big).
+$$
+
+The error after division is $o(1)$, including the cost of replacing $(N-1)/L_{\ast}$ by $1$. In (15) we have $(\log T)/B=2+\exp(-H)+10(\log B)/B\to2$. Consequently
+
+$$
+I_Z(\eta)\le cJ_0+c\log 2+o(1).
+$$
+
+This bound on the whole cube uses a single vertex and requires no sign preservation. The same upper bound holds for $I_{Z^{\mathrm{raw}}}(\eta)$ since the translation after division costs $O(N^{-1/2}+e/N)=o(1)$ by (27). The lower construction for raw values still has the fixed allowance $\Delta_{Z^{\mathrm{raw}}}$.
+
+To compare with the other estimates, in the common range with §6.2 we have $V_1\le V_0$ eventually, hence $J_1\ge J_0\ge H$. When $\log H=o(L_N)$ both $J_1-H$ and $J_0-H$ tend to zero. When $J_0-H$ is unbounded the error terms in (5)–(7) matter. In particular, for $H=O(r\sqrt N)$ the error in (5) is bounded and $J_0-H=O(1)$. For larger $H$ the variable cutoff in §7.3 keeps the additive error bounded around $cJ_0$.
+
+## 8. Completion of the proof and consequences
+
+### 8.1. The relative law
+
+For each pattern take the corresponding signed vertex of (4) in the range $H\to\infty$. The radius is eventually positive, even with the raw translation cost. Subtracting $C_3B^{-3}$ gives $P_Q\ge cH-O(1)$, and (4) directly gives $I_Q(\eta)\ge cH-O(1)$ for both tolerances of Theorem 1.
+
+For the upper bounds use (5) in growing even rank and (30) in growing odd rank. In (5) the main logarithm is $H+O(1)$ and the error is $o(H)$. In (30) the difference $\beta_r-\beta_a$ tends to zero, again giving $o(H)$ in the error. For bounded ranks the untrimmed bound suffices since $\log B=H+O_r(1)$. The same tests apply to any admissible radius by taking a vertex and adding $\eta$ to the margin bound. Taking the supremum preserves the upper bounds. A sequence on which either relative error stayed away from zero would have a subsequence of bounded rank or one tending to infinity in a single parity. Each possibility has been excluded, proving (2).
+
+The additive and relative laws are compatible throughout the range. When $V_0=N/H>8$ the identity in §7.4 gives $J_0-H=O(\log(1+\log H))=o(H)$. When $V_0=8$ we have $N\le8H$ and $J_0-H=\log(L_N/\log 8)=o(H)$ as well. Neither estimate requires $J_0-H$ to be bounded.
+
+### 8.2. Fixed rank and individual patterns
+
+Fix $r\ge1$. For the outer inclusion in Theorem 4 use (13) and the upper support estimate (20) up to $T$. The primes up to a fixed cutoff contribute $O(R)$ in support, absorbed by (19). Since $\log\log T=\log B+O(1)$, the convex sum lies in $(\log B+O(1))\mathcal{K}$ before the error of (13).
+
+Conversely, for a sufficiently large fixed $z_0$, (20) gives $(\log B-O(1))\mathcal{K}\subseteq K(z_0,Y)$ with a positive coefficient for large $X$. Assign the earlier primes class zero. A single rounding as in §5.1 costs $O_r(1)$ and §5.2 supplies actual tuples with negligible tail. For $r=1$ only (13), (20), the single rounding estimate and the pool argument are needed, all valid with $N=2$. Since $\mathcal{K}$ is bounded, the two inclusions give the stated sup-norm Hausdorff bound, also after the fixed translation by $\mathbf{l}$.
+
+The functional $u\mapsto\min_{j,b}\sigma_{jb}u_{jb}$ is $1$-Lipschitz in sup norm. On $\mathcal{K}$ express the minimum as a minimum over the probability simplex $\mathcal{P}$. The finite-dimensional minimax theorem for continuous bilinear payoffs on compact convex sets gives
+
+$$
+\begin{aligned}
+\max_{u\in\mathcal{K}}\min_{j,b}\sigma_{jb}u_{jb}
+&=\max_{u\in\mathcal{K}}\min_{p\in\mathcal{P}}
+  \sum_{j,b}p_{jb}\sigma_{jb}u_{jb}\\
+&=\min_{p\in\mathcal{P}} h_{\mathcal{K}}\big((\sigma_{jb}p_{jb})_{jb}\big).
+\end{aligned}
+$$
+
+This proves (9). As $\sigma$ varies, the signed probability arrays cover the $\ell^1$ unit sphere. Their least support is exactly $c/D_r$ by §4.2. This also gives the fixed-rank margin at rank one.
+
+For the stronger interpolation assertion at $r=1$ keep the fixed cutoff $z_0$ and let $U=\sqrt Y$. Equation (21) on $(z_0,U]$ gives radius $c\log B-O(1)$, including translation. On $(U,Y]$ the untranslated radius is $c\log 2-O(B^{-2})$. The first rounding error is $O(z_0^{-1/2})$, smaller than half the latter radius if $z_0$ is sufficiently large. The second rounding costs $O(Y^{-1/4})$. Section 5.2 then gives the count and error in Theorem 2. Testing a vertex against the rank-one margin gives the matching upper bound up to $O(1)$.
+
+### 8.3. Unscaled values
+
+For a plus sign require $L(1,\Pi_j\otimes\xi_b)\ge F$ and for a minus sign require $L(1,\Pi_j\otimes\xi_b)\le F^{-1}$. The largest common factor guaranteed for every pattern is $\exp(P_{Z^{\mathrm{raw}}}/D_r)$. For the same requirements on ratios the factor is $\exp(P_Z/D_r)$. The following conclusions apply to either factor.
+
+* If $N=o((\log B)^2)$ then $H\sim\log B$ and $H/D_r\to\infty$. Every pattern admits a factor at least $\exp((c-o(1))H/D_r)$ tending to infinity.
+* If $N/(\log B)^2\to\infty$ and $H\to\infty$, the worst factor tends to $1$, since $H\le\log B+O(1)$ and $D_r\asymp\sqrt N$.
+* If $N\sim\lambda(\log B)^2$ with $0<\lambda<\infty$, then $H\sim\log B$. The limit is $\exp(c/\sqrt\lambda)$ along even ranks and $\exp(c/(\beta\sqrt\lambda))$ along odd ranks by §6.3.
+
+These are worst-pattern conclusions. They impose no such upper bound on each individual twist. The arguments use neither probabilistic independence of the $L$-values nor simplicity of zeros. The sharp constant for bounded $H$ and a general additive formula for the signed margin in growing odd rank remain undetermined here.
+
+## 9. Scope of the Lean verification
+
+The companion file `TwistExtremes.lean` uses only `Init` in Lean 4.34.1. All names below are relative to the namespace `TwistExtremes`. The command `lean -j2 TwistExtremes.lean` checks the file from its directory. The statements use integer data, unnormalized sums and inequalities with denominators cleared. Finite rational observations, directions and error bounds in the linear tests can be handled by multiplying through by positive common denominators.
+
+**Walsh inequalities.** In arbitrary rank `General.exists_winner` supplies signs maximizing `General.Dnum`, whose winning value is $ND_r$. The theorems `General.dual_bound`, `General.dual_sharp` and `General.dual_aligned` give the integer version of (16) and alignment. The bounded test functions there take values in $\{-1,0,1\}$. The half-range inequality and its sharpness are expressed by `General.oscillation`, `General.sharp_interval` and `General.sharp_mass`. The proof for all real coefficients is given in §4.1.
+
+In rank $2m$ with $m>0$ let $K=2^m$. The declarations `orthogonal`, `inversion`, `parseval` and `bent_transform` give the transform identities on pairs of bit strings. Theorems `uniform_bound` and `bent_sharp` give $K\sum_g|J_s(g)|\le N(N-1)$ with equality for the quadratic signs. The corresponding half-range results are `oscillation`, `bent_interval` and `oscillation_sharp`.
+
+**Even-rank deletion.** For a deleted set $E$, `weight` is $u_b=K w_b$ in (27). Theorems `response`, `weight_sum`, `weight_deviation`, `signed_mass`, `aligned`, `absolute_mass`, `weight_energy` and `weight_budget` give the response, translation, sign and mass estimates. For $0\in E$, $|E|<K$ and the model $f_b=l+\sum_i a_i(\chi_b(g_i)-1)$, `obstruction` gives
+
+$$
+(t-\delta)\big(K(N-|E|)-u_0\big)
+\le N\sum_{i:g_i\notin E}|a_i|-u_0 l
+$$
+
+if $s_bz_b\ge t$ and $|z_b-f_b|\le\delta$ for $b\ne0$, with the quadratic signs $s_b$. For a scaled margin, one must also scale the observations, translation and residuals. The two-sided test `approximation` needs $0\in E$ but imposes no size bound on $E$. Theorems `mixed_obstruction` and `mixed_approximation` contract the list of coordinates in a prescribed direction. The theorem `small_prime_deletion` constructs the occupied set from an early list, allows repeated locations and bounds the remaining contribution by the late list when the early length plus one is less than $K$.
+
+**Other ranks.** The declarations `General.loss_identity` and `General.deletion_bound` give the signed mass identity, squared loss bound and absolute mass bound in §6.2. Theorems `General.delete_response`, `General.ratio_test`, `General.approximation` and `General.mixed_approximation` treat the untranslated two-sided test in arbitrary rank.
+
+For rank $a+2m$ with $a>0$, `Tensor.factor`, `Tensor.product_mass` and `Tensor.zeroed_cost` apply to the construction of §6.3. For any short sign function, `Tensor.protected_coefficients` bounds the absolute coefficients from below by $2^m$ before deletion and division by $2^{a+2m}$. The sign choice `Tensor.demand` is independent of $E$. Theorems `Tensor.perturbation`, `Tensor.signs_survive` and `Tensor.remaining_lower` control deletion, with sign survival for $|E|<2^m$. Theorems `Tensor.obstruction` and `Tensor.mixed_obstruction` give the one-sided tests with translation.
+
+**Finite support estimates.** In even rank, for a finite sample paired with its negative, `support` sums the widths over the original sample. From the scalar bound `Moment`, `support_cube` and `support_synthesis` give the finite analogues of (19). The theorem `moment_of_orthogonal` uses distinct coordinate indices, a bounded sample and a Gram matrix equal to a scalar multiple of the identity, and `bent_support` evaluates the support in the quadratic sign direction.
+
+The companion file does not import the pinned project. Integration against $\mu$, convex separation, prime estimates, realization by prime tuples, the exchange of measures, spectral limits and the asymptotic theorems are proved in the paper outside Lean.

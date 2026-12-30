@@ -43,7 +43,7 @@ The distinction arises because a common factor with zero trace forces both tenso
 
 Finite-image Artin reciprocity with cuspidality and local compatibility would give $2^r$ cuspidal representations of $\mathrm{GL}_{14^r}(\mathbb A_F)$ with conductor one, trivial central characters and identical archimedean parameters. No two would be twists of one another. Artin holomorphy alone would not suffice.
 
-The upstream reference is the finite-image clauses of [`constantterm/gln` at commit `9924a35`](https://github.com/constantterm/gln/commit/9924a353b78b2920c20fdf585ae0e302d6206451). [Pull request #42](https://github.com/constantterm/gln/pull/42) concerns $\mathrm{PGL}_n$ and $\mathrm{GSp}_4$.
+For the finite-image constructions we use the Artin clauses of [`constantterm/gln` at commit `9924a35`](https://github.com/constantterm/gln/commit/9924a353b78b2920c20fdf585ae0e302d6206451). [Pull request #42](https://github.com/constantterm/gln/pull/42) concerns $\mathrm{PGL}_n$ and $\mathrm{GSp}_4$.
 
 ## Joint Sato–Tate estimates
 
@@ -57,7 +57,32 @@ Comparisons for two curves include [Kumar, Kumari and Mishra](https://arxiv.org/
 
 [DelayedMismatch](DelayedMismatch.md) gives a lower bound for the first distinguishing prime ideal while the ground field varies. [Brumley](https://arxiv.org/abs/math/0306052) studies effective multiplicity one, giving a complementary upper-bound perspective. [Fiorilli and Jouve](https://doi.org/10.1017/S1474748023000154) study the distribution of Frobenius elements and prime races. The short-sum argument uses the arithmetic van der Corput method. Compare [Wu and Xi, with an appendix by Sawin](https://doi.org/10.2140/ant.2021.15.2123) on algebraic trace functions. Here the local test comes from a family of translated septic covers. The proof keeps track of the growing number of shifts and passes from the count of good parameters to a count of distinct quadratic fields without assuming squarefree values.
 
+## Critical erasure of prime traces
+
+Two aspects of [the inverse theorem](PrimeErasure.md) have close precedents.
+
+* [Walji](https://arxiv.org/abs/1812.11232) studies the density of places where the Hecke eigenvalues of two distinct cuspidal representations differ, including lower bounds from hypotheses on adjoint lifts and Rankin–Selberg products. In the two-column, equal-rank case the erasure scale here is $1/(2n^2)$ in a **smooth finite window**. A density bound for one difference does not give the least surviving energy of an arbitrary linear combination.
+* [Chen, Fan and Luo](https://arxiv.org/abs/2211.11204) treat support and Fourier rank in finite group actions. [Shiwei Chen](https://doi.org/10.5281/zenodo.25460931) studies quantitative stability for Young and Hausdorff–Young inequalities on locally compact groups, including concentration on cosets and character phases. These works give context for the concentration mechanism in the compact group argument.
+
+The specific question here is how to compute a small singular value from an incomplete list of cuspidals and an erased set of primes. The comparison uses a missing fraction of squared degrees, a surviving Frobenius weight, and the cost of completing the list by induction. The distinction between a fixed vector and a least eigenvalue matters for the error term.
+
+## A quintic field in a compact tower
+
+[Sarnak and Xue](https://doi.org/10.1215/S0012-7094-91-06410-0) study bounds for automorphic multiplicities. [Evra, Gerbelli-Gauthier and Gustafsson](https://arxiv.org/abs/2309.12413) treat the cohomological density problem for $\mathrm{SO}_5$. [Badulescu](https://doi.org/10.1007/s00222-007-0104-8) supplies background on global Jacquet–Langlands transfer for inner forms of general linear groups.
+
+Cyclic induction can also produce high multiplicities. The questions in [the quintic construction](QuinticSpectrum.md) concern the prescribed non-solvable inducing data, simultaneous tests by a growing set of commuting Hecke operators inside a single eigenspace, and what a fixed set of places can distinguish within a specified class of parameters. The assertion that this eigenspace occurs at the first positive eigenvalue uses a separate archimedean hypothesis.
+
+## Simultaneous edge values
+
+[Zaman and Zhao, Theorems 1.4 and 4.1](https://arxiv.org/abs/2610.40267), already treat simultaneous edge values for a **fixed finite abelian group**. They prescribe small-prime Frobenius elements using cyclic subfields of prime cyclotomic fields. Their Theorem 1.4 gives a pattern of exponents determined by one group element. Theorem 4.1 allows a separate choice of Frobenius element at each small prime. This is an important precedent for the local prescriptions in [the multiquadratic construction](TwistExtremes.md).
+
+Our question concerns nontrivial mixed symmetric powers of elliptic curves, rank $r$ allowed to grow, and a separate large or small demand for each twist and each mixed power. We optimize the common margin against the worst demand. The exact Walsh norm and the cost of small-prime deletion enter the upper bound.
+
+For other related settings see [Lau and Wu](https://doi.org/10.4064/aa126-1-3) on symmetric powers at $1$ and [Heap and Li](https://doi.org/10.1007/s00208-024-02892-y) on simultaneous extreme values on the critical line.
+
 ## Search scope and limitations
+
+For the work on prime erasures, compact towers and simultaneous twists, we searched GitHub, OpenAlex and Crossref and compared selected papers on Fourier concentration, refined multiplicity one, spectral multiplicities and extreme values. In particular, the small-prime prescription in Zaman and Zhao predates the twist argument here.
 
 The partial GitHub search included queries such as `"7/9" "cuspidal" "A_7" extension:tex` and `"A7" "GL14" "Chebotarev" extension:md`. A text search of 25 distinct candidate files from the returned hits checked for `GL14`, `matching density`, `776887` and `two 14-dimensional`.
 
