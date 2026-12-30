@@ -40,6 +40,8 @@ $$
 
 Under the same hypothesis, the error term also bounds the total number of generator classes in fields with at least two classes. We identify generators up to sign and integral translation before taking any field automorphisms into account. [Theorem 2](MonogenicCubics.md#results) gives unconditional estimates with a cutoff on the centered conjugates. [Lean](MonogenicCubics.lean) checks the signed equation and finite counts for small denominators in [Section 7](MonogenicCubics.md#7-how-often-do-two-generators-occur). The [finite tests](verify-cubics.cjs#L54-L89) include congruences in the maximality sieve.
 
+[Swaminathan, Theorem 1.8](https://hexagonmath.org/abs/2612.05546) and [Le, Theorem B](https://hexagonmath.org/abs/2612.06259) already give the field asymptotic. Le obtains the same explicit error exponent. See [related work on monogenic fields](RELATED.md#monogenic-cubic-fields).
+
 ## How often can three radicals have prescribed sizes?
 
 Let $a,b$ be coprime positive integers with $a+b=c$, and let $\operatorname{rad} n$ be the product of the distinct prime divisors of $n$. Fix a nonempty open interval $I\subseteq(0,1)$. For every fixed $6/17\le r\le1$ and every sufficiently large real $X$, at least a constant times $X^{3r-1}$ ordered triples satisfy

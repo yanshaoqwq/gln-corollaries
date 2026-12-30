@@ -8,6 +8,8 @@ How many cubic fields $K$, up to isomorphism, have $|D_K|<X$ and $\mathcal O_K=\
 
 In [Remark 5.6, equation (42)](https://arxiv.org/pdf/1611.09806v3#page=26), Bhargava, Shankar and Wang predict the answer $3C_3 X^{5/6}/(2\zeta(2))$ in degree three, with $C_3$ a real area. Two questions intervene between a volume calculation and a field count. How often does a polynomial give the full ring of integers? How much does the count decrease when we forget the choice of generator?
 
+**Earlier results.** [Swaminathan, Theorem 1.8](https://hexagonmath.org/abs/2612.05546) gives the asymptotic for every degree at least three with a power saving. [Le, Theorem B](https://hexagonmath.org/abs/2612.06259) gives the cubic asymptotic with the same constant and the same error exponent as Theorem 1 below. Both preprints appeared before this note. We give another proof. See the [comparison of the counting conventions and cutoffs](RELATED.md#monogenic-cubic-fields).
+
 ### Conventions
 
 Use a sign $\sigma\in\{+1,-1\}$ and real $X\ge2$. For fields take $0<\sigma D_K<X$. For polynomials take $0<\sigma\Delta(f)<X$ and write
