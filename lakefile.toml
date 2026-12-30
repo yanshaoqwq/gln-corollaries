@@ -1,6 +1,6 @@
 name = "subset-pairs"
 version = "0.1.0"
-defaultTargets = ["SubsetPairs", "TensorMatching", "PointStabilizer", "Icosahedral", "TraceGap", "ClassTower", "DelayedMismatch", "JointSatoTate", "JointBudget", "QuinticSpectrum", "QuinticRay", "PrimeErasure", "TwistExtremes", "TwistPools", "TwistMeasures", "ZetaSeparation"]
+defaultTargets = ["SubsetPairs", "TensorMatching", "PointStabilizer", "Icosahedral", "TraceGap", "ClassTower", "DelayedMismatch", "JointSatoTate", "JointBudget", "QuinticSpectrum", "QuinticRay", "PrimeErasure", "TwistExtremes", "TwistPools", "TwistMeasures", "ZetaSeparation", "SinhaBias", "WaljiDensity"]
 
 [[lean_lib]]
 name = "SubsetPairs"
@@ -49,3 +49,9 @@ name = "TwistMeasures"
 
 [[lean_lib]]
 name = "ZetaSeparation"
+
+[[lean_lib]]
+name = "SinhaBias"
+
+[[lean_lib]]
+name = "WaljiDensity"

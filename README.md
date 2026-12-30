@@ -1,6 +1,27 @@
 # Frobenius traces, automorphic spectra and values of $L$-functions
 
-Each paper lists its arithmetic hypotheses. We take the specified declarations of [constantterm/gln at revision 9924a35](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean) as inputs. The accompanying Lean modules check parts of the arguments. See [what Lean proves](#reproduce-the-lean-proofs) and the scope section of each paper.
+Each paper states its arithmetic hypotheses. Where a paper invokes [constantterm/gln at revision 9924a35](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean), the cited statements are assumptions. See [what Lean proves](#reproduce-the-lean-proofs) for the scope of the accompanying modules.
+
+## How large is the lead in the greatest prime factor race?
+
+Let $P(n)$ be the greatest prime factor of $n$ and let $f_b(x)$ count $2\le n\le x$ with $P(n)\equiv b\pmod 4$. [The bias in the greatest prime factor race modulo four](SinhaBias.md) answers [Sinha’s Question 2](https://mathoverflow.net/questions/433862/) assuming RH for the Dirichlet beta function alone. As $x\to\infty$,
+
+$$
+ f_3(x)-f_1(x)\sim\frac12\sum_{2\le n\le x}\frac1{\sqrt{P(n)}}
+ \sim\frac{x}{4}\int_2^x\rho\!\left(\frac{\log x}{\log t}\right)\frac{dt}{t^{3/2}},
+$$
+
+where $\rho$ is the Dickman function. The pointwise comparison with the exact sum has relative error smaller than every fixed inverse power of $\log x$. For the [Dickman integral](SinhaBias.md#8-the-dickman-integral) the relative error has order $\sqrt{\log\log x/\log x}$. [Section 9](SinhaBias.md#9-removing-the-hypothesis-on-zeta) removes the initial assumption of RH for $\zeta$. The eventual lead leaves open whether another tie occurs after $3$.
+
+[Lean](SinhaBias.lean) checks finite regrouping, prime powers, strict cutoffs and a Fourier identity given a root of the required order. The analytic comparison is a written proof.
+
+## How often must two cuspidal traces differ?
+
+Take two inequivalent unitary cuspidal representations of $\mathrm{GL}_3$ over a number field. Assume neither is induced from a character over **any cubic extension**, including a non-Galois one, in the sense of the local polynomial identity in [equation (1)](WaljiDensity.md#1-the-question-and-the-answer). Under the [common parameter, local compatibility and prime sum hypotheses](WaljiDensity.md#2-hypotheses) and the [finite projective classification](WaljiDensity.md#53-a-single-finite-projective-image), the natural and Dirichlet densities of primes with unequal Satake traces coincide. The value is $2/7$, $1/3$ or at least $10/27$.
+
+[Trace disagreement on $\mathrm{GL}_3$ and components of joint parameter groups](WaljiDensity.md) characterizes the first two values and allows arbitrary unitary norm twists. Excluding only **cyclic** cubic induction admits a [conditional example of density $5/18$](WaljiDensity.md#62-a-pair-missed-by-every-cyclic-cubic-test), with the ground field allowed to vary.
+
+[Lean](WaljiDensity.lean) checks the two actions in [§6.2](WaljiDensity.md#62-a-pair-missed-by-every-cyclic-cubic-test), the obstruction to cyclic induction and the count $30/108$ under the [stated scalar assumptions](WaljiDensity.md#lean-companion). The field construction, automorphic transfer and density theorem are written arguments.
 
 ## How much can missing prime data hide?
 
@@ -282,6 +303,8 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 
 | Source | What Lean proves |
 |---|---|
+| [SinhaBias.lean](SinhaBias.lean) | Smooth cofactors, prime powers, strict jumps and a finite Fourier identity given a root of the required order |
+| [WaljiDensity.lean](WaljiDensity.lean) | Induction from a nonnormal subgroup, the cyclic obstruction after pullback and the count $30/108$ under the stated scalar assumptions |
 | [PrimeErasure.lean](PrimeErasure.lean) | Weighted row bounds, minima, extraction of a central coset in finite groups and the matrix estimate for conductor comparisons |
 | [QuinticSpectrum.lean](QuinticSpectrum.lean) | Last-layer arithmetic, height and norm inequalities, finite averaging identities and box estimates |
 | [QuinticRay.lean](QuinticRay.lean) | Finite quotient and label models, block sizes and sign, and cubature from supplied norm data |
@@ -296,13 +319,15 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 | [ClassTower.lean](ClassTower.lean) | Finite quotient argument, discriminant lifts, dimension and packing bounds, twist obstruction, coefficient congruences and power traces |
 | [DelayedMismatch.lean](DelayedMismatch.lean) | Square-class arithmetic, spacing and collision bounds, progressions and an explicit primorial bound |
 
-The remaining three modules have scope descriptions in the linked proofs above. All sixteen modules described here are default targets and build using the Lean distribution alone. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
+The remaining three modules have scope descriptions in the linked proofs above. The 18 default targets build with Lean alone and contain 1,272 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
 
 For background, see [Walji on matching densities](https://doi.org/10.1090/proc/12996) and [Martin and Walji on distinguishing characters](https://doi.org/10.4064/aa170120-1-5). We make no claim of priority.
 
 ## Independent checks and references
 
 Run `node verify.mjs` with Node.js 22 or newer. The [verification script](verify.mjs) enumerates actual permutations, obtains Euler polynomials by Newton's identities and checks them against the orbits on subsets. It also compares all six pairs of words on the 81 ordered conjugacy-class pairs of $A_7^2$ and checks the reductions of the two defining polynomials at 2 and 3.
+
+From this directory with Node.js 22, run `node verify-walji.cjs`. The [script](verify-walji.cjs) uses only Node’s built-in assertion module. It checks group counts, the two monomial actions and their induced columns, $30$ disagreements among $108$ elements, the Hessian trace counts and the degree-eleven polynomial reductions. It also checks the class sizes and possible remaining degrees for $\mathrm{PSL}_2(\mathbb F_7)$. These are finite calculations. They do not establish the prime densities.
 
 Run `node verify-tower.mjs` to reproduce the [explicit field](ClassTower.md#a-reproducible-instance). The [script](verify-tower.mjs) certifies the 256 auxiliary primes and checks all 321 specified discriminant valuations with exact integers. This calculation may take several minutes.
 
