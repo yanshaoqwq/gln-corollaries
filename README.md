@@ -31,6 +31,12 @@ $$
 
 Here $c$ is a joint trace integral and $D_r$ a Walsh norm. For even $r$, $D_r=(2^r-1)2^{-r/2}$. The same leading term applies to approximation of all targets in a cube. The paper specifies when the finer additive loss in growing even rank stays bounded. [Lean verification](TwistExtremes.lean)
 
+## Can many zeros and poles survive in the same short interval?
+
+If two number fields of degree $n\ge3$ have different Dedekind zeta functions, their quotient has both zeros and poles in many intervals of length two high in the critical strip. In each dyadic block $[T,2T]$ the paper gives at least $T\exp(-C\log T/(\log\log T)^2)$ disjoint such intervals. Each contains at least $c(\log T/\log\log T)^{1/n}$ of **each** sign, counted with multiplicity after cancellation at identical complex points.
+
+[Zeros and poles after cancellation](ZetaSeparation.md) proves this field bound and the separate microscopic result for quadratic fields using classical inputs. Prescribed patterns of sharp counts for general automorphic products use the additional critical-line and pair hypotheses in §8. [Finite proofs in Lean](ZetaSeparation.lean)
+
 ## How many strict sign patterns can primes realize?
 
 Take $d$ non-CM elliptic curves over the rationals, pairwise non-isogenous over the algebraic closure. Under the [specified lift, Grand Riemann and equidistribution hypotheses](JointSatoTate.md#2-arithmetic-hypotheses), all $2^d$ strict signs of their Frobenius traces occur among the primes in $(X,2X]$ for sufficiently large $X$ if
@@ -275,13 +281,14 @@ There are no external Lean dependencies.
 | [PrimeErasure.lean](PrimeErasure.lean) | Weighted row bounds, minima, extraction of a central coset in finite groups and the matrix estimate for conductor comparisons |
 | [QuinticSpectrum.lean](QuinticSpectrum.lean) | Last-layer arithmetic, height and norm inequalities, finite averaging identities and box estimates |
 | [TwistExtremes.lean](TwistExtremes.lean) | Walsh duality, sharp even-rank bounds, deletion estimates and finite support bounds |
+| [ZetaSeparation.lean](ZetaSeparation.lean) | Weighted grid sampling, disjoint spans, cancellation at individual points, signed localization and simultaneous integer relations |
 | [SubsetPairs.lean](SubsetPairs.lean) | Coverage of the sorted partitions, the character tables and inner products, class weights, power checks and exact counts for both densities |
 | [TensorMatching.lean](TensorMatching.lean) | Trace factorization for all powers, the power-140 criterion and the weighted coefficient recurrence for arbitrary finite words |
 | [JointSatoTate.lean](JointSatoTate.lean) | Multiscale bounds, finite dual certificate, explicit norm remainder, Walsh inversion, missing words and parity conditions |
 | [ClassTower.lean](ClassTower.lean) | Finite quotient argument, discriminant lifts, dimension and packing bounds, twist obstruction, coefficient congruences and power traces |
 | [DelayedMismatch.lean](DelayedMismatch.lean) | Square-class arithmetic, spacing and collision bounds, progressions and an explicit primorial bound |
 
-The remaining three modules have scope descriptions in the linked proofs above. All eleven modules build using the Lean distribution alone. The field constructions, Haar and spectral arguments, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence or prove the quadratic error estimate for prime windows.
+The remaining three modules have scope descriptions in the linked proofs above. All twelve modules build using the Lean distribution alone. The field constructions, Haar and spectral arguments, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence or prove the quadratic error estimate for prime windows.
 
 For background, see [Walji on matching densities](https://doi.org/10.1090/proc/12996) and [Martin and Walji on distinguishing characters](https://doi.org/10.4064/aa170120-1-5). We make no claim of priority.
 

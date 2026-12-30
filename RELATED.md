@@ -80,7 +80,17 @@ Our question concerns nontrivial mixed symmetric powers of elliptic curves, rank
 
 For other related settings see [Lau and Wu](https://doi.org/10.4064/aa126-1-3) on symmetric powers at $1$ and [Heap and Li](https://doi.org/10.1007/s00208-024-02892-y) on simultaneous extreme values on the critical line.
 
+## Zeros and poles after cancellation
+
+[Bombieri and Perelli](https://doi.org/10.4064/aa-83-3-271-281) and [Srinivas](https://doi.org/10.4064/aa103-3-1) study distinct zeros of $L$-functions. See also [Fujii](https://doi.org/10.1090/S0002-9904-1975-13710-4) for comparison of Dirichlet zeros. [Hochfilzer and Oliver, Theorem 1.1](https://arxiv.org/abs/1910.02821) obtain infinitely many poles for certain ratios of a degree-three completed Artin function to the completed Riemann zeta function.
+
+[Chen Jingzhi, Theorem 1.1](https://zenodo.org/records/25683996) gives a linear lower bound for the positive multiplicity difference for distinct Selberg-class functions of ordered degrees on **every** interval of length at least $C\log\log T$ with $C>2/\pi$, up to length $T$. For equal degrees both orderings apply. The theorem counts in the closed strip and gives a separate open-strip bound on $[T,2T]$.
+
+[Our paper](ZetaSeparation.md) selects many disjoint intervals. For distinct Dedekind zeta functions of the same degree at least three the length is two, the lower bound on each surviving mass grows, and both signs occur in the same interval in the open strip. It does not give the result for every interval of length two. The microscopic ordered excesses for distinct quadratic fields and the conditional sharp-count patterns have different scales and hypotheses.
+
 ## Search scope and limitations
+
+The short-interval search covered selected GitHub code, OpenAlex and Crossref results on distinct zeros, poles of Artin quotients and short-interval counts. It included the multiplicity-difference result above.
 
 For the work on prime erasures, compact towers and simultaneous twists, we searched GitHub, OpenAlex and Crossref and compared selected papers on Fourier concentration, refined multiplicity one, spectral multiplicities and extreme values. In particular, the small-prime prescription in Zaman and Zhao predates the twist argument here.
 
