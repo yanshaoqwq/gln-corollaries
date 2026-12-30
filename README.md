@@ -23,6 +23,18 @@ Take two inequivalent unitary cuspidal representations of $\mathrm{GL}_3$ over a
 
 [Lean](WaljiDensity.lean) checks the two actions in [§6.2](WaljiDensity.md#62-a-pair-missed-by-every-cyclic-cubic-test), the obstruction to cyclic induction and the count $30/108$ under the [stated scalar assumptions](WaljiDensity.md#lean-companion). The field construction, automorphic transfer and density theorem are written arguments.
 
+## How many quadratic fields admit an unramified alternating extension?
+
+Count quadratic fields $K$ of absolute discriminant at most $X$ that admit a Galois extension $L/K$ with group $A_n$ unramified at every finite and infinite place. Require $L/\mathbf Q$ to be unramified above a fixed finite set $S$ of rational primes. Write $N^+_{n,S}(X)$ for the real count and $N^-_{n,S}(X)$ for the imaginary count. For fixed $n\ge5$ and every $\varepsilon>0$, [Distinct quadratic discriminants and unramified alternating extensions](DistinctDiscriminants.md) proves unconditionally that
+
+$$
+ N^\pm_{n,S}(X)\gg_{n,S,\varepsilon}X^{(2n-1)/(n(n-1))-\varepsilon}.
+$$
+
+Each base counts once. The construction uses polynomials with all roots real for the real count and with one nonreal pair for the imaginary count. With a positive even number of nonreal pairs, [both real places ramify](DistinctDiscriminants.md#inertia-at-infinity-and-signatures) in $L/K$.
+
+[Lean](DistinctDiscriminants.lean) checks [finite multiplicity and sieve estimates](DistinctDiscriminants.md#lean-companion) from supplied data. The asymptotic bound and field construction are written proofs.
+
 ## How much can missing prime data hide?
 
 Form a matrix with a column for each normalized unitary cuspidal representation and a row of weighted traces for each prime in a smooth dyadic window. If the column degrees are $d_i$, the elementary lower bound for the surviving energy degenerates at erased weight $1/\sum_i d_i^2$.
@@ -305,6 +317,7 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 |---|---|
 | [SinhaBias.lean](SinhaBias.lean) | Smooth cofactors, prime powers, strict jumps and a finite Fourier identity given a root of the required order |
 | [WaljiDensity.lean](WaljiDensity.lean) | Induction from a nonnormal subgroup, the cyclic obstruction after pullback and the count $30/108$ under the stated scalar assumptions |
+| [DistinctDiscriminants.lean](DistinctDiscriminants.lean) | Divisibility from the missing linear term, counting distinct signed values given factor and injectivity data, and sieve deletions given local bounds |
 | [PrimeErasure.lean](PrimeErasure.lean) | Weighted row bounds, minima, extraction of a central coset in finite groups and the matrix estimate for conductor comparisons |
 | [QuinticSpectrum.lean](QuinticSpectrum.lean) | Last-layer arithmetic, height and norm inequalities, finite averaging identities and box estimates |
 | [QuinticRay.lean](QuinticRay.lean) | Finite quotient and label models, block sizes and sign, and cubature from supplied norm data |
@@ -319,7 +332,7 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 | [ClassTower.lean](ClassTower.lean) | Finite quotient argument, discriminant lifts, dimension and packing bounds, twist obstruction, coefficient congruences and power traces |
 | [DelayedMismatch.lean](DelayedMismatch.lean) | Square-class arithmetic, spacing and collision bounds, progressions and an explicit primorial bound |
 
-The remaining three modules have scope descriptions in the linked proofs above. The 18 default targets build with Lean alone and contain 1,272 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
+The remaining three modules have scope descriptions in the linked proofs above. The 19 default libraries build with Lean alone and contain 1,290 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
 
 For background, see [Walji on matching densities](https://doi.org/10.1090/proc/12996) and [Martin and Walji on distinguishing characters](https://doi.org/10.4064/aa170120-1-5). We make no claim of priority.
 

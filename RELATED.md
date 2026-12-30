@@ -102,7 +102,17 @@ For distinct unitary cuspidal representations of $\mathrm{GL}_3$ over a number f
 
 [WaljiDensity](WaljiDensity.md#1-the-question-and-the-answer) treats inequivalent unitary cuspidal pairs under [a common correspondence, compatible Frobenius elements and prime sums in every rank](WaljiDensity.md#2-hypotheses). With the [projective classification](WaljiDensity.md#53-a-single-finite-projective-image), excluding character induction from every cubic extension gives equal natural and Dirichlet densities of $2/7$, $1/3$ or at least $10/27$. Excluding only cyclic cubics permits [density $5/18$](WaljiDensity.md#62-a-pair-missed-by-every-cyclic-cubic-test) when the base field may vary. The classical [comparison at all places](WaljiDensity.md#84-strong-and-weak-induction) requires [additional local input](WaljiDensity.md#74-what-is-needed-at-the-remaining-places).
 
+## Distinct quadratic discriminants
+
+[Kedlaya, math/0103234v1, 30 March 2001, p. 3](https://arxiv.org/pdf/math/0103234v1#page=3) suggested $2/n$ for distinct discriminant values. In the preprint of his [2012 article](https://doi.org/10.1090/S0002-9939-2012-11231-6), [1103.5728v2, 4 May 2011, Theorem 1.1](https://arxiv.org/pdf/1103.5728v2#page=2) gives $\gg X^{1/(n-1)}$ distinct squarefree discriminants in $[-X,X]$ for monic irreducible integral polynomials of degree $n\ge2$, with prescribed signature and fixed prime exclusions. [Corollary 1.3](https://arxiv.org/pdf/1103.5728v2#page=3) counts distinct discriminants of the corresponding degree $n$ fields. Corollary 1.4 gives the same bound for **real quadratic bases** unramified above the excluded primes and admitting an $A_n$-extension unramified at all finite and infinite places, for $n\ge3$.
+
+Bhargava, Shankar and Wang count monogenic degree $n$ fields with normal closure group $S_n$ in [I, 1611.09806v3, 31 December 2021, Corollary 1.3](https://arxiv.org/pdf/1611.09806v3#page=3). For $n\ge3$, [II, 2207.05592v1, 12 July 2022, Theorems 3 and 4](https://arxiv.org/pdf/2207.05592v1#page=2) gives the exponent $(n+1)/(2n-2)$ for two counts. Theorem 3 counts degree $n$ fields with this group. Theorem 4 counts unramified $A_n$-extensions **in total** across real quadratic bases, and likewise across imaginary ones. Several fields can share a discriminant and one base can support several extensions.
+
+For fixed $n\ge5$, signature and prime exclusions, [Distinct quadratic discriminants](DistinctDiscriminants.md#1-the-counting-question) bounds repetitions within one polynomial family. The resulting exponent for distinct signed values is $1/(n-1)+1/n-\varepsilon$, exceeding $2/n$ for $0<\varepsilon<1/(n(n-1))$. Each value determines a different quadratic base. Taking zero or one nonreal pair gives the everywhere unramified result for real or imaginary bases, respectively.
+
 ## Search scope and limitations
+
+The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
 
 The short-interval search covered selected GitHub code, OpenAlex and Crossref results on distinct zeros, poles of Artin quotients and short-interval counts. It included the multiplicity-difference result above.
 
