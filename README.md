@@ -42,6 +42,18 @@ Under the same hypothesis, the error term also bounds the total number of genera
 
 [Swaminathan, Theorem 1.8](https://hexagonmath.org/abs/2612.05546) and [Le, Theorem B](https://hexagonmath.org/abs/2612.06259) already give the field asymptotic. Le obtains the same explicit error exponent. See [related work on monogenic fields](RELATED.md#monogenic-cubic-fields).
 
+## When can binary cubics represent the same primes?
+
+[Exceptional primes and rigidity for binary cubic forms](CubicPrimes.md) considers primitive irreducible integral binary cubics and positive primes, with no height cutoff on the representing vectors. For two forms with the same cyclic cubic root field $K$, the number of primes up to $X$ admitting representations unrelated by a rational change of variables is
+
+$$
+O\left(\left(1+\frac{\log X}{\log(2d_K)}\right)^2\right).
+$$
+
+Here $d_K$ is the absolute field discriminant and the constant is absolute. For three forms with the same cyclic cubic root field only an absolutely bounded number of primes admit three pairwise unrelated representations, over the entire range. [Theorem 1](CubicPrimes.md#1-representations-and-results) gives explicit bounds even for ordered tuples and allows repeated forms. At equal discriminants every change of variables relating prime representations is integral unimodular.
+
+For arbitrary cubic root fields, assume also that neither form has a fixed prime divisor. A [finite test](CubicPrimes.md#6-a-finite-criterion-for-agreement) decides whether all but finitely many primes of one form occur for the other. The possible finite symmetric differences are exactly the subsets of $\{2,3,5\}$ missing at least one of $2,5$. At most seven integral classes can have pairwise finite symmetric differences, or four for noncyclic fields. [Examples](CubicPrimes.md#8-exact-examples) attain both bounds with identical prime sets. The results are unconditional. [Lean](CubicPrimes.lean) verifies the finite bounds under stated inputs and the prime sets in the two lists of examples.
+
 ## How often can three radicals have prescribed sizes?
 
 Let $a,b$ be coprime positive integers with $a+b=c$, and let $\operatorname{rad} n$ be the product of the distinct prime divisors of $n$. Fix a nonempty open interval $I\subseteq(0,1)$. For every fixed $6/17\le r\le1$ and every sufficiently large real $X$, at least a constant times $X^{3r-1}$ ordered triples satisfy
@@ -418,6 +430,7 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 |---|---|
 | [PsiChanges.lean](PsiChanges.lean) | Resonance packing under the finite relation hypothesis, error budgets and strict grid alternations given the moment and quadrature bounds |
 | [PsiIncrements.lean](PsiIncrements.lean) | Frequency collisions and a diagonal sum under restricted independence, plus an increment bound for positive natural heights |
+| [CubicPrimes.lean](CubicPrimes.lean) | Height and packing inequalities, trace equations, pair and triple bounds from stated inputs, the class bounds and exact prime sets in the examples |
 | [RadicalCounts.lean](RadicalCounts.lean) | Finite signed-solution, primitive-pair, local-radical and supplied-list estimates for the stated radical-count construction. It does not formalize the asymptotic analytic proof or guarantee an input list |
 | [MonogenicCubics.lean](MonogenicCubics.lean) | The signed equation for a power basis, its integral solutions and [finite counts for small denominators](MonogenicCubics.md#lean-companion) with the stated decomposition data |
 | [RadicalLimits.lean](RadicalLimits.lean) | [Finite steps in §§1–4](RadicalLimits.md#lean-companion) including interpolation from rank hypotheses, primitive grid and image counts, congruences and inequalities from supplied logarithmic bounds |
@@ -443,7 +456,7 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 
 The two Chebyshev papers give written proofs of the analytic limits. Their Lean modules cover the finite steps listed here.
 
-The remaining three modules have scope descriptions in the linked proofs above. The 27 default libraries build with Lean alone and contain 1,485 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
+The remaining three modules have scope descriptions in the linked proofs above. The 28 default libraries build with Lean alone and contain 1,690 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
 
 For background, see [Walji on matching densities](https://doi.org/10.1090/proc/12996) and [Martin and Walji on distinguishing characters](https://doi.org/10.4064/aa170120-1-5). We make no claim of priority.
 
