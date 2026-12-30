@@ -278,7 +278,7 @@ With Lean 4.34.1 on the path, run the following from a checkout.
 lake build
 ```
 
-There are no external Lean dependencies.
+The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/README.md) treat the marked tower and the finite spectral estimates. They have their own build instructions and use Mathlib at a pinned revision.
 
 | Source | What Lean proves |
 |---|---|
@@ -296,7 +296,7 @@ There are no external Lean dependencies.
 | [ClassTower.lean](ClassTower.lean) | Finite quotient argument, discriminant lifts, dimension and packing bounds, twist obstruction, coefficient congruences and power traces |
 | [DelayedMismatch.lean](DelayedMismatch.lean) | Square-class arithmetic, spacing and collision bounds, progressions and an explicit primorial bound |
 
-The remaining three modules have scope descriptions in the linked proofs above. All sixteen modules are default targets and build using the Lean distribution alone. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence or prove the quadratic error estimate for prime windows.
+The remaining three modules have scope descriptions in the linked proofs above. All sixteen modules described here are default targets and build using the Lean distribution alone. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
 
 For background, see [Walji on matching densities](https://doi.org/10.1090/proc/12996) and [Martin and Walji on distinguishing characters](https://doi.org/10.4064/aa170120-1-5). We make no claim of priority.
 

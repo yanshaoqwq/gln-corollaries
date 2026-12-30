@@ -1119,7 +1119,9 @@ The estimates `coset_size`, `projector_average`, `scalar_type` and `restriction_
 
 The tests `Test.missing_example`, `Test.missing_application` and `Test.exact_erasure` concern two rational complex rows with energies $49/625$ and zero in the two cases. The test `Test.klein_inverse` extracts the nonidentity coset of an index-two subgroup of the Klein four group. These are separate finite statements.
 
-The representation-theoretic identifications, Haar and spectral arguments, assembly of the inverse theorem, arithmetic dictionary and analytic estimates remain on paper. In particular, the quadratic estimate for the prime minimum in §6.4 uses entrywise bounds for the missing pairs on the same rows. The moment tests (12) alone do not give this estimate, as the example in §7.2 shows. The Lean file stops short of this step.
+The representation-theoretic identifications, Haar arguments, assembly of the inverse theorem, arithmetic dictionary and analytic estimates remain on paper. In particular, the quadratic estimate for the prime minimum in §6.4 uses entrywise bounds for the missing pairs on the same rows. The moment tests (12) alone do not give this estimate, as the example in §7.2 shows. The default Lean file stops short of this step.
+
+The optional [PrimeSpectral.lean](MathlibProofs/PrimeSpectral.lean) and [PrimeSpectralBounds.lean](MathlibProofs/PrimeSpectralBounds.lean) handle the finite spectral gap and the passage from a supplied projected line to the minimum, including (25) and the small-candidate inequality in (4b). The choice of a minimizing triple and the estimates on the arithmetic rows remain external. See the [hypotheses and build instructions](MathlibProofs/README.md#prime-windows).
 
 ## References
 
