@@ -30,6 +30,30 @@ Under the same hypothesis, the minimum of the three prime factor counts with mul
 
 [Lean](RadicalLimits.lean) checks finite interpolation, congruence, counting and inequality steps under the [stated hypotheses](RadicalLimits.md#lean-companion). The construction of the maps, the arithmetic estimates and the asymptotics are written proofs.
 
+## When do completely split primes first take the lead?
+
+For a finite Galois extension $F/K$, write $n=[F:\mathbb Q]$ and $L=3+\log|\operatorname{disc}F|/n$. Write $\pi_1$ and $\pi_C$ for the counts by norm of unramified prime ideals with identity Frobenius and Frobenius in $C$, respectively. Under the Artin holomorphy and Riemann hypotheses in [Theorem A](ChebotarevLeads.md#1-the-question-and-the-bounds) for all nontrivial irreducibles, every nonidentity conjugacy class $C$ satisfies
+
+$$
+ \log\log\min\{x\ge2:|C|\pi_1(x)>\pi_C(x)\}
+ \ll nL^{1+4/|C|}(\log L)^2.
+$$
+
+In the [dihedral family](ChebotarevLeads.md#6-reflections-against-complete-splitting) of order $2\ell$ constructed in §6, the bound is $O(\ell\log\ell\,(\log\log\ell)^2)$ against all reflections as one class. This waiting time allows common zeros. The high bias estimate (4) adds a uniform bound on the combined nonreal orders of the nontrivial factors through absolute height $\ell\log\ell$. [Lean](ChebotarevLeads.lean) checks finite phase returns and the passage from assumed local bounds to witnesses and mass estimates.
+
+## How finely can primes sample a division field and a Sato–Tate angle?
+
+Fix a non-CM elliptic curve over $\mathbb Q$ and a prime $\ell$. For $M=\ell^m$ with $m\ge1$, record the Frobenius class on $M$-torsion and the angle at each good prime away from $\ell$. Use any of the [three prime weights](FrobeniusHeat.md#1-how-fast-may-the-level-grow-and-the-heat-time-decrease). Apply heat only to the angle for time $0<t\le1$. Under the [specified cuspidal transfers](FrobeniusHeat.md#2-the-arithmetic-hypotheses-and-their-cost) for every finite irreducible through angular degree $2J+8$, the joint law converges to the product of class mass and Sato–Tate measure in relative entropy without a Riemann hypothesis if
+
+$$
+ M/\sqrt t\le(\log X)^{1/2-\epsilon},\qquad
+ s=(t\log X/M^2)^{1/3},\qquad J=\lceil\sqrt{s/t}\rceil
+$$
+
+for fixed $0<\epsilon<1/2$. [Frobenius classes at growing division level and shrinking heat time](FrobeniusHeat.md) also proves convergence for $M\ll X^a$, $t\gg X^{-2b}$ and $4a+3b<1$ with $a,b\ge0$, under the transfers and the critical-line hypothesis for nonconstant modes through $\lceil\sqrt{2\log X/t}\rceil$. In the opposite direction, $X\sqrt t/(M^2\log X)\to0$ forces total variation to tend to one by sampling alone.
+
+[Lean](FrobeniusHeat.lean) checks the [summation, projection, conditioning and covering arguments](FrobeniusHeat.md#8-scope-of-the-lean-companion) given the coefficient, geometric, pairing and approximation hypotheses. The prime estimates and entropy bounds are written proofs.
+
 ## How large is the lead in the greatest prime factor race?
 
 Let $P(n)$ be the greatest prime factor of $n$ and let $f_b(x)$ count $2\le n\le x$ with $P(n)\equiv b\pmod 4$. [The bias in the greatest prime factor race modulo four](SinhaBias.md) answers [Sinha’s Question 2](https://mathoverflow.net/questions/433862/) assuming RH for the Dirichlet beta function alone. As $x\to\infty$,
@@ -345,6 +369,8 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 |---|---|
 | [MonogenicCubics.lean](MonogenicCubics.lean) | The signed equation for a power basis, its integral solutions and [finite counts for small denominators](MonogenicCubics.md#lean-companion) with the stated decomposition data |
 | [RadicalLimits.lean](RadicalLimits.lean) | [Finite steps in §§1–4](RadicalLimits.md#lean-companion) including interpolation from rank hypotheses, primitive grid and image counts, congruences and inequalities from supplied logarithmic bounds |
+| [ChebotarevLeads.lean](ChebotarevLeads.lean) | Finite phase returns and sign-measure witnesses from the stated periodic and local bounds. It does not prove Artin hypotheses, explicit-formula estimates or prime-counting conclusions |
+| [FrobeniusHeat.lean](FrobeniusHeat.lean) | Coefficient, heat-energy, Parseval, projection, component-conditioning and sampling-cover bounds under explicit pairing and approximation hypotheses. It does not prove prime estimates, transfers or entropy conclusions |
 | [SinhaBias.lean](SinhaBias.lean) | Smooth cofactors, prime powers, strict jumps and a finite Fourier identity given a root of the required order |
 | [WaljiDensity.lean](WaljiDensity.lean) | Induction from a nonnormal subgroup, the cyclic obstruction after pullback and the count $30/108$ under the stated scalar assumptions |
 | [DistinctDiscriminants.lean](DistinctDiscriminants.lean) | Divisibility from the missing linear term, counting distinct signed values given factor and injectivity data, and sieve deletions given local bounds |
@@ -362,7 +388,7 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 | [ClassTower.lean](ClassTower.lean) | Finite quotient argument, discriminant lifts, dimension and packing bounds, twist obstruction, coefficient congruences and power traces |
 | [DelayedMismatch.lean](DelayedMismatch.lean) | Square-class arithmetic, spacing and collision bounds, progressions and an explicit primorial bound |
 
-The remaining three modules have scope descriptions in the linked proofs above. The 21 default libraries build with Lean alone and contain 1,353 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
+The remaining three modules have scope descriptions in the linked proofs above. The 23 default libraries build with Lean alone and contain 1,398 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
 
 For background, see [Walji on matching densities](https://doi.org/10.1090/proc/12996) and [Martin and Walji on distinguishing characters](https://doi.org/10.4064/aa170120-1-5). We make no claim of priority.
 

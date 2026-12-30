@@ -124,6 +124,18 @@ In [arXiv 1104.2635v2, Theorems 1–2](https://arxiv.org/pdf/1104.2635v2#page=2)
 
 [Luca and Pollack](https://www.pollack-math.net/research.html#paper37) study the maximal order of the prime factor count with multiplicity for one polynomial value. The [three-entry count](RadicalLimits.md#5-the-sharp-simultaneous-order-of-three-multiplicities) gives a growth exponent for large total multiplicity in every entry and a main term with a power saving for large powers dividing every entry.
 
+## First leads in Chebotarev races
+
+[Bailleul’s Problem 9](https://arxiv.org/pdf/2407.03530v1#page=5) asks about first leads against strong bias. [Fiorilli and Jouve, Theorem 2.17](https://arxiv.org/abs/2001.05428v2) give high bias for the dihedral comparison under their GRH and BM, with sharper density estimates under their additional LI. [Bailleul, Hayani and Untrau, Theorems 1.3–1.6](https://arxiv.org/abs/2603.20093v2) treat progression races, including conditional first-lead bounds with effective linear independence. Their [p. 4](https://arxiv.org/pdf/2603.20093v2#page=4) reports Schlage-Puchta’s simultaneous win by $1\bmod q$ under GRH.
+
+[Theorem A](ChebotarevLeads.md) bounds the waiting time for the completely split count to take the lead without independence or a multiplicity cap under its stated Artin hypotheses. [Theorem B](ChebotarevLeads.md#7-a-family-designed-for-a-prescribed-delay) starts from the fusion mechanism of [Fiorilli and Jouve, Theorem 1.1](https://arxiv.org/abs/2012.12245v2). The residue sets encode the desired delay. A positive proportion of the tests have their first win in the selected interval unconditionally. Under H for the constituents of the odd twists, a selection using zero multiplicities gives high bias and recurrent wins for a positive proportion. This result concerns the moving family.
+
+## Growing division fields and decreasing heat time
+
+[Lee, v0.6r2, §§18–19](https://zenodo.org/records/21743631/files/Mixed_Frobenius_Character_Energies_v0_6r2.pdf#page=36) asks how to handle growing torsion level and vanishing heat time. His Theorem 6.3 and Proposition 12.1 give the heat identity and truncation with the full tail. Some shrinking times already follow at fixed field from his uniform estimates. His Theorem 12.3 gives $O(X^{-1}\log^2 X)$ for fixed field and heat under uniform hypotheses. The smaller zero sum visible in his proof of Theorem 10.1 and the separate errors in the proof of Lemma 10.3 explain the smooth $O(X^{-1})$ refinement with uniform control in degree.
+
+Under [Amri, arXiv 2610.36464v2, Conjecture 3.4](https://arxiv.org/abs/2610.36464v2), his Proposition 3.1 combined with Lee's summation already yields the sharp-weight power range. [FrobeniusHeat](FrobeniusHeat.md) tracks degree, ramification and heat together, proves a conditional range without a critical-line hypothesis and gives a separate sampling obstruction. The two ranges leave the transition unresolved.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
