@@ -1,267 +1,361 @@
 # One imaginary quadratic field, growing ranks and a fixed matching set
 
-## Statement
+## Theorem
 
-Let $S$ be any finite set of rational primes, put $s=|S|$, and choose **one** integer $b\ge\max(64,6+4s)$. Under the finite-image Artin correspondence specified below, there exist **one imaginary quadratic field $K$** and a set $\mathcal A$ of its finite places of natural and Dirichlet density $7/9$ with the following properties.
+Let $S$ be any finite set of rational primes, $s=|S|$, and fix an integer $b\ge\max(64,6+4s)$. Assume the forward Artin statements specified below for the automorphic conclusions. We can choose a single imaginary quadratic field $K$ and a single set $\mathcal A$ of its finite places, of natural and Dirichlet density $7/9$, containing every place over $S$, as follows.
 
-For **every** $n=2^a$ with $a\ge 1$, there are at least
+For every $n=2^a$, $a\ge1$, we can select
 
 $$
 M_n=2^{(b-1)n}
 $$
 
-pairs $(\pi_{x,2},\pi_{x,3})$ of cuspidal representations of $\mathrm{GL}_{14n}(\mathbf A_K)$. At any such rank the following hold.
+pairs $(\pi_{x,2},\pi_{x,3})$ of cuspidal representations of $\mathrm{GL}_{14n}(\mathbf A_K)$.
 
-* All $2M_n$ representations selected have conductor one, trivial central character and parameter $1^{\oplus 14n}$ at the complex place. No two are equivalent up to any Hecke character twist.
-* **Within every pair**, the full Euler polynomials agree exactly on $\mathcal A$. This is the same set even as the rank changes. It contains every place over $S$. Over $S$ all $2M_n$ local parameters at this rank agree with one another.
-* Off $\mathcal A$ the two members cannot be made locally equivalent by twisting. Even across different pairs, any member with label $2$ and any with label $3$ have different absolute traces at the $2n$-th power of Frobenius there.
-* Within every pair the polynomials lie in $\mathbf Z[T]$ and are congruent modulo $3$ at **every** finite place. Off $\mathcal A$ they share exactly $12n$ eigenvalues with multiplicity and are **not** congruent modulo $9$. Cubing Frobenius restores equality.
-* The set on which **all $2M_n$ ordinary traces** agree has density at least
+* All $2M_n$ representations have finite conductor ideal $\mathcal O_K$, trivial central character and complex Weil parameter $1^{\oplus 14n}$. No two distinct selections at this rank are equivalent up to any Hecke character twist.
+* In every pair the full Euler polynomials agree **exactly** on $\mathcal A$. At each $v$ above $S$ all $2M_n$ local parameters agree with each other.
+* At every $v\notin\mathcal A$, even across indices, the two labels have different absolute traces at the $2n$-th power of Frobenius. No local character twist identifies opposite labels there.
+* In each pair the polynomials belong to $\mathbf Z[T]$ and are congruent modulo $3$ everywhere at finite places. Off $\mathcal A$ the spectra have exactly $12n$ entries in common with multiplicity and the polynomials are incongruent modulo $9$. Cubing Frobenius gives equality everywhere. For distinct indices the everywhere congruence fails, even if the labels are the same.
+* At rank $14n$ the density of places where **all ordinary traces** agree is at least $1-13/(28n)$. The choices can be made so that on a single set of density one, at each place all selected traces eventually vanish as $a$ increases, simultaneously for every positive Frobenius power $k$ with $4\nmid k$.
 
-  $$
-  1-\frac{13}{28n}.
-  $$
+The finite-image Galois assertions and density calculations are unconditional. The polynomial convention is $P_v(T)=\det(1-T\rho(\mathrm{Frob}_v))$ with geometric Frobenius. We use the same convention for normalized Satake parameters. A power trace is the sum of the corresponding powers of the eigenvalues. Densities count prime ideals by norm, with both meanings of density throughout. We work inside one algebraic closure of $\mathbf Q$ and write $\Gamma_C$ for the absolute Galois group of $C$.
 
-  In particular this simultaneous trace density tends to one. Section 8 proves a stronger conclusion. On one set of density one, all selected traces eventually vanish, even simultaneously for every positive power of Frobenius not divisible by four.
+### Precise conditional input
 
-The fields in the auxiliary tower will vary. The ground field, the unramified $A_7$-extension defining $\mathcal A$, and the splitting conditions used to produce the tower are fixed before $n$ is chosen. The pairs are indexed by different auxiliary representations. We will also explain why the congruence at every place does not extend across those indices.
+The source links are the pinned [Artin clauses](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/GaloisRepresentations/Artin/Statement.lean#L33-L51) and [entry point](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/GaloisRepresentations/Artin/Main.lean#L11) at `9924a353b78b2920c20fdf585ae0e302d6206451`. We take as hypotheses only the following parts of [`MainClauses.ArithmeticGeometry.Artin.Correspondence`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L22653-L22724). This proposition occurs as a conjunct in [`Results.artin_type_implies_artin`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37684).
 
-### How the two factors work
+1. From `Bijection`, a unitary finite-image Artin representation has a corresponding unitary isobaric multiset of the correct rank. Its cardinality is one for an irreducible input. At a spherical finite place its Satake multiset is the multiset of roots of the characteristic polynomial of the local Frobenius matrix.
+2. `Corresponds` gives the finite Weil–Deligne parameters by restriction with zero monodromy and gives $d$ copies of $(0,0)$ at each complex place for rank $d$. There are no real places here.
+3. `Unramified` gives the equivalence at **each** finite place between sphericity and triviality on local inertia, with the spherical parameter realized by `HeckeM`. `Components` identifies the chosen local components and archimedean parameters.
 
-There are two useful ways to get high degrees. Section 3 gives a short general argument from FAb and Jordan once one has an infinite tower. For the quantitative statement, Sections 4 and 5 instead produce characters induced from an unramified extension of degree $n$. Their ordinary traces vanish simultaneously away from the primes splitting completely in that extension. Raising Frobenius to $2n$ makes every induced matrix the identity while preserving the discrepancies in the $A_7$ factor. Thus sparse ordinary traces coexist with a fixed positive density of different Euler factors.
+Section 7 explains the passage from these statements to the theorem. In particular we need no additional global twist or determinant hypothesis from that project. Standard theorems used in the proof are listed at the end.
 
-| Field | Role | Dependence on the rank |
+### Fields and counts
+
+| Field | Role | Choice |
 |---|---|---|
-| $K$ | Imaginary quadratic ground field | Fixed |
-| $L/K$ | Unramified $A_7$-extension determining the matching places | Fixed |
-| $B$ and $E_\infty/B$ | Auxiliary imaginary quadratic field and its infinite tower with prescribed splitting | Fixed |
-| $E_n$ | Level of $E_\infty$ of degree $n$ over $\mathbf Q$ | Varies |
-| $F=KE_n$ | Unramified extension of $K$ from which the auxiliary characters are induced | Varies |
+| $B$ | Imaginary quadratic field ramified at the $b$ primes of $U$ | Fixed |
+| $B_\infty/B$ | Maximal unramified pro-$2$ extension | Fixed |
+| $E_\infty/B$ | Subextension with all primes above the $4b$ primes of $R$ split | Fixed |
+| $K$ | Imaginary quadratic field ramified in particular at $U$, $R$ and $\ell$ | Fixed |
+| $L/K$ | Unramified $A_7$-extension determining $\mathcal A$ | Fixed |
+| $E=E_n$ | Level of $E_\infty$ of degree $n$ over $\mathbf Q$ | Nested |
+| $F=KE$ | Unramified extension of degree $n$ over $K$ | Nested |
 
-### Input and conventions
+The splitting conditions on $R$ cost at most $8b$ relations once. They give $4bn$ parity coordinates at level $n$. The ray class obstruction and the local requirements over $S$ together cost at most $bn$ dimensions. We select patterns with trivial translation stabilizer and separate them even up to addition of row constants to exclude twists. We impose no splitting of $S$ in the tower.
 
-We use the [Artin clauses](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/GaloisRepresentations/Artin/Statement.lean#L33-L51) and [entry point](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/GaloisRepresentations/Artin/Main.lean#L11) pinned in the [README](README.md) as a hypothesis. We use cuspidality for irreducible complex Artin representations with local compatibility at all places, including the usual compatibilities with determinants, unramifiedness and character twists. Only the passage to automorphic representations uses this hypothesis.
+## 1. Choosing the fields
 
-Write $\Gamma_C$ for the absolute Galois group of a number field $C$, using a common algebraic closure. The normalization is $P_v(T)=\det(1-T\rho(\mathrm{Frob}_v))$ for an unramified parameter. A power trace uses $\mathrm{Frob}_v^k$. Densities count prime ideals of $K$ by norm. All the sets whose densities we compute at a given rank are specified by conjugacy-invariant conditions in finite Galois groups, so Chebotarev gives both kinds of density.
+### Prime sets and the discriminant
 
-## 1. Choosing the ramification and the field
-
-The extra ingredient for many pairs is a second quadratic field $B$. We will make many primes ramify in $K$ while splitting completely in an infinite extension of $B$. This gives a large space of valuation parities at each finite level. After base change to $K$ the corresponding quadratic characters will be unramified.
-
-### Three sets of primes
-
-Choose $b$ distinct primes $u_i>7$ outside $S$ by Dirichlet's theorem in progressions. Take
+Choose distinct primes $u_1,\ldots,u_b>7$ outside $S$ by Dirichlet's theorem and the Chinese remainder theorem, with
 
 $$
 \begin{aligned}
-u_1&\equiv 11\pmod{12}, & u_1&\equiv 3\pmod 7,\\
-u_i&\equiv 5\pmod{12}, & u_i&\equiv 1\pmod 7 \qquad (2\le i\le b).
+u_1&\equiv11\pmod{12}, &u_1&\equiv3\pmod7,\\
+u_i&\equiv5\pmod{12}, &u_i&\equiv1\pmod7\qquad(2\le i\le b).
 \end{aligned}
 $$
 
-Put $U=\{u_1,\ldots,u_b\}$, $u^*=(-1)^{(u-1)/2}u$, and
+Set $U=\{u_1,\ldots,u_b\}$, $u^*=(-1)^{(u-1)/2}u$ and
 
 $$
 \Delta_B=\prod_{u\in U}u^*=-\prod_{u\in U}u,\qquad B=\mathbf Q(\sqrt{\Delta_B}).
 $$
 
-This is an odd fundamental discriminant since it is squarefree and $1$ modulo $4$. Choose a set $R$ of $4b$ more distinct primes $q>7$, disjoint from $U\cup S$, satisfying
+The signed factors are all $1\bmod 4$, so $\Delta_B$ is an odd negative fundamental discriminant. Choose $4b$ further distinct primes $q>7$ outside $U\cup S$ for $R$, satisfying
 
 $$
-q\equiv5\pmod{12},\qquad q\equiv1\pmod 7,\qquad q\equiv1\pmod u\quad(u\in U).
+q\equiv5\pmod{12},\qquad q\equiv1\pmod7,\qquad q\equiv1\pmod u\quad(u\in U).
 $$
 
-Again the moduli are pairwise coprime and the classes are units. Quadratic reciprocity gives $(u^*/q)=(q/u)=1$. Thus each $q$ splits completely in the compositum of the $\mathbf Q(\sqrt{u^*})$.
+All these moduli are pairwise coprime and the specified classes are units. Reciprocity gives $(u^*/q)=(q/u)=1$. Thus $q$ splits completely even in the compositum $B_0$ of all $\mathbf Q(\sqrt{u^*})$. Choose one more prime $\ell>7$ outside $S\cup U\cup R$ with $\ell\equiv5\bmod12$ and $\ell\equiv1\bmod7$. Ramification at $\ell$ will give disjointness in §2 and injectivity in §4.
 
-Consider the polynomial discriminant in the README family,
-
-$$
-f_m(X)=X^7-X-m,\qquad D(m)=6^6-7^7m^6.
-$$
-
-Indeed at each root $z$ of the derivative one has $z^6=1/7$ and $f_m(z)=-6z/7-m$. The resultant with the derivative is $7^7\prod_z f_m(z)=7^7m^6-6^6$, and the discriminant is $(-1)^{21}$ times this resultant.
-
-Every $p\in U\cup R$ admits a root of $D$ modulo $p$. Indeed $p\equiv2\pmod3$ and $(7/p)=1$. For $u_1$ the reciprocity sign and $(3/7)$ are both $-1$, and for the others the sign and the symbol are both $1$. Cubing permutes $\mathbf F_p^\times$ since $3\nmid p-1$. Hence sixth powers are exactly squares, so $6^6/7^7$ is a sixth power. Such a root $x$ is nonzero and simple since $D'(x)=-6\cdot 7^7x^5$. Of the two lifts $x,x+p$, at least one has valuation exactly one for $D$, by
+For $f_m(X)=X^7-X-m$, its polynomial discriminant is
 
 $$
-D(x+p)\equiv D(x)+pD'(x)\pmod{p^2}.
+D(m)=6^6-7^7m^6.
 $$
 
-Keep a class modulo $p^2$ giving this valuation. Indeed if the first term $D(x)$ vanishes modulo $p^2$, the added term has valuation one.
+Indeed the six roots $z$ of the derivative satisfy $z^6=1/7$ and $f_m(z)=-6z/7-m$. The resultant is $7^7\prod_z f_m(z)=7^7m^6-6^6$ and the discriminant sign is $(-1)^{21}$.
 
-Impose these classes simultaneously with
+For every $p\in U\cup R\cup\{\ell\}$ we have $p\equiv2\bmod3$ and $(7/p)=1$. At $u_1$ the reciprocity sign and $(3/7)$ are both $-1$. Elsewhere both factors are $1$. Cubing permutes $\mathbf F_p^\times$, so the sixth powers are the squares and $6^6/7^7$ is a sixth power. At any solution $x$ of $D(x)\equiv0\bmod p$, $x\ne0\bmod p$ and $D'(x)=-6\cdot7^7x^5\ne0\bmod p$. Since
+
+$$
+D(x+p)\equiv D(x)+pD'(x)\pmod{p^2},
+$$
+
+at least one of $x,x+p$ gives valuation one. Retain such a residue modulo $p^2$. Impose all these residues and also
 
 $$
 m\equiv1\pmod6,\qquad m\equiv0\pmod p\quad(p\in S,\ p>3).
 $$
 
-The Chinese remainder theorem gives a progression $m=m_0+ct$, $c>0$. We choose a final prime $\ell$ to ensure injectivity of a squareclass restriction later. Schur's theorem on prime divisors of values of the nonconstant $D(m_0+ct)$ gives a prime $\ell>7$ outside $S\cup U\cup R$ and not dividing $c$, with a root on the progression modulo $\ell$. It is simple by the derivative formula since a root cannot vanish modulo $\ell$. Use the same lift for $D$ modulo $\ell^2$ and CRT once more. Take **one positive** $m$ satisfying everything. Thus
+The moduli are pairwise coprime. Fix a positive solution $m$ and set $D=D(m)$, $K=\mathbf Q(\sqrt D)$, and $L$ equal to the splitting field of $f_m$ over $\mathbf Q$. Since $7^7>6^6$ we have $D<0$. Modulo $2,3,7$ the value $D$ is nonzero, and any prime dividing $m$ and $D$ would divide $6$ against $m\equiv1\bmod6$. Thus $\gcd(D,42m)=1$ and $v_p(D)=1$ for every $p\in U\cup R\cup\{\ell\}$. Thus $K$ is imaginary quadratic and ramified at each such $p$. None of the arguments requires $D$ squarefree.
+
+### The simple factor and the prescribed primes
+
+Modulo $2$, $X^7+X+1$ has no root in $\mathbf F_2,\mathbf F_4,\mathbf F_8$. Indeed zero fails, and $X^7=X$ on $\mathbf F_4^\times$ while $X^7=1$ on $\mathbf F_8^\times$. This excludes every possible factor of degree at most three and proves irreducibility. Modulo $3$ there is no linear root. On $\mathbf F_9^\times$ the equation becomes $X^2+X-1=0$, since $X^7=X^{-1}$. This quadratic is irreducible modulo $3$. Separability follows from $3\nmid D$. There is just one quadratic factor, so the remaining quintic is irreducible.
+
+Frobenius therefore supplies a $7$-cycle and a permutation of type $(2,5)$ whose fifth power is a transposition. Conjugating by the powers of the $7$-cycle translates its edge by every element of $\mathbf Z/7$. The nonzero step generates that group, so the graph is connected. Edge transpositions along a path generate the transposition of its endpoints by conjugation. Hence $\operatorname{Gal}(L/\mathbf Q)=S_7$. The Vandermonde square root of $D$ transforms by the sign and $\operatorname{Gal}(L/K)=A_7$.
+
+Fix any finite prime of $L$ above $p$. All roots are integral. If $p\nmid D$, their distinct reductions force inertia to act trivially. If $p\mid D$, then $p\nmid42m$, and the equations for a repeated root give $z=-7m/6$. Such a root exists since the discriminant vanishes, and $f_m''(z)=42z^5\ne0$. There is exactly one double root. Since reduction of the split polynomial preserves multiplicities, the only possible nontrivial inertia permutation exchanges its two lifts. Relative inertia is the intersection with $A_7$, hence trivial. This proves unramifiedness of $L/K$ even at primes dividing square factors of $D$.
+
+Let $\mathcal A$ consist of places whose Frobenius in $L/K$ has order prime to $3$. At $2$ and $3$ the rational orders are $7$ and $10$. At $p\in S$ with $p>3$, $f_m$ reduces to $X(X^6-1)$, separable and split over $\mathbf F_{p^2}$ since $6\mid p^2-1$. In each case $p$ is unramified in $L/\mathbf Q$ and Frobenius over a place $v$ of $K$ is the rational Frobenius raised to the residue degree $f(v/p)$. Every $v$ above $S$ therefore belongs to $\mathcal A$.
+
+## 2. The unramified tower with prescribed splitting
+
+### Generators and the elementary quotient
+
+Let $B_\infty$ be the compositum of all finite Galois $2$-extensions of $B$ unramified at every finite prime. A finite compositum still has these properties by restriction to a product and stability of unramified extensions under compositum. Put $X=\operatorname{Gal}(B_\infty/B)$. For a pro-$2$ group $P$ let
 
 $$
-v_p(D(m))=1\qquad(p\in U\cup R\cup\{\ell\}).
+\Phi(P)=\overline{P^2[P,P]},\qquad d(P)=\dim_{\mathbf F_2}H^1(P,\mathbf F_2)
 $$
 
-Now fix $D=D(m)$, $K=\mathbf Q(\sqrt D)$ and the splitting field $L$ of $f_m$ over $\mathbf Q$. We have $D<0$ and $\gcd(D,42m)=1$ by the formula and $m\equiv1\pmod6$. In particular $K$ is imaginary quadratic and ramifies at all the selected valuation-one primes. Extra prime divisors and square factors cause no problem.
+with continuous cohomology and trivial coefficients. For finite $d(P)$ this is the minimal number of topological generators, by the pro-$2$ Burnside basis theorem. The dual of $H^1$ is $P/\Phi(P)$. Write $r(P)$ for the minimum number of closed normal defining relations on a minimal set of generators. For a finite abelian group $C$ put $d_2(C)=\dim_{\mathbf F_2} C/C^2$.
 
-### The unramified simple factor
+The classes $[u^*]$ in $\mathbf Q^\times/\mathbf Q^{\times2}$ are independent by their valuations. Thus $[B_0:\mathbf Q]=2^b$ and $B\subset B_0$. At $u\in U$ inertia in $B_0/\mathbf Q$ acts trivially on all but one quadratic factor, so has order at most two. It surjects onto the inertia of $B/\mathbf Q$ of order two. At all other finite primes, including $2$, every factor is unramified by its fundamental discriminant. Hence $B_0/B$ is unramified elementary abelian of degree $2^{b-1}$.
 
-Modulo $2$, $X^7+X+1$ has no root in $\mathbf F_2,\mathbf F_4,\mathbf F_8$. On nonzero elements of $\mathbf F_4$ we have $X^7=X$, and on those of $\mathbf F_8$ we have $X^7=1$. Thus there is no factor of degree at most three, proving irreducibility. Modulo $3$ there is no linear root, and a nonzero root in $\mathbf F_9$ satisfies exactly $X^2+X-1=0$ since $X^7=X^{-1}$. This quadratic is irreducible and the reduction is separable. The remaining degree five is irreducible as there is no further factor of degree one or two.
-
-The Frobenius cycle types give a $7$-cycle and a permutation of type $(2,5)$ whose fifth power is a transposition. Conjugating the transposition by the powers of the cycle gives the edges of a connected graph on seven letters (the nonzero step generates $\mathbf Z/7$). The edge transpositions generate $S_7$. The Vandermonde square root of $D$ transforms by the sign, hence $\operatorname{Gal}(L/K)=A_7$.
-
-At $p\mid D$, a common root of $f_m$ and $f_m'$ must be $-7m/6$, and $42X^5$ is nonzero there. There is exactly one double root and all others are simple. Inertia preserves each residue root, so it lies in the subgroup permuting the two lifts of that double root. Its intersection with $A_7$ is trivial. At $p\nmid D$ all roots have distinct reductions and inertia is trivial. Thus $L/K$ is unramified at every finite place.
-
-Define $\mathcal A$ by requiring that the Frobenius in $L/K$ have order prime to $3$. It contains all places over $S$. The types at $2$ and $3$ already have order prime to $3$. At $p>3$ in $S$ the reduction is $X(X^6-1)$, separable with Frobenius order dividing two since $p^2\equiv1\pmod6$. Restriction to a prime of $K$ takes a power of rational Frobenius at these unramified primes.
-
-## 2. An infinite tower with prescribed splitting
-
-Let $B_\infty/B$ be the maximal unramified pro-$2$ extension and $X=\operatorname{Gal}(B_\infty/B)$. For a pro-$2$ group use $d$ for the minimal number of topological generators and $r$ for the minimal number of relations on $d$ generators in a pro-$2$ presentation. We recall the precise versions of the class tower inputs used here.
-
-1. Gauss genus theory for an imaginary quadratic field with $b$ distinct prime discriminants gives $\dim_{\mathbf F_2}(\mathrm{Cl}(B)/\mathrm{Cl}(B)^2)=b-1$. By class field theory and the pro-$2$ Burnside basis theorem, $d(X)=b-1$.
-2. The Shafarevich relation bound for the maximal unramified pro-$2$ group of a totally imaginary number field $C$ gives a finite presentation with
-
-   $$
-   r-d\le \dim_{\mathbf F_2}\left(\mathcal O_C^\times/(\mathcal O_C^\times)^2\right)=r_2(C),
-   $$
-
-   where $r_2$ counts pairs of complex embeddings. We include the contribution from roots of unity. In particular $r(X)\le b$.
-3. The Golod–Shafarevich inequality for a nontrivial **finite** $2$-group on a minimal generating set requires $r>d^2/4$. We use a strict margin in the other direction.
-
-The field $B_0=\prod_{u\in U}\mathbf Q(\sqrt{u^*})$ (compositum) has degree $2^b$ over $\mathbf Q$ by the independent prime valuations. It contains $B$. At each $u$ only one quadratic factor ramifies, so inertia has order at most two and maps onto the inertia of $B/\mathbf Q$. Elsewhere all factors are unramified at finite primes. Hence $B_0/B$ is elementary abelian and unramified of degree $2^{b-1}$. By item 1 this is the entire elementary abelian subextension, fixed by the Frattini subgroup $\Phi(X)=\overline{X^2[X,X]}$.
-
-One can check the genus count here directly. The field $B_0$ already gives the lower bound. For the upper bound, conjugation on ideal classes is inversion, since an ideal times its conjugate is principal. For any class of order dividing two, an ideal $I$ in the class satisfies $\overline I=(\alpha)I$. Then $\alpha\bar\alpha$ generates the unit ideal and is a positive rational number, so equals $1$. Write $\alpha=\beta/\bar\beta$, taking $\beta=1+\alpha$ unless $\alpha=-1$, in which case take $\beta=\sqrt{\Delta_B}$. Thus $(\beta)I$ is invariant. Split prime factors of an invariant ideal come in conjugate pairs and inert prime ideals are principal. The class is generated by ramified prime ideals, each of square principal, and their product is $(\sqrt{\Delta_B})$. This bounds the dimension of the two-torsion by $b-1$, and the quotient by squares has the same size as the two-torsion by finiteness.
-
-Form $Y$ by dividing $X$ by the **closed normal subgroup generated by** a Frobenius for each prime of $B$ above $R$. There are $8b$ such primes. The Frobenius elements lie in $\Phi(X)$ since every $q\in R$ splits completely in $B_0$. Thus the elementary abelian quotient is unchanged. Lifting each new relator to the original free pro-$2$ group gives
+By class field theory $d(X)=d_2(\mathrm{Cl}(B))\ge b-1$. For the upper bound we give the genus argument. Conjugation on ideal classes is inversion since $I\bar I$ is principal. For a class of order dividing two take $\bar I=(\alpha)I$. Conjugating again gives $(\alpha\bar\alpha)I=I$, so $\alpha\bar\alpha\in\mathbf Q_{>0}\cap\mathcal O_B^\times=\{1\}$. Write $\alpha=\beta/\bar\beta$ with $\beta=1+\alpha$ unless $\alpha=-1$, when $\beta=\sqrt{\Delta_B}$ works. Thus $(\beta)I$ is invariant. Invariant split prime factors occur in pairs with equal exponents and inert prime ideals are principal. The remaining classes come from the $b$ ramified primes, each of square principal, with product $(\sqrt{\Delta_B})$. This gives at most $b-1$ dimensions in $\mathrm{Cl}(B)[2]$. Kernel and cokernel of squaring have the same size by finiteness. Consequently
 
 $$
-d(Y)=b-1,\qquad r(Y)\le b+8b=9b,\qquad 4(9b)<(b-1)^2
+d(X)=b-1,\qquad B_\infty^{\Phi(X)}=B_0.
 $$
 
-for every $b\ge64$. Consequently $Y$ is infinite. This check on the generator count is essential when adding splitting relations.
+### The relation bound at two
 
-Write $E_\infty$ for the resulting extension of $B$. Both the unramified tower and the imposed splitting conditions are stable under $\operatorname{Gal}(B/\mathbf Q)$, so $E_\infty/\mathbf Q$ is Galois with pro-$2$ group, infinite and unramified outside $U$ at finite primes. Every $q\in R$ splits completely in it, since unramified decomposition groups over $B$ are topologically generated by their Frobenius elements.
-
-### Levels of every degree $2^a$
-
-We can take nested fields $B=E_2\subset E_4\subset E_8\subset\cdots$ inside $E_\infty$, Galois over $\mathbf Q$ with $[E_n:\mathbf Q]=n$. Indeed, in the infinite pro-$2$ group over $\mathbf Q$, any open normal subgroup $N$ contains a strictly smaller open subgroup normal in the whole group, by residual finiteness. In the resulting finite quotient, choose a maximal proper subgroup of the image of $N$ among those normal in the whole quotient. Modulo this subgroup the image is minimal nontrivial normal, of order two. This last fact follows because a nontrivial normal subgroup of a finite $2$-group meets the center nontrivially by the class equation, and then contains a central subgroup of order two. Pulling back gives the desired step.
-
-Fix a level and abbreviate
+We use the totally imaginary case of the unramified Shafarevich bound. Here is a derivation that keeps track of the prime $2$. For a totally imaginary number field $C$, let $P$ be its maximal everywhere unramified pro-$2$ group and $\mathscr X=\operatorname{Spec}\mathcal O_C$. As above $d(P)=d_2(\mathrm{Cl}(C))$ is finite. Dimensions here are over $\mathbf F_2$. We claim
 
 $$
-E=E_n,\qquad F=KE,\qquad H=\operatorname{Gal}(E/\mathbf Q)\simeq\operatorname{Gal}(F/K).
+r(P)=\dim H^2(P,\mathbf F_2)
+\ \le\ d_2(\mathrm{Cl}(C))+
+\dim_{\mathbf F_2}\left(\mathcal O_C^\times/(\mathcal O_C^\times)^2\right).
 $$
 
-Indeed $K\cap E_\infty=\mathbf Q$ since $\ell$ ramifies in $K$ and is unramified in $E_\infty$. In particular $|H|=n$. The extension $KB/K$ is unramified. Away from $U$ this follows by unramified base change. At $u\in U$ the two quadratic radicands have odd valuation, so their ratio is a unit up to a square. Over $K$ it suffices to adjoin the square root of that unit, unramified or split in odd residue characteristic. Now $E/B$ is unramified, so $F/K$ is unramified by base change and transitivity. These arguments give an infinite unramified pro-$2$ extension of the **fixed** $K$.
-
-## 3. Why degrees grow even without the splitting construction
-
-Here is a general route to the unbounded degrees assertion. It also explains the abstract quotient argument in [ClassTower.lean](ClassTower.lean). Let $G$ be the Galois group of the maximal unramified pro-$2$ extension of $K$. It is infinite by Section 2 and finitely generated by the finiteness of the class group and the Burnside basis theorem. Every open subgroup $V$ has finite topological abelianization. Indeed, over its finite fixed field the extension is still unramified, so $V^{\mathrm{ab}}$ is a quotient of a finite ideal class group by class field theory. This property is called FAb.
-
-**Degree lemma.** In any infinite topologically finitely generated FAb profinite group, continuous complex irreducibles of finite image have unbounded degree.
-
-Suppose the degrees were bounded by $D_0$. Jordan's theorem on finite subgroups of $\mathrm{GL}_j(\mathbf C)$ gives an abelian normal subgroup of index bounded in terms of $j$. Taking the maximum for $1\le j\le D_0$ and pulling back, we get an open normal subgroup of index at most $J$ with abelian image for each irreducible. There are only finitely many such subgroups of bounded index. The action on at most $J$ cosets after numbering the cosets is determined by the finitely many permutations assigned to a fixed finite generating set, and a normal subgroup is the kernel of its coset action. Their intersection $V$ is open. Its image is abelian under every such irreducible. These representations separate points, since every nonidentity element survives in a finite quotient and the regular representation there is faithful and a sum of irreducibles. Therefore $V$ is abelian, and FAb makes it finite. This contradicts infinitude.
-
-All finite quotients in which a fixed open normal $V$ has abelian image have order at most $[G:V]\,|V^{\mathrm{ab}}|$, since they kill $\overline{[V,V]}$. Here is how to instantiate the word formulation in Lean.
-
-* Use all open normal subgroups as indices and the elements of each quotient as states. Read generators by right multiplication from the identity. Intersections give common refinements. Indices are unbounded because any finite list of distinct elements can be separated in one finite quotient by intersecting finitely many open normal subgroups.
-* Positive words on the generators reach every state by density and finiteness, since inverse powers in a finite group are positive powers as well. Equality of states is preserved under left multiplication. The quotient $G/\overline{[V,V]}$ is finite by FAb, so choose words representing the subgroup $V^{\mathrm{ab}}$ in it. Any word landing in $V$ can be replaced by one of them in every quotient abelian on $V$. Lean counts the resulting products of a representative and a coset word.
-* Take the representation family over all finite quotients, recording matrix values on words in a disjoint union over the degrees. The Jordan and separation hypotheses then follow as in the degree lemma.
-
-Any finite Galois $2$-extension of $K$ is disjoint from $L$ over $K$. The Galois intersection gives a common quotient of $A_7$ and a $2$-group, necessarily trivial by nonabelian simplicity. Thus any of the irreducibles just obtained can serve as an independent tensor factor. The next two sections give more control by constructing many such factors directly.
-
-## 4. Quadratic characters with many independent parity patterns
-
-Keep $E,F,H$ as in Section 2. Each $q\in R$ has $n$ primes in $E$, permuted regularly by $H$. The space of binary patterns on these primes is
+First, comparison gives an injection
 
 $$
-P=\bigoplus_{q\in R}\mathbf F_2^{H},\qquad \dim P=4bn.
+H^2(P,\mathbf F_2)\longrightarrow H^2_{\mathrm{\acute{e}t}}(\mathscr X,\mathbf Z/2).
 $$
 
-Choose a prime over each $q$ to identify its row with $H$. All translations act simultaneously on the rows.
+Continuous cochains with finite coefficients factor through finite quotients by compactness, and the cover edge maps are compatible with inflation. Represent a class at a finite Galois quotient $D_T=\operatorname{Gal}(T/C)$ in the tower. The cover $\mathscr T=\operatorname{Spec}\mathcal O_T\to\mathscr X$ is finite étale with group $D_T$. If the class maps to zero, the five-term sequence for this cover makes it a transgression of an element of $H^1_{\mathrm{\acute{e}t}}(\mathscr T,\mathbf Z/2)^{D_T}$. The zero element needs no refinement. A nonzero element is a quadratic étale torsor, trivialized on its own cover. Take the compositum of all its $C$-conjugate fields over $T$. This is still unramified, elementary abelian over $T$ and Galois of $2$-power degree over $C$. On this refinement the degree-one class restricts to zero. Naturality of transgression kills the inflated degree-two class, proving the injection.
 
-Let $V\subset E^\times/E^{\times 2}$ consist of the squareclasses $[\alpha]$ such that $E(\sqrt\alpha)/E$ is unramified at every finite prime outside $R$, allowing the trivial extension. This is an $H$-stable vector space by quadratic Kummer theory, or by multiplying the associated quadratic characters. At odd primes outside $R$ the condition is precisely even valuation. Define the $H$-equivariant map $p:V\to P$ by recording the valuations modulo two at the primes over $R$. Its kernel consists of everywhere unramified quadratic characters, a finite space by class field theory.
+For the finite constant étale sheaf $\mathbf Z/2$, Artin–Verdier duality gives a perfect pairing of this étale $H^2$ with $\operatorname{Ext}^1_{\mathscr X}(\mathbf Z/2,\mathbf G_m)$. This is the number ring version for constructible sheaves, including residue characteristics dividing their order. Here $H_c^2$ identifies with $H^2$ since the only omitted places are complex and their groups in degrees one and two vanish. In particular there is no real-place correction at $2$. Apply étale $\operatorname{Ext}$ into $\mathbf G_m$ to
 
-### Cost of the global conditions
+$$
+0\longrightarrow\mathbf Z\xrightarrow{2}\mathbf Z\longrightarrow\mathbf Z/2\longrightarrow0.
+$$
 
-We bound the codimension of $p(V)$ using the ray class group $C_4(E)$ modulo $4\mathcal O_E$. Write $d_2(C)=\dim_{\mathbf F_2}(C/C^2)$ for a finite abelian group $C$.
+Since $\operatorname{Ext}^i(\mathbf Z,\mathbf G_m)=H^i_{\mathrm{\acute{e}t}}(\mathscr X,\mathbf G_m)$, with degrees zero and one giving the units and the ideal class group, the resulting exact sequence is
 
-* All unramified quadratic extensions of $E$ are inside $B_\infty$. Indeed $E/B$ is Galois of $2$-power degree, and the compositum of the $B$-conjugates of such an extension is elementary abelian over $E$, Galois of $2$-power degree over $B$ and still unramified. Thus class field theory and the pro-$2$ Schreier bound applied in the **unrestricted** group $X$ give
+$$
+0\longrightarrow \mathcal O_C^\times/(\mathcal O_C^\times)^2
+\longrightarrow\operatorname{Ext}^1_{\mathscr X}(\mathbf Z/2,\mathbf G_m)
+\longrightarrow\mathrm{Cl}(C)[2]\longrightarrow0.
+$$
 
-  $$
-  d_2(\mathrm{Cl}(E))\le 1+[E:B](d(X)-1)=1+\frac n2(b-2).
-  $$
+This proves the dimension bound for cohomology without assuming that squaring on $\mathbf G_m$ is étale locally surjective at $2$.
 
-* In the ray class exact sequence the kernel of $C_4(E)\to\mathrm{Cl}(E)$ is a quotient of $(\mathcal O_E/4\mathcal O_E)^\times$, of size at most $4^n$. On quotienting both class groups by squares, the new kernel is the image of the old one. Indeed, if a class maps to a square, divide it by the square of any lift of the square root. Thus the kernel contributes at most $2n$ dimensions. Hence
+To see the relation interpretation, take a free pro-$2$ presentation $\mathcal F\twoheadrightarrow P$ on $d(P)$ generators with kernel $N$. Minimality gives an isomorphism on $H^1$, and $H^2(\mathcal F,\mathbf F_2)=0$ by freeness. The five-term sequence identifies $H^2(P,\mathbf F_2)$ with the continuous dual of $N/\overline{N^2[N,\mathcal F]}$. Lifts of a basis of this finite vector space normally generate $N$. Indeed, if their closed normal closure were smaller, a finite $2$-quotient killing them would have nontrivial image $M$ of $N$. The nonzero space $M/\Phi(M)$ has nonzero coinvariants under that quotient, since its dual has a nonzero fixed vector by the orbit count modulo two. This contradicts spanning. The reverse inequality follows by mapping any relators into the same vector space.
 
-  $$
-  d_2(C_4(E))\le 1+\frac n2(b-2)+2n.
-  $$
+By the unit theorem the dimension from units is $(r_2(C)-1)+1=r_2(C)$, where $r_2$ counts complex pairs. The last $1$ comes from $\mu(C)/\mu(C)^2$, since the finite group of roots of unity is cyclic of even order. Hence $r(X)\le(b-1)+1=b$. This calculation uses the unrestricted tower, with **empty allowed finite ramification set**, also at the dyadic primes.
 
-* Send a pattern $z$ to the product $I_z$ of its indicated prime ideals, in $C_4(E)/C_4(E)^2$. This is linear. If $z$ is in the kernel, write $I_z=\mathfrak a^2(\alpha)$ with $\mathfrak a$ a fractional ideal prime to $2$ and $\alpha\equiv1\bmod 4$ locally at every dyadic prime. Then $\alpha$ has parity pattern $z$ and even valuation at all odd primes outside $R$. At the dyadic primes the integral polynomial
+### Killing decomposition groups
 
-  $$
-  X^2-X+(1-\alpha)/4
-  $$
+For each prime $\mathfrak q$ of $B$ above $R$ choose one prolongation to $B_\infty$ and its Frobenius $\phi_{\mathfrak q}\in X$. There are $8b$ primes of $B$ since every $q\in R$ splits in $B$. The decomposition group at a chosen prolongation is procyclic, topologically generated by $\phi_{\mathfrak q}$, as seen in every finite Galois quotient. Define
 
-  has separable reduction and adjoins $(1+\sqrt\alpha)/2$. Thus the local extension is unramified or split. This proves that the kernel is contained in $p(V)$.
+$$
+N_R=\overline{\langle x\phi_{\mathfrak q}x^{-1}\mid x\in X,\ \mathfrak q\mid R\rangle},
+\qquad Y=X/N_R,\qquad E_\infty=B_\infty^{N_R}.
+$$
 
-In particular the codimension lost is at most the displayed ray class bound. No assumption on principality of the individual split primes has been made.
+Thus we kill exactly the closed normal subgroup required for complete splitting over $B$, independently of the prolongations. Each $\phi_{\mathfrak q}$ acts trivially on $B_0$, so $N_R\subseteq\Phi(X)$. Since $\Phi(Y)$ is the image of $\Phi(X)$, the elementary quotient is unchanged. Lift each of the $8b$ elements to the free pro-$2$ group of a minimal presentation of $X$. The old relators and those lifts present $Y$ on a still minimal generating set. In particular
 
-### Restriction and the primes in $S$
+$$
+d(Y)=b-1,\qquad r(Y)\le b+8b=9b,\qquad
+d(Y)^2-4r(Y)\ge b^2-38b+1>0
+$$
 
-The restriction $V\to F^\times/F^{\times 2}$ is injective. The only possible nontrivial kernel class on the full squareclass group of $E$ is $[D]$, as is seen by squaring $x+y\sqrt D$ with $x,y\in E$. But $\ell$ is unramified in $E/\mathbf Q$ and $v_\ell(D)=1$, so $[D]$ has odd valuation over $\ell\notin R$ and is outside $V$. The restriction is $H$-equivariant via the isomorphism of Section 2.
+for $b\ge64$. A nontrivial finite $2$-group must satisfy $r>d^2/4$ by Golod–Shafarevich. Thus $Y$ is infinite. We have paid for both primes above each $q$ without assuming their two relations are independent.
 
-Each restricted class gives a quadratic character $\lambda_\alpha$ of $\Gamma_F$ unramified everywhere at finite primes. Outside $R$ this follows by base change. At $q\in R$, the extension $F/E$ has ramification index two since $q$ splits completely in $E$ and ramifies in $K$. Every valuation from $E$ therefore becomes even, sufficient at an odd prime.
+### Normality over the rationals and the finite levels
 
-Impose $\lambda_\alpha(\mathrm{Frob}_w)=1$ at every place $w$ of $F$ above $S$. These are at most $2sn$ linear conditions since $[F:\mathbf Q]=2n$. Write $V_S$ for the resulting $H$-stable subspace (the places are permuted by $H$) and $W=p(V_S)$. Since $V/V_S$ surjects onto $p(V)/W$, the dimension drop under the linear image cannot exceed the original codimension. Thus
+Every $\mathbf Q$-automorphism of the algebraic closure preserves $B$ and permutes the defining finite extensions of $B_\infty$. Conjugation transports a Frobenius to the Frobenius at the transported prolongation, since it preserves residue sizes. It permutes all primes over $R$ and preserves $N_R$. Hence $E_\infty/\mathbf Q$ is Galois and there is an exact sequence
+
+$$
+1\longrightarrow Y\longrightarrow P_\infty=\operatorname{Gal}(E_\infty/\mathbf Q)
+\longrightarrow\operatorname{Gal}(B/\mathbf Q)\simeq C_2\longrightarrow1.
+$$
+
+Every finite continuous quotient is a $2$-group since the image of $Y$ is a $2$-group of index at most two. Ramification at finite primes is confined to $U$, and every $q\in R$ splits completely at all levels by transitivity of complete splitting.
+
+We choose the levels normal in **the whole group**. Enumerate the open normal subgroups of $P_\infty$, possible since their fixed fields are number fields in a countable algebraic closure. Start with $Y$ of index two. Given a current open normal $N$, intersect it with the next subgroup on the list to obtain $N'$. If $N'\ne N$, work in the finite $2$-group $P_\infty/N'$. In $N/N'$ choose a maximal proper subgroup among those normal in $P_\infty/N'$. After quotienting by it, the image of $N$ is minimal nontrivial normal and has order two. Indeed the class equation forces a nontrivial normal subgroup of a finite $2$-group to meet the center nontrivially, hence to contain a central subgroup of order two. Pull back and repeat until reaching $N'$. Omit repetitions. The intersection is trivial, so infinitude gives infinitely many steps. Fixed fields give a cofinal chain
+
+$$
+B=E_2\subset E_4\subset E_8\subset\cdots,\qquad
+[E_n:\mathbf Q]=n,\qquad \bigcup_a E_{2^a}=E_\infty .
+$$
+
+Each chosen field is Galois over $\mathbf Q$. No assertion about normality of arbitrary intermediate fields is needed.
+
+### Base change to the fixed field
+
+The prime $\ell$ ramifies in $K$ and is unramified in every level of $E_\infty$. Since $K$ is quadratic this proves $K\cap E_\infty=\mathbf Q$. At a chosen level we have
+
+$$
+E=E_n,\qquad F=KE,\qquad H=\operatorname{Gal}(E/\mathbf Q)
+\simeq\operatorname{Gal}(F/K),\qquad |H|=n,\qquad [F:E]=2.
+$$
+
+Here and below unramified base change follows locally by tensoring the finite étale ring of integers of an unramified extension with the new valuation ring. The result is finite étale and decomposes into unramified local factors. Complete splitting persists since a product of copies of the base field stays such a product under scalar extension.
+
+Away from $U$, $KB/K$ is therefore unramified, including at $2$. At $u\in U$ both $D$ and $\Delta_B$ have valuation one in $\mathbf Q_u$. Over $K_v$ we need only adjoin $\sqrt{\Delta_B/D}$, the square root of a unit in odd residue characteristic. The defining polynomial has separable reduction, so this is unramified or split. Since $E/B$ is unramified, so is $F/KB$ by base change, hence $F/K$ by transitivity. In particular $KE_\infty/K$ is an infinite unramified pro-$2$ extension of this single $K$.
+
+At $q\in R$ the completions of $E$ are all $\mathbf Q_q$ and $K$ has a unique place $v$ with $K_v/\mathbf Q_q$ ramified quadratic. Thus $F\otimes_K K_v\simeq K_v^n$. The prime $v$ splits completely in $F/K$, while each prime over $q$ in $E$ has ramification index two in $F/E$. These two different directions of base change will both matter.
+
+## 3. Which group to use
+
+An unramified Galois extension of a totally imaginary number field has Galois group with **FAb**, meaning that every open subgroup has finite topological abelianization. Indeed, for an open subgroup $V$, the fixed field $C$ is a totally imaginary number field, also when $V$ is not normal. All finite abelian subextensions over $C$ are unramified, hence contained in the finite Hilbert class field of $C$. Thus $V/\overline{[V,V]}$ is a quotient of $\mathrm{Cl}(C)$. In particular every finite quotient in which $V$ has abelian image has order at most $[G:V]|V^{\mathrm{ab}}|$, where $G$ is the whole group.
+
+**Degree lemma.** In an infinite topologically finitely generated FAb profinite group, continuous complex irreducibles of finite image have unbounded degree.
+
+Indeed, suppose the degrees were bounded by $d_0$. Jordan's theorem, taking the maximum of its constants through degree $d_0$, gives for each such representation an open normal subgroup of index at most $J_0$ with abelian image. There are only finitely many possibilities for the subgroup. Its coset action is determined, after numbering the cosets, by the permutations assigned to a finite set of topological generators, and normality makes the subgroup the kernel. Intersect all these subgroups to get an open subgroup $V$. All its commutators die in every such irreducible. The irreducibles separate points by residual finiteness and decomposition of the regular representation of a finite quotient. Thus $V$ is abelian and FAb makes it finite, contradicting infinitude.
+
+This applies to the maximal unramified pro-$2$ group of $K$, infinite by §2 and finitely generated by class field theory. It also applies to $\operatorname{Gal}(KE_\infty/K)$. It explains unboundedness but gives no prescribed degrees, multiplicities or local agreement. We obtain those directly in §§4–5. In particular the fields cut out by the induced characters need not lie in $KE_\infty$.
+
+**Independence.** Every finite Galois $2$-extension $T/K$ is linearly disjoint from $L/K$. Their intersection is Galois over $K$ with group a common quotient of a $2$-group and the nonabelian simple group $A_7$, hence trivial. Since both extensions are Galois, restriction gives the full product for $LT/K$. We will apply this once to a joint field of many characters. We require no mutual disjointness among those characters.
+
+## 4. Quadratic characters and the dimension budget
+
+Fix $E,F,H$ as in §2. For each $q\in R$ choose one prime of $E$ over $q$. Translating it by $H$ labels all $n$ primes without repetition since its decomposition group is trivial. Thus the parity space is
+
+$$
+P=\bigoplus_{q\in R}\mathbf F_2^H,\qquad \dim P=4bn,
+$$
+
+with simultaneous left translation of the columns in every row. Let $V\subset E^\times/E^{\times2}$ consist of squareclasses $[\alpha]$ for which $E(\sqrt\alpha)/E$ is unramified at all finite primes outside $R$, allowing the trivial extension. Quadratic Kummer theory identifies these with characters trivial on the indicated inertia groups, so $V$ is an $H$-stable vector space. At an odd prime this condition is exactly even valuation. After removing an even power of a uniformizer one adjoins a square root of a unit, whereas odd valuation forces ramification by the value group. We do not use that criterion at $2$.
+
+The map $p:V\to P$ of valuation parities at $R$ is linear and equivariant, since $v_{h\mathfrak p}(h\alpha)=v_{\mathfrak p}(\alpha)$. Its kernel is the finite space of everywhere unramified quadratic characters by class field theory, so $V$ is finite dimensional.
+
+### How many patterns lift
+
+Let $X_E=\operatorname{Gal}(B_\infty/E)$, open in $X$ of index $[E:B]=n/2$. All unramified quadratic extensions of $E$ are in $B_\infty$. In fact $E/B$ is Galois of $2$-power degree, and the compositum over $E$ of all $B$-conjugates of the quadratic extension is unramified elementary abelian over $E$ and Galois of $2$-power degree over $B$. Thus $H^1(X_E,\mathbf F_2)$ counts all unramified quadratic characters of $E$. The pro-$2$ Schreier bound gives
+
+$$
+d_2(\mathrm{Cl}(E))=d(X_E)\le 1+[X:X_E]\,(d(X)-1)=1+\frac n2(b-2).
+$$
+
+It is essential here to use $X$. Computing in the quotient $Y$ would only see characters satisfying the additional splitting conditions.
+
+Write $C_4(E)$ for the ray class group of the finite modulus $4\mathcal O_E$. There is no real component. In the exact sequence
+
+$$
+(\mathcal O_E/4\mathcal O_E)^\times\longrightarrow C_4(E)
+\longrightarrow \mathrm{Cl}(E)\longrightarrow1
+$$
+
+the first group has order at most $4^n$. After passing to quotients by squares, the new kernel is the image of the old kernel. Indeed a class mapping to a square can be divided by the square of a lift of its square root. Hence
+
+$$
+d_2(C_4(E))\le 1+\frac n2(b-2)+2n.
+$$
+
+Map a pattern $z$ to the class of $I_z=\prod_{\mathfrak p\mid R}\mathfrak p^{z_{\mathfrak p}}$ in $C_4(E)/C_4(E)^2$. Addition of bits differs from multiplication of the ideals only by squares. For $z$ in the kernel, the ray class definition gives
+
+$$
+I_z=\mathfrak a^2(\alpha),\qquad
+\alpha\in 1+4\mathcal O_{E_{\mathfrak d}}\quad(\mathfrak d\mid2)
+$$
+
+for a fractional ideal $\mathfrak a$ prime to $2$. Thus $\alpha$ has pattern $z$ and even valuation at all odd primes away from $R$. At any dyadic completion the polynomial
+
+$$
+X^2-X+(1-\alpha)/4
+$$
+
+is integral and its derivative reduces to $-1$. It defines a finite étale algebra, with a root $(1+\sqrt\alpha)/2$. Hence the quadratic extension splits or is unramified there. This proves that the kernel of this map to the ray group modulo squares is contained in $p(V)$. In particular the codimension of $p(V)$ in $P$ is at most $d_2(C_4(E))$. No split prime was required to be principal.
+
+### Restriction to $F$ and the two local conditions
+
+The kernel of $E^\times/E^{\times2}\to F^\times/F^{\times2}$ is $\{1,[D]\}$. If $(x+y\sqrt D)^2\in E$ then $2xy=0$, which gives the two possibilities. At every prime of $E$ over $\ell$ the valuation of $D$ is one, since $E/\mathbf Q$ is unramified there. As $\ell\notin R$ is odd, $[D]\notin V$. Thus restriction on $V$ is injective. Under Kummer theory it gives an equivariant injection
+
+$$
+V\longrightarrow\operatorname{Hom}_{\mathrm{cont}}(\Gamma_F,\{\pm1\}),
+\qquad [\alpha]\longmapsto\lambda_\alpha.
+$$
+
+Explicitly $\lambda_\alpha(g)=g(\sqrt\alpha)/\sqrt\alpha$. If $h\in H$ has lift $t\in\Gamma_K$, the action on characters is $(h\lambda)(g)=\lambda(t^{-1}gt)$. It is independent of the lift since characters kill commutators, and gives $h\lambda_\alpha=\lambda_{h\alpha}$.
+
+Every $\lambda_\alpha$ is unramified at every finite place. Outside $R$ this is base change. Above $q\in R$ the valuation from $E$ doubles by §2, sufficient because $q$ is odd. More explicitly, in each copy of $\mathbf Q_q$ write $\alpha=q^e u$ and $D=q d$ with $u,d$ units. In $K_v$ the class of $\alpha$ equals the class of the unit $u d^{-e}$ since $D$ is square there. The sign of Frobenius is its quadratic residue symbol. The unit need not have square residue, as illustrated in §9. The patterns are read **before** restriction, since all these parities become zero afterwards. Injectivity is global.
+
+For $S$ we require more. Impose
+
+$$
+\lambda_\alpha(\mathrm{Frob}_w)=1
+\quad\text{for every finite place }w\text{ of }F\text{ above }S .
+$$
+
+These equations make sense also at dyadic places. They are linear after identifying signs with $\mathbf F_2$. They define an $H$-stable space $V_S$ because conjugation permutes the places and transports Frobenius modulo inertia. There are at most $[F:\mathbf Q]s=2sn$ equations. For $W=p(V_S)$ the surjection $V/V_S\twoheadrightarrow p(V)/W$ proves
 
 $$
 \begin{aligned}
-\dim W
-&\ge 4bn-\left(1+\frac n2(b-2)+2n+2sn\right)\\
+\dim W&\ge 4bn-\left(1+\frac n2(b-2)+2n+2sn\right)\\
 &\ge 3bn.
 \end{aligned}
 $$
 
-Indeed $1+\frac n2(b-2)\le bn/2$ for $n\ge2$, and $2+2s\le b/2$ for our choice of $b$. The squareclasses being counted belong to $E$, and their characters over $F$ retain the information in the patterns by injectivity.
+Indeed $1+n(b-2)/2\le bn/2$ and $(2+2s)n\le bn/2$. The excess of the first lower bound over $3bn$ is $n(b/2-1-2s)-1\ge2n-1$. No independence of the equations is used.
 
-## 5. Choosing many irreducibles at the same level
+## 5. Packing and induction
 
-Call a pattern free if its stabilizer in $H$ is trivial. Every nonidentity translation has cycles of even length on $H$ because $H$ is a $2$-group acting regularly. A fixed pattern is constant on those cycles. It has at most $n/2$ independent bits per row, so at most $(n-1)2^{2bn}$ patterns in the entire space are nonfree, by a union bound.
+### Free and separated patterns
 
-We further separate patterns up to translation followed by adding a constant bit on each row, possibly different for the different rows. These changes form a group of operations, as translations preserve row constants. Each pattern rules out at most $n2^{4b}$ patterns, including itself. The available count suffices since
+Call a pattern free if its $H$-stabilizer is trivial. For $h\ne1$ each orbit of $\langle h\rangle$ on $H$ has even length. A fixed pattern has at most $n/2$ independent bits in each row, so at most $(n-1)2^{2bn}$ patterns in all of $P$ are nonfree. Put $C=P^H$, the $4b$-dimensional space of row constants, and identify patterns related by $y=h x+c$ with $h\in H$, $c\in C$. These transformations form a group since translations preserve $C$. Its orbits have size at most $n2^{4b}$, also as a bound on the intersection with $W$. Freeness is required for the action of $H$ alone.
+
+The two costs fit even at $n=2$. Since $4b\le2bn$ and $2n\le2^n$,
 
 $$
-n2^{2bn}+2^{(b-1)n}\, n2^{4b}
-\le 2n\cdot 2^{(b-1)n+2bn}
-\le 2^{3bn}.
+n2^{2bn}+M_n\, n2^{4b}
+\le 2n\,2^{(b-1)n+2bn}
+\le 2^{3bn}\le |W|.
 $$
 
-Here $4b\le 2bn$ and $2n\le 2^n$. Starting in $W$, discard nonfree patterns and greedily keep a pattern while excluding its entire class. This selects at least $M_n$ free patterns separated as claimed, even if some excluded patterns lie outside $W$.
+Discard the nonfree patterns in $W$ and greedily remove one orbit at a time, retaining one member of each removed orbit. We can keep $M_n$ free patterns with $y-hx\notin C$ for distinct choices and every $h$. We never need $C\subset W$.
 
-For each selected $x$ choose a lift in $V_S$, write $\lambda_x$ for its character of $\Gamma_F$, and put
+### The representations
+
+Choose one lift of each selected $x$ to $V_S$, denote its character by $\lambda_x$ and form
 
 $$
 \tau_x=\operatorname{Ind}_{\Gamma_F}^{\Gamma_K}\lambda_x.
 $$
 
-We record the properties needed below.
+In a coset basis indexed by $H$ these are continuous signed permutation representations. Indeed for lifts $t_h$ the action of $g$ sends the basis vector at $h$ to the one at $\bar g h$ times $\lambda_x(t_{\bar g h}^{-1}g t_h)$, where $\bar g$ is the image in $H$. The kernel contains the intersection of the finitely many conjugates of the open kernel of $\lambda_x$. The degree is $n$, the image is in $\{\pm1\}^n\rtimes H$, a finite $2$-group, and the determinant is a sign. Every $n$-th power is diagonal with entries $\pm1$, so the exponent divides $2n$. When $\bar g\ne1$ there are no fixed basis indices and every $\operatorname{tr}\tau_x(g)$ is zero.
 
-1. **Degree, image and ramification.** In the coset basis these are signed permutation matrices of degree $n$. The underlying action factors through the regular action of $H$ on itself. The image lies in $(\{\pm1\}^n)\rtimes H$, a finite $2$-group. Inertia in $\Gamma_K$ lies in $\Gamma_F$ because $F/K$ is unramified. All conjugate characters of $\lambda_x$ are unramified there, so the induced representation is unramified. Its determinant takes values in $\{\pm1\}$.
-2. **Irreducibility.** Restriction to the normal subgroup $\Gamma_F$ is the direct sum of the $H$-conjugates of $\lambda_x$. They are distinct by equivariance, injectivity and freeness of $x$. Frobenius reciprocity gives endomorphism dimension one. Finite image implies semisimplicity, giving irreducibility.
-3. **Exclusion of twists.** Suppose $\tau_y\simeq\tau_x\otimes\xi$ for a character of $\Gamma_K$. Restricting to $\Gamma_F$ gives $\lambda_y=\lambda_x^h\,\xi|_{\Gamma_F}$ for some $h\in H$. The quotient $\lambda_y/\lambda_x^h$ is $H$-invariant because it extends to $\Gamma_K$. This quotient comes from the difference of the lifted squareclasses in $V_S$. By injectivity that difference is itself $H$-invariant in $V$, hence $y-hx$ is invariant in $P$. In the regular action this means a constant in each row, which our selection excludes for distinct $x,y$.
-4. **Trace support.** If $g\in\Gamma_K$ maps to a nonidentity element of $H$, the permutation of the cosets has no fixed points. Thus $\operatorname{tr}\tau_x(g)=0$ simultaneously for all $x$.
-5. **Agreement above $S$.** Let $g$ be Frobenius at $v$ over $S$, and let $f$ be the order of its image in $H$. The permutation consists of $n/f$ cycles of length $f$. The element $g^f$ represents Frobenius at a place of $F$ over $v$ modulo inertia. All the conjugate characters are trivial there by the conditions on $V_S$. Hence $\tau_x(g)^f=1$. The signs have product $1$ around every cycle, so the polynomial is $(1-T^f)^{n/f}$ independently of $x$. Indeed a cyclic signed permutation is conjugate by a diagonal change of signs to the ordinary cycle when the sign product is $1$.
+For any finite place of $K$, its absolute inertia subgroup lies in $\Gamma_F$ by unramifiedness of $F/K$. Inside $\Gamma_F$ it is inertia at the chosen prolongation over $F$. All conjugate characters are trivial on it by §4. Thus each induction is unramified everywhere at finite places.
 
-These are direct inductions from one normal subgroup at each level. The support estimate does not require any claim about the supports of arbitrary irreducible characters of $2$-groups.
+The restriction to $\Gamma_F$ is $\bigoplus_{h\in H} h\lambda_x$. These characters are distinct by equivariance, injectivity on $V$ and freeness of $x$. Frobenius reciprocity gives endomorphism dimension one and finite image gives complete reducibility. Thus $\tau_x$ is irreducible.
+
+Suppose $\tau_y\simeq\tau_x\otimes\xi$ for a character of $\Gamma_K$. Comparing constituents on $\Gamma_F$ gives $\lambda_y=(h\lambda_x)\xi|_{\Gamma_F}$ for some $h$. The quotient $\lambda_y/(h\lambda_x)$ is $H$-invariant because it extends to $\Gamma_K$. It comes from the difference of the two corresponding squareclasses. Equivariant injectivity forces that difference itself to be invariant. Applying $p$ gives $y-hx\in C$, impossible for distinct indices. This implication needs no converse about extending invariant characters.
+
+### What happens at $S$ and $R$
+
+Take a Frobenius lift $g$ at $v$ over $S$ in its decomposition group. Write $f=\operatorname{ord}(\bar g)$, the residue degree of any $w\mid v$ in the unramified Galois extension $F/K$. Then $g^f\in\Gamma_F$ represents Frobenius at the chosen $w$, since $Nw=(Nv)^f$. Its conjugates by the coset representatives represent Frobenius at places over the same $v$. By the conditions on **all** those places, $\tau_x(g)^f=1$. The permutation has $n/f$ cycles of length $f$. On each cycle the product of signs is $1$, so rescaling successive basis vectors by their cumulative signs makes it an ordinary cycle. Therefore for all $x$,
+
+$$
+\det(1-T\tau_x(g))=(1-T^f)^{n/f}.
+$$
+
+This is a common semisimple local parameter even when $f>1$. At $v$ above $R$ the permutation is the identity, since $v$ splits completely in $F/K$. The diagonal signs are the values of $\lambda_x$ at the $n$ primes above $v$. The argument gives unramifiedness there and imposes no common choice of these signs.
 
 ## 6. The fixed factor and the local calculation
 
-For $0\le j\le3$ let $P_j$ be the permutation character of $A_7$ on the $j$-subsets. The inner product $\langle P_i,P_j\rangle$ is the number of orbits on pairs, namely $\min(i,j)+1$. Every intersection size from zero to $\min(i,j)$ occurs since $i+j\le6$. It determines an $S_7$-orbit, and the four regions cut out by two subsets include one with at least two elements. A transposition there stabilizes the pair, so the orbit does not split under $A_7$.
+Let $P_j$ be the permutation character of $A_7$ on $j$-subsets, $0\le j\le3$. The inner product $\langle P_i,P_j\rangle$ counts orbits on ordered pairs of subsets. All intersection sizes from $0$ to $\min(i,j)$ occur since $i+j\le6$, and determine the $S_7$-orbits. Of the four regions cut out by the two sets, one contains at least two letters. A transposition in that region fixes the pair, so the orbit remains one $A_7$-orbit. Thus the inner product is $\min(i,j)+1$.
 
-Thus $\chi_2=P_2-P_1$ and $\chi_3=P_3-P_2$ are orthogonal virtual characters of norm one, each of positive degree $14$. Their expansions in irreducible characters have integer coefficients of squared sum one, so both are irreducible. Denote the representations by $\sigma_2,\sigma_3$. Their determinants are trivial since $A_7$ is perfect.
+It follows that $\chi_2=P_2-P_1$ and $\chi_3=P_3-P_2$ are orthogonal virtual characters of norm one, each of degree $14$. The integral multiplicities in each have squares summing to one, and positivity of the degree fixes the sign. Hence they are irreducible characters, of representations denoted by $\sigma_2,\sigma_3$. Their determinants are trivial since $A_7$ is perfect.
 
-For cycle lengths $d_i$, the value of $P_j$ is the coefficient of $u^j$ in $\prod_i(1+u^{d_i})$, since a fixed subset is a union of cycles. With $m_d$ cycles of length $d$ the total count of such permutations is $7!/\prod_d(d^{m_d}m_d!)$ by ordering the cycles and removing rotational and ordering redundancies. This gives the table below, with fixed points suppressed and the two classes of $7$-cycles combined. The finite calculations are also in [SubsetPairs.lean](SubsetPairs.lean).
+For cycle lengths $d_i$ the coefficient of $z^j$ in $\prod_i(1+z^{d_i})$ counts invariant $j$-subsets. The number of permutations with $m_d$ cycles of length $d$ is $7!/\prod_d(d^{m_d}m_d!)$, dividing out rotations and reordering. These rules give the following table, suppressing fixed points and grouping the two classes of $7$-cycles.
 
 | Type | Count | $\chi_2$ | $\chi_3$ |
 |---|---:|---:|---:|
@@ -274,150 +368,176 @@ For cycle lengths $d_i$, the value of $P_j$ is the coefficient of $u^j$ in $\pro
 | $3\,2^2$ | 210 | 2 | $-1$ |
 | $3^2$ | 280 | $-1$ | 2 |
 
-For $g\in A_7$ of order prime to three, all powers stay in the first five rows and their traces agree. For $g$ in the last three rows the ordered values at $g^k$ stay equal to the ordered values at $g$ when $3\nmid k$. Only the two transpositions in the mixed type can disappear, leaving the same values. When $3\mid k$, the $3$-cycles disappear and the two traces agree. In particular the matching set in $A_7$ has size $1+105+630+504+720=1960$ out of $2520$ and
+Every power of an element in the first five rows stays there. In the last three rows, for $3\nmid k$ the ordered trace values at $g^k$ are those at $g$. In the mixed type the transpositions may disappear, leaving the same values. For $3\mid k$ the $3$-cycles disappear and the traces agree. By Chebotarev for $L/K$,
 
 $$
-\delta(\mathcal A)=\frac{1960}{2520}=\frac79.
+\delta(\mathcal A)=\frac{1+105+630+504+720}{2520}=\frac79.
 $$
 
-### Propagation to arbitrary finite $2$-group factors
+### Tensoring and the power test
 
-Let $h$ be an element of a finite $2$-group and let $\tau$ be a complex representation of positive degree $m'$ of that group. For $(g,h)$ the $k$-th power traces of the external tensor products are
-
-$$
-\chi_j(g^k)\operatorname{tr}\tau(h^k),\qquad j=2,3.
-$$
-
-On the first five rows all powers match, so the full polynomials agree by Newton's identities. On the last three rows take a power $N$ of two killing $h$. The absolute power traces are then $2m'$ and $m'$ in some order. This distinguishes the full polynomials even when the first tensor traces both vanish. The argument works for two different auxiliary factors of the same degree for the **obstruction**, using a common $N$. For the $\tau_x$ of Section 5, **$N=2n$ works at every place** since the $n$-th power of each matrix is diagonal with entries $\pm1$.
-
-At a mismatch the original two multisets of $14$ eigenvalues, after ordering the two sides to have traces $2,-1$, have the form
+For an element $h$ of a finite $2$-group and a representation $\tau$ of degree $m'>0$, the traces of the $k$-th powers of $\sigma_j(g)\otimes\tau(h)$ are
 
 $$
-C\sqcup\{1,1\},\qquad C\sqcup\{\zeta_3,\zeta_3^{-1}\},\qquad |C|=12,
+\chi_j(g^k)\operatorname{tr}\tau(h^k).
 $$
 
-with $\zeta_3$ a primitive cube root. Indeed the difference of their $k$-th power sums is $3$ for $3\nmid k$ and zero otherwise. This is the difference for the two displayed exceptional pairs. Appending the opposite pair to each multiset therefore gives identical power sums, hence identical enlarged multisets. Subtracting multiplicities gives the claimed decomposition since the two exceptional pairs are disjoint.
+On the first five rows these agree for a fixed $\tau$ at all powers, hence the polynomials agree by Newton's identities. On the last three rows take a power of two killing the auxiliary image of $h$. The absolute traces at this power are $2m'$ and $m'$ in some order. Even two different auxiliary representations of the same degree work for this obstruction, by using a common killing power. For §5 take $2n$ everywhere. Thus an ordinary trace of zero on both sides need not imply polynomial equality.
 
-Write $\beta_1,\ldots,\beta_{m'}$ for the eigenvalues of $\tau(h)$. For the **same** auxiliary factor, the common multiset after tensoring is exactly the union with multiplicity of the $\beta_i C$. The residual multisets are disjoint because the $\beta_i$ have $2$-power order while the $\zeta_3^{\pm1}\beta_i$ have order divisible by three. The two residual factors for each $i$ are
-
-$$
-(1-\beta_iT)^2,\qquad 1+\beta_i T+\beta_i^2T^2.
-$$
-
-Their difference is $-3\beta_i T$. Thus the polynomials agree modulo the ideal $(3)$ of the ring of algebraic integers, simultaneously for all elements. They also agree exactly after cubing the group element, by the power computation.
-
-With $\tau_x$ all power traces are integers since the matrices are signed permutations and the table is integral. Newton's identities give rational coefficients, and the eigenvalues are roots of unity, so these coefficients are in $\mathbf Z$. The congruence thus holds in $\mathbf Z[T]$ since a rational algebraic integer is an integer. It is sharp off $\mathcal A$. Congruence modulo $9$ would imply congruence of every power sum modulo $9$, by the integral Newton recursion expressing power sums in terms of coefficients. At $2n$ the difference is $\pm3n$ with $3\nmid n$.
-
-## 7. Artin representations and the automorphic conclusions
-
-At a given rank take the joint image $J$ of the $\tau_x$ on $\Gamma_K$. This is a finite $2$-group, a subgroup of a product of finite $2$-groups. By Section 3 the joint image including $L/K$ is $A_7\times J$. Define
+At a mismatch order the two original spectra by traces $2,-1$. For a primitive cube root $\zeta$ they have the form
 
 $$
-\rho_{x,j}=\sigma_j\boxtimes\tau_x,\qquad j\in\{2,3\},
+C\sqcup\{1,1\},\qquad C\sqcup\{\zeta,\zeta^{-1}\},\qquad |C|=12.
 $$
 
-inflated to $\Gamma_K$. These are irreducible by the direct product character inner product, which is the product of the two norms squared. They are unramified at every finite prime, and
+Indeed their power-sum difference is $3$ when $3\nmid k$ and zero otherwise, just as for the two exceptional pairs. Appending the opposite exceptional pair to each side makes all power sums equal, hence the enlarged multisets equal. Comparing multiplicities gives the formula because the two exceptional pairs are disjoint.
+
+For the **same** auxiliary spectrum $\{\beta_i\}_{i=1}^{m'}$ the multiset intersection after tensoring is exactly $\bigsqcup_i\beta_i C$. After subtracting these common multiplicities the residual entries on one side have $2$-power order, those on the other order divisible by $3$. For each $i$ the residual polynomial factors are
+
+$$
+(1-\beta_iT)^2,\qquad 1+\beta_iT+\beta_i^2T^2.
+$$
+
+The difference is $-3\beta_i T$. Multiplying gives congruence modulo the ideal $(3)$ in the ring of integers of a common cyclotomic field. Cubing eliminates the discrepancy altogether.
+
+For $\tau=\tau_x$ all power traces are integers by the table and signed permutation matrices. Newton's identities give rational coefficients, integral because the eigenvalues are roots of unity. The congruence descends to $\mathbf Z[T]$ since the difference of corresponding coefficients divided by three is a rational algebraic integer. Off $\mathcal A$, congruence modulo $9$ would imply congruence of all power sums modulo $9$ by the integral Newton recursion from coefficients to power sums. At $2n$ their difference is $\pm3n$ and $3\nmid n$, a contradiction.
+
+## 7. From Artin representations to cusp forms
+
+At a fixed level let $J$ be the joint image of all $\tau_x$ on $\Gamma_K$, a finite $2$-group. The extension fixed by the joint kernel is unramified. By §3 the joint image including restriction to $L$ is $A_7\times J$. Inflate from it
+
+$$
+\rho_{x,j}=\sigma_j\boxtimes\tau_x,\qquad j=2,3.
+$$
+
+Each $\tau_x$ remains irreducible viewed on $J$ by surjectivity. On the product the character norm squared is the product of the two norms squared, hence one. Thus $\rho_{x,j}$ is irreducible, unramified at all finite places, and
 
 $$
 \det\rho_{x,j}=(\det\sigma_j)^n(\det\tau_x)^{14}=1.
 $$
 
-The complex parameter is trivial of dimension $14n$ since the absolute Galois group of $\mathbf C$ is trivial. The correspondence in the statement gives the asserted cuspidal representations, conductors, central characters and complex parameters. Section 6 gives the exact Euler matching set and congruences, including places over $3$ and over primes dividing $D$. At $v$ over $S$, Section 5 gives a common auxiliary spectrum and $v\in\mathcal A$, so all the tensor spectra at this rank agree.
+### Exactly what the hypothesis supplies
 
-### Twists and simultaneous agreement
+Embed the fields in $\overline{\mathbf Q}$. Averaging a positive Hermitian form over the finite image and choosing an orthonormal basis gives unitary matrices. The joint field is finite over $\mathbf Q$ and its absolute Galois group acts trivially. These are the two requirements of `LocalLanglandsTheory.IsArtin`. The irreducibility just proved is the positive-dimensional invariant-subspace criterion `Irred`.
 
-At a mismatch a ramified character twist gives nontrivial scalar inertia, so cannot identify the unramified parameters. Its inertia invariants are zero and its standard polynomial is $1$. An unramified twist identifying the polynomials would have a scalar $z$ satisfying $z^{14n}=1$ by determinants. Absolute traces at the $2n$-th power would have to agree, which is impossible for opposite labels by Section 6. In particular no twist can improve the density within any of the pairs.
+Apply `Bijection` and `Corresponds`. The corresponding multiset is a singleton because of irreducibility. Its one positive-rank cuspidal member $\pi_{x,j}$ has rank $d=14n$ and is unitary. At the complex place the parameter is $d$ copies of $(0,0)$, the trivial characters of $\mathbf C^\times$. This describes a Weil parameter, without asserting triviality of the representation of $\mathrm{GL}_d(\mathbf C)$.
 
-Suppose a global Hecke character twist identified two representations at this rank. Its $14n$-th power would be trivial by central characters, so it corresponds by class field theory to a finite-order Galois character $\xi$. Local compatibility and Chebotarev give equivalence of the twisted Artin representations. Indeed their traces coincide on every conjugacy class in a joint finite quotient. The character $\xi$ is trivial on the kernel of the map to $A_7\times J$ since both untwisted representations are trivial there. It therefore factors through that product and is trivial on $A_7$. Restricting to $A_7$ forces the labels to agree. Restricting to $J$ and cancelling multiplicity $14$ in the characters gives $\tau_y\simeq\tau_x\otimes\xi$, excluded in Section 5 for distinct indices.
+For every finite $v$, including every place above $S\cup R$ or dividing $6D$, inertia is trivial on $\rho_{x,j}$. By `Unramified` the component is spherical, so its conductor exponent is zero. The Satake clause of `Bijection` now applies at that $v$. In the local restriction the monodromy is zero and the matrix `Fr` is evaluated at `Phi`, the inverse of a lift acting by the residue cardinality power. It is geometric Frobenius. Such lifts exist by the unramified local quotient and differ by inertia for a fixed prolongation, hence give the same matrix. Changing the prolongation conjugates the matrix. Thus for every finite $v$ the normalized Satake multiset is exactly the spectrum used in §6.
 
-For ordinary traces, the projection $J\to H$ is well defined and surjective since one can read off the regular permutation from any one of the signed permutation matrices. Outside its kernel every auxiliary trace vanishes. Also both $A_7$ traces vanish on the $630+720$ elements of types $4\,2$ and $7$. By independence the only possible failure of simultaneous trace agreement lies in a set of density
+`Components` and `Unramified` identify the local component as a spherical constituent of normalized Borel induction with unramified characters $|\cdot|_v^{z_i}$, where $|\varpi_v|_v=(Nv)^{-1}$ and the Satake numbers are $\alpha_i=(Nv)^{-z_i}$ by `HeckeM`. The central scalar $aI_d$ acts by $\prod_i |a|_v^{z_i}$, since the normalizing modulus on the center is one. This scalar passes to subquotients. It is trivial on units, and on a uniformizer it is $\prod_i\alpha_i=\det\rho_{x,j}(\mathrm{Frob}_v)=1$. Thus every finite component of the central character is trivial. The remaining continuous character on $\mathbf C^\times$ is trivial on $K^\times$ by automorphy, hence trivial by density of $K^\times$ there. Indeed, for $K=\mathbf Q(\sqrt D)$ both rational coordinates vary densely. Thus no independent compatibility theorem for global central characters is required.
+
+Section 6 therefore gives all assertions on partner polynomials. At $v\mid S$, the common auxiliary spectrum in §5 and the equality for the fixed factor on $\mathcal A$ make all tensor spectra equal. They determine the unramified parameters since the matrices are semisimple and monodromy is zero. At $v\mid R$ one still has conductor exponent zero and all the within-pair conclusions according to membership in $\mathcal A$. The definition of $\mathcal A$ refers only to $L/K$.
+
+### Twists
+
+At an unramified place, twisting by an unramified character multiplies all Satake numbers by its value $z$ on a uniformizer. This follows by twisting the inducing characters. A ramified twist cannot be spherical. Indeed a principal series induced from characters all ramified by the same character of the units has no vectors fixed by $\mathrm{GL}_d(\mathcal O_v)$. Such a vector would be determined by its value at the identity by Iwasawa decomposition, and a diagonal matrix with one suitably chosen unit forces that value to vanish. Taking compact invariants is exact over $\mathbf C$ by averaging, so this holds for subquotients. For the corresponding assertion about polynomials one can also use the standard local theory of principal series. The original inducing characters are unitary since their Satake numbers are roots of unity. Neither before nor after a common twist can a ratio equal $|\cdot|_v^{\pm1}$. The principal series is therefore irreducible, and its standard local factor is the product of the character factors. After a ramified twist every character factor is $1$, giving polynomial $1$, in agreement with the scalar inertia calculation on the Weil side.
+
+For an unramified twist identifying the two polynomials the determinants require $z^d=1$. Hence it preserves absolute power traces. At $v\notin\mathcal A$ the $2n$-th power test rules this out for opposite labels, including across pairs. Thus no twist can enlarge the set of agreement of a pair.
+
+Suppose a global twist by $\eta$ identifies two selections. On the center it acts by $\eta^d$, so $\eta^d=1$. By global class field theory it corresponds to a finite-order character $\xi$ of $\Gamma_K$, using the convention matching values on uniformizers with geometric Frobenius. At all places outside a finite set, the Satake rule for unramified twists gives equality of traces for $\rho_{y,j'}$ and $\rho_{x,j}\otimes\xi$. Chebotarev in their joint finite quotient gives equality on every conjugacy class, hence equivalence by semisimplicity. On the kernel of $\Gamma_K\to A_7\times J$ both untwisted representations are trivial, forcing $\xi$ to be trivial there too. It factors through the product and is trivial on the perfect group $A_7$. Restriction to $A_7$ gives $n\chi_j=n\chi_{j'}$, so $j=j'$. On $J$ we can cancel multiplicity $14$ in the characters, giving $\tau_y\simeq\tau_x\otimes\xi$, impossible for $x\ne y$ by §5.
+
+### Simultaneous traces and the limits of the congruence
+
+The permutation underlying any one $\tau_x$ determines the element of $H$ by its faithful regular action. Hence $J\twoheadrightarrow H$ is well defined and its identity fiber has proportion $1/n$. Off this fiber all auxiliary traces are zero. In addition both fixed traces are zero on $630+720=1350$ elements. All these tests are invariant under conjugation. The product distribution on $A_7\times J$ and Chebotarev bound the density of failure of simultaneous trace agreement by
 
 $$
-\frac{1}{n}\left(1-\frac{630+720}{2520}\right)=\frac{13}{28n}.
+\frac1n\left(1-\frac{1350}{2520}\right)=\frac{13}{28n}.
 $$
 
-This proves the simultaneous trace estimate. More precisely, for uniform $h\in J$ put $t_x=\operatorname{tr}\tau_x(h)$. The density of failure is exactly
+More precisely let $h$ be uniform in $J$ and $t_x=t_x(h)=\operatorname{tr}\tau_x(h)$. The failure density equals
 
 $$
 \frac{560}{2520}\Pr(\exists x,\ t_x\ne0)
 +\frac{610}{2520}\Pr(\exists x,y,\ t_x\ne t_y).
 $$
 
-The first term comes from the three mismatch rows, where even one nonzero auxiliary trace distinguishes two partners. The second comes from the rows with common nonzero value, where only a difference of auxiliary traces matters. Both probabilities are at most $1/n$. For a single pair the second term is zero, and $\Pr(t_x\ne0)\ge1/n^2$ by $\mathbf E|t_x|^2=1$ and $|t_x|\le n$. Thus ordinary trace agreement within each pair has density between $1-2/(9n)$ and $1-2/(9n^2)$.
+The first term uses the mismatch rows and the second the rows with common nonzero value. Both probabilities are at most $1/n$. Within a single pair only the first term occurs and $\Pr(t_x\ne0)\ge1/n^2$ by irreducibility, $\mathbf E|t_x|^2=1$ and $|t_x|\le n$. Thus ordinary trace agreement within each pair has density between $1-2/(9n)$ and $1-2/(9n^2)$.
 
-The quantifier on the congruence matters. For $x\ne y$ there cannot be polynomial congruence modulo $3$ at every place between a member with index $x$ and one with index $y$. Otherwise Chebotarev at classes $(1,h)$ would give $14\operatorname{tr}\tau_x(h)\equiv14\operatorname{tr}\tau_y(h)\pmod3$ for every $h\in J$. Cancel $14$, multiply by $\operatorname{tr}\tau_x(h^{-1})$, and sum over $J$. Character orthogonality for distinct irreducibles gives $|J|\equiv0\pmod3$, impossible. This argument finds a differing class with first coordinate $1$, hence a positive-density subset of $\mathcal A$. In particular, opposite labels from different pairs have matching density strictly below $7/9$ since they also differ everywhere off $\mathcal A$. The simultaneous $7/9$ and modulo $3$ statements compare the partners of each pair.
+For distinct indices $x,y$, suppose the polynomials of two members were congruent modulo $3$ everywhere. Chebotarev on classes $(1,h)$ would give $14t_x(h)\equiv14t_y(h)\bmod3$ for every $h$, independently of labels. Cancel $14$, multiply by $t_x(h^{-1})$ and sum over $J$. Character orthogonality for distinct irreducibles gives $|J|\equiv0\bmod3$, impossible. Thus even inside $\mathcal A$ some positive-density set distinguishes those indices. Opposite labels with different indices have matching density strictly below $7/9$, since they also differ everywhere outside $\mathcal A$.
 
-## 8. One density-one set for the whole sequence
+## 8. One set of density one for the whole sequence
 
-We may use the nested levels from Section 2. On a **single set of places of natural and Dirichlet density one**, each place $v$ has a cutoff $a_0(v)$ such that for every $a\ge a_0(v)$, every selected representation at level $n=2^a$, and every positive $k$ with $4\nmid k$, the trace at $\mathrm{Frob}_v^k$ is zero. The choice of cutoff is simultaneous in both the representation and $k$.
+Use the nested levels in §2. The sets $D_a$ of places splitting completely in $KE_{2^a}/K$ decrease and each has density $2^{-a}$. Their intersection has upper density zero for either density. Outside $D_a$ the regular permutation is nontrivial and fixed-point-free at every later level. For a fixed cutoff $a$ the only possible exceptions to vanishing of all ordinary traces in the whole tail lie in $D_a$ intersected with the condition that the two fixed traces are not both zero. By independence this exceptional set has density $13/(28\cdot2^a)$. No one cutoff works on a density-one set, since complete splitting in the finite joint field at the cutoff has positive density.
 
-First consider $k=1$. Let $D_a$ be the places splitting completely in $KE_{2^a}/K$. They decrease and have density $2^{-a}$. Their intersection therefore has upper density zero in either sense. Outside $D_a$ every later regular permutation has no fixed point. In fact, for a fixed cutoff $a$ the whole tail has zero ordinary trace outside a set of density $13/(28\cdot 2^a)$. Intersect $D_a$ with the condition that the fixed pair of characters is not simultaneously zero and use the independence from $L/K$ in Section 3. No single cutoff works on a density-one set, since complete splitting in the finite joint field at that cutoff has positive density.
-
-For the simultaneous assertion let $G$ be the Galois group of the union of these levels over $K$. It is an infinite pro-$2$ group and every open subgroup has finite abelianization, by the unramified class field argument in Section 3. We claim that the closed set $Z=\{g\in G:g^2=1\}$ has Haar measure zero.
-
-Indeed, let $Z_a$ be the preimage of the square-one set at level $a$. These clopen sets decrease to $Z$. If $Z$ had positive measure, then for some $a$ its relative measure in $Z_a$ would exceed $3/4$. Some coset of the corresponding open normal subgroup $N$ would have this property too. For any $u,v\in N$, right translation by $u,v,uv$ preserves the coset and its measure. The union bound gives an $x$ for which $x,xu,xv,xuv$ all belong to $Z$. Conjugation by $x$ then inverts $u,v,uv$, forcing $uv=vu$. Thus $N$ would be abelian and hence finite, contradicting the infinitude of $G$.
-
-By Chebotarev, the densities of the places satisfying the square-one condition at level $a$ equal the measures of $Z_a$ and tend to zero. Outside their intersection the order of Frobenius is eventually divisible by four and stays so. No positive power with $4\nmid k$ can then fix a point in the regular action. The signed permutation trace and hence the tensor trace vanish. This conclusion concerns the sequence of power traces. The Euler polynomials of each pair still disagree at every level on the fixed set of density $2/9$.
-
-## A reproducible instance
-
-Here is one way to specify a particular $K$ with $S$ all fourteen primes through $43$ and $b=64$. This finite check is separate from the existence proof.
-
-* Take $u_1=59$, then the first $63$ primes above $43$ which are $5$ modulo $24$ and $1$ modulo $7$, in increasing order. Use the next prime of this latter progression for $\ell$. Trial division gives $u_{64}=27749$ and $\ell=27917$.
-* Put $A=\prod_{u\in U}u$. For $i=0,1,\ldots$ test $q=1+(4+24i)7A$. Keep the first $256$ candidates satisfying
-
-  $$
-  q<A^2,\qquad 2^{q-1}\equiv1\pmod q,\qquad
-  \gcd(2^{(q-1)/u}-1,q)=1\quad(u\in U).
-  $$
-
-  All powers in these tests can be taken modulo $q$. These tests **prove** primality. For every prime divisor $r$ of $q$, the order of $2$ modulo $r$ divides $q-1$ but does not divide $(q-1)/u$ for any $u\in U$. It is therefore divisible by every $u$, so $r\ge A+1>\sqrt q$. The candidates meet the required progressions since $7A\equiv1\pmod{12}$. In fact $q\equiv5\pmod{24}$.
-* For $p\in U\cup R\cup\{\ell\}$ choose the smaller positive root $x$ of $D$ modulo $p$. To compute it, take either square root $w$ of $7$ modulo $p$, set
-
-  $$
-  y=\left(\frac{216}{343w}\right)^{(2p-1)/3}\pmod p,\qquad x=\min(y,p-y)
-  $$
-
-  using the least positive residue for $y$. Since $3\cdot(2p-1)/3=1+2(p-1)$, the exponent inverts cubing on $\mathbf F_p^\times$, and $(216/(343w))^2=6^6/7^7$. Changing the square root negates $y$. Keep $x$ unless $p^2\mid D(x)$, in which case take $x+p$.
-* Take the least positive simultaneous CRT solution $m$ for the selected lifts and the congruences over $S$ in Section 1. Explicitly, to add $m\equiv y\pmod r$ to a current residue $a$ modulo $c$, replace $a$ by $a+c((y-a)c^{-1}\bmod r)$ and $c$ by $cr$, starting with $(a,c)=(1,6)$. All moduli combined after the initial $6$ are mutually coprime and prime to $6$.
-
-For comparison, an independent integer computation gave the following checks. The first and last retained indices were $89$ and $40062$. The least positive $m$ has $132680$ decimal digits, with
+For simultaneous powers put $G=\operatorname{Gal}(KE_\infty/K)$. This is an infinite FAb pro-$2$ group by §§2–3. For normalized Haar measure $\mu$ put
 
 $$
-m\equiv713357465\pmod{1000000007},\qquad m\equiv77989880\pmod{1000000009}.
+Z=\{g\in G:g^2=1\},\qquad Z_a=\{g\in G:g^2|_{KE_{2^a}}=1\}.
 $$
 
-The computation checked the conditions over $S$ and evaluated $D(m\bmod p^2)$ modulo $p^2$ for all $321$ selected primes. Each residue was a nonzero multiple of $p$. Thus this prescription specifies a single $K=\mathbf Q(\sqrt{D(m)})$ without requiring the factorization of $D(m)$. Reproduce these numerical checks with `node verify-tower.mjs` using [the exact integer script](verify-tower.mjs). They are outside Lean.
+The $Z_a$ are clopen and decrease to $Z$ by cofinality. If $\mu(Z)>0$, continuity from above gives $\mu(Z)>(3/4)\mu(Z_a)$ for some $a$. Thus in some coset of the open normal level kernel $N$ the relative measure of $Z$ exceeds $3/4$. For arbitrary $u,v\in N$ right translations by $u,v,uv$ preserve the coset and Haar measure. The four bad sets have total relative measure less than one. There exists $x$ in the coset with $x,xu,xv,xuv\in Z$. Then conjugation by $x$ inverts $u,v,uv$, implying $u^{-1}v^{-1}=v^{-1}u^{-1}$. Hence $N$ is abelian and by FAb finite, contradicting infinitude. So $\mu(Z_a)\downarrow0$.
 
-## References and theorem forms
+The condition defining $Z_a$ is conjugacy invariant in a finite quotient. Chebotarev gives its set of places density $\mu(Z_a)$, so the intersection of these sets has upper density zero in both senses. Outside it the order of Frobenius eventually exceeds two and can only increase by divisibility. It is then divisible by four. For every $k>0$ with $4\nmid k$ the $k$-th power of its regular permutation still has no fixed points. This kills every selected trace at every sufficiently high level, with the cutoff depending only on the place. The detecting power $2n$ is divisible by four at each level, consistent with the fixed mismatch density $2/9$.
 
-The [README](README.md) supplies the pinned correspondence hypothesis, the septic family and the subset pair. The following are the standard inputs used in the argument.
+<a id="a-reproducible-instance"></a>
 
-* Dirichlet's theorem gives infinitely many primes in each reduced residue class. For the prime-divisor theorem of Schur used in Section 1 one can also argue directly. For a nonconstant integral $f$ choose $a$ with $A=f(a)\ne0$. If all prime divisors of its nonzero values belonged to a finite set with product $P_0$, the nonconstant integral polynomial $f(a+AP_0t)/A$ would be $1$ modulo every prime in that set, yet attain absolute value greater than one.
-* For genus theory see D. A. Cox, *Primes of the Form $x^2+ny^2$*, on genera of primitive forms. The version used here is the principal genus theorem for an odd negative fundamental discriminant with $b$ prime divisors, giving index $2^{b-1}$ for the squares in the class group. For local unramified extensions, the ray class sequence, Artin reciprocity and the Frobenius density theorem see J. Neukirch, *Algebraic Number Theory*, and J.-P. Serre, *Local Fields*. In particular the maximal unramified abelian extension of a totally imaginary field has group its ordinary ideal class group. Chebotarev gives density $|C|/|G|$ for a union $C$ of conjugacy classes in a finite Galois group $G$.
-* For the pro-$p$ tools see J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, *Analytic Pro-$p$ Groups*, on finitely generated pro-$p$ groups. The Burnside basis theorem identifies $d(X)$ with the dimension of $X/\Phi(X)$, and Schreier gives $d(V)\le 1+[X:V]\,(d(X)-1)$ for open $V$.
-* For the unramified relation estimate see I. R. Shafarevich, *Extensions with prescribed ramification points*, and H. Koch, *Galois Theory of $p$-Extensions*, on generator and relation ranks with restricted ramification. Section 2 uses only the totally imaginary, empty ramification set case of the Shafarevich bound, with $p=2$ and $r-d\le r_2$. For the finite-group inequality see E. S. Golod and I. R. Shafarevich, *On the class field tower*, and M. Ershov, *Golod–Shafarevich groups: a survey*. The split quotient is treated by adding relations explicitly.
-* For character orthogonality, induction, Frobenius reciprocity and the regular representation see J.-P. Serre, *Linear Representations of Finite Groups*. For Jordan's theorem in the normal abelian subgroup form see M. J. Collins, *On Jordan's theorem for complex linear groups*. No particular Jordan constant is needed.
+## 9. A reproducible instance and a test at $R$
 
-## What Lean checks
+Take $S$ to be the fourteen primes through $43$ and $b=64$. The following finite computations illustrate the construction. The general existence proof is independent of them.
 
-[ClassTower.lean](ClassTower.lean) uses Lean 4.34.1 and the `TensorMatching` and `SubsetPairs` modules. All new declarations are in `ClassTower`. From this directory in PowerShell run
+1. Use $u_1=59$, then the first $63$ primes above $43$ which are $5\bmod24$ and $1\bmod7$ in increasing order. Use the next prime of that progression for $\ell$. Trial division gives $u_{64}=27749$ and $\ell=27917$.
+2. Put $A=\prod_{u\in U}u$. For $i=0,1,\ldots$ set $q_i=1+(4+24i)7A$. Take as $R$ the first $256$ candidates $q=q_i$ satisfying
 
-```powershell
-lake build ClassTower
-```
+   $$
+   q<A^2,\qquad 2^{q-1}\equiv1\pmod q,\qquad
+   \gcd(2^{(q-1)/u}-1,q)=1\quad(u\in U).
+   $$
 
-| Declarations | Scope |
-|---|---|
-| `Tower.common_refinement`, `Tower.index_bound`, `Tower.unbounded_degrees`, `Tower.from_finite_abelianizations` | A quotient is recorded by its initial state and generator transitions on a finite set of size its index. Lean enumerates bounded transition tables, obtains common refinement and derives the index bound from finite lists representing abelianizations. The degree theorem assumes directedness, unbounded indices, the word properties in Section 3, finite representatives, the Jordan conclusion and separation on words. |
-| `Discriminant.lift`, `Discriminant.stable`, `Discriminant.progression`, `Discriminant.positive_solution` | A simple root has one of two lifts with divisibility by the modulus but not its square. This persists modulo the square. Any finite list of simple roots and ordinary congruences with positive moduli and pairwise Bézout identities for the final moduli yields a progression and a positive solution. |
-| `Bounds.marked`, `Bounds.dimension`, `Bounds.packing` | The strict relation inequality, the lower bound on remaining dimension from the stated costs, and the exponential counting margin. |
-| `Patterns.many` | From a duplicate-free list of sufficiently many binary grids, selects the asserted number of free, pairwise separated grids. The translation data include a pairing of columns for each nonidentity translation, supplied in the proof by taking consecutive pairs around each even cycle. Lean counts the possible fixed grids, accounts for translations and row flips, and proves the greedy selection. |
-| `Patterns.excludes_twist` | The invariant-difference obstruction for separated grids, assuming transitivity, equivariance, injective restriction and the pattern formula for the quotient character. |
-| `Powers.all_powers`, `Powers.abs_detector`, `Powers.cube`, `Powers.simultaneous_mass` | For every allowed cycle type and nonempty list of exponents of $2^{e+1}$-th roots, the all-power coefficient criterion, the absolute trace test at the clearing power, equality on cubes and the weighted count for a nonempty family of pair comparisons. The absolute test allows distinct spectra of the same length. |
-| `Powers.trace_mod_three`, `Powers.sharp_at_probe`, `Euler.mod_three` | Divisibility of power-trace coefficient differences by three, failure of divisibility by nine at the detecting power for lengths $2^a$ on a mismatch, and a coefficient congruence for adjoining all exceptional factors to an arbitrary common part. |
-| `Support.vanishes`, `Support.trace_bound` | Vanishing of signed permutation traces off the identity in a regular action, and the $13/(28n)$ failure bound for ordinary traces across all pairs. The input is a list of projected elements with arbitrary sign vectors and the identity fiber size given by the quotient index. |
+   These tests certify primality. For any prime divisor $r$ of $q$, the order of $2$ modulo $r$ divides $q-1$ but divides none of $(q-1)/u$. Thus every $u$ divides the order and $A\mid r-1$. Consequently $r\ge A+1>\sqrt q$. Also $7A\equiv1\bmod24$, so $q\equiv5\bmod24$ and all congruences in §1 hold.
+3. For each $p\in U\cup R\cup\{\ell\}$ take either square root $w$ of $7$ modulo $p$. Using least positive residues, set
 
-For the trace interpretation take a primitive $2^{e+1}$-th root $U$. Its cyclotomic polynomial is $X^{2^e}+1$, so exponents from the upper half of a period contribute with a minus sign in the basis $1,U,\ldots,U^{2^e-1}$. At the clearing power only the constant coefficient remains. The polynomial check uses integer arrays for powers of $T,U$ before specialization. The common part can be encoded in these arrays because $\prod_{\gamma\in C}(1-\gamma T)$ has integral coefficients. Indeed it is the original integral polynomial divided exactly by $(1-T)^2$ on the trace-two side. Substitute $U^xT$ in it for each auxiliary exponent $x$ and multiply.
+   $$
+   y=\left(\frac{216}{343w}\right)^{(2p-1)/3}\bmod p,\qquad x=\min(y,p-y).
+   $$
 
-The field construction, theorems on profinite groups and class groups, realization of the grids by characters, representation theory, cyclotomic and polynomial interpretations, passage to densities, and automorphic application are written arguments. Lean does not construct the number fields or representations or verify the correspondence hypothesis.
+   Cubing is inverted by this exponent since $2p-1=1+2(p-1)$. The square of the base is $6^6/7^7$, and changing $w$ to $-w$ negates $y$. Use $x$ modulo $p^2$ unless $p^2\mid D(x)$, when we use $x+p$.
+4. Combine the congruences as in §1 starting at $(a,c)=(1,6)$. To add $m\equiv y\bmod r$ replace $a$ by $a+c((y-a)c^{-1}\bmod r)$ and $c$ by $cr$, using least nonnegative residues in the update. This preserves $0<a<c$ for the updated pair and gives the least positive solution $m$.
+
+The first and last retained indices are $89$ and $40062$. All $321$ selected primes have $v_p(D(m))=1$. The value of $m$ has $132680$ decimal digits and
+
+$$
+m\equiv713357465\pmod{1000000007},\qquad
+m\equiv77989880\pmod{1000000009}.
+$$
+
+### Complete splitting in the auxiliary levels does not imply matching
+
+Take the retained prime $q=q_{30127}$. At this prime the double root $z=-7m/6$ modulo $q$ satisfies $7z^6=1$. Changing variables gives
+
+$$
+\frac7z f_m(zX)=X^7-7X+6=(X-1)^2 h(X),\qquad
+h(X)=X^5+2X^4+3X^3+4X^2+5X+6
+$$
+
+in $\mathbf F_q[X]$. The quintic is separable and $h(1)=21\ne0$. A finite check by repeated squaring modulo $h$ and Euclidean division gives
+
+$$
+\left(\deg\gcd(h,X^{q^j}-X)\right)_{j=1,2,3}=(0,2,3).
+$$
+
+Since $X^{q^j}-X$ collects the irreducible factors of degrees dividing $j$ without repetition, the five simple roots have orbits of lengths $2,3$. The unique $v$ of $K$ over $q$ has residue degree one. Its relative Frobenius in $L/K$ acts on the five simple lifts with these lengths, also for inverse Frobenius. It must exchange the other two lifts to be even. Its type is $3\,2^2$, so $v\notin\mathcal A$ although $v$ splits completely in every $F/K$. This uses relative Frobenius at a rationally ramified prime.
+
+### The signs really can vary
+
+Let $c$ be the product of the six retained primes $q_i$ for $i\in\{89,230,488,529,847,1484\}$. We have $c\equiv1\bmod8$ and, at the odd primes of $S$ in increasing order, the residues are
+
+$$
+1,\ 4,\ 1,\ 5,\ 12,\ 8,\ 16,\ 9,\ 25,\ 8,\ 21,\ 1,\ 38.
+$$
+
+Each is a nonzero square in its residue field. Moreover $c^{(q-1)/2}\equiv-1\bmod q$. By Hensel's lemma at the odd primes and the unit square criterion modulo eight at $2$, $c$ is a local square at every prime in $S$ and a nonsquare unit at $q$. Its rational squareclass belongs to $V_S$ at every level, since the only possible odd ramification is in $R$ and $2\in S$. The pattern of $c$ is row constant. Its character at each place of $F$ over $q$ has sign $-1$, since those completions are ramified quadratic over $\mathbf Q_q$ with unchanged residue field.
+
+At each level first impose sign $+1$ at all $n$ places over this $q$ on $V_S$. This costs at most $n$ further dimensions in the pattern image, leaving at least $3bn$ by the surplus in §4. Apply §5 to that space. Multiply the lifts for any nonempty proper subset of the selected indices by $c$, updating their pattern labels. Adding row constants preserves both freeness and separation. The resulting auxiliary Frobenius matrices at $v$ are $I_n$ and $-I_n$ in the two groups of indices. Even the ordinary traces for a fixed label now differ at $v$, since the fixed traces there are $2,-1$. All the theorem's conclusions persist. This gives an explicit obstruction to reading the common-parameter assertion over $S$ as an assertion over $S\cup R$.
+
+Run `node verify-tower.mjs` to reproduce the field in this section. The [integer checks](verify-tower.mjs) certify the $256$ primes of $R$, the $321$ prescribed valuations, the digit count and both residues of $m$. The calculations of the Frobenius type at $q_{30127}$ and the local signs of $c$ are separate from that script.
+
+## References and scope
+
+* The [conditional input](#precise-conditional-input) specifies the forward clauses used in §7. See [`Corresponds` and `Bijection`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L22682-L22698) for the parameters, rank, singleton and Satake assertions, and [`Unramified` and `Components`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L22700-L22704) for the local identifications.
+* For local ramification and unramified extensions see J.-P. Serre, *Local Fields*, especially the chapters on extensions of complete fields and ramification groups. For Dirichlet's theorem, class field theory, ray groups and Chebotarev see J. Neukirch, *Algebraic Number Theory*. We use the finite Galois Chebotarev theorem for unions of conjugacy classes, in its prime-ideal counting form and hence also for Dirichlet density. Inverting Frobenius does not change the counts.
+* For the general genus calculation see D. A. Cox, *Primes of the Form $x^2+ny^2$*, on genera of primitive forms. Section 2 gives the argument for this discriminant.
+* For pro-$p$ presentations, the five-term sequence and relation ranks see J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, on profinite cohomology and the structure of pro-$p$ groups. For Burnside and Schreier see J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, *Analytic Pro-$p$ Groups*, Chapter 1.
+* For the relation estimate see I. R. Shafarevich, *Extensions with prescribed ramification points*, and H. Koch, *Galois Theory of $p$-Extensions*. Section 2 derives the needed case via Artin–Verdier duality for constructible étale sheaves on number rings, as in J. S. Milne, *Arithmetic Duality Theorems*, second edition, Part II, and the Hochschild–Serre sequence for finite étale Galois covers, as in his *Étale Cohomology*, Chapter III.
+* For the strict finite-group inequality see E. S. Golod and I. R. Shafarevich, *On the class field tower*, and the survey of Golod–Shafarevich groups by M. Ershov.
+* For Jordan's normal abelian subgroup theorem see M. J. Collins, *On Jordan's theorem for complex linear groups*. For character theory and induction see J.-P. Serre, *Linear Representations of Finite Groups*. For normalized spherical induction and the Satake classification see the lectures on automorphic $L$-functions by A. Borel in *Automorphic Forms, Representations and $L$-Functions*. For the principal series criterion and local factors see I. N. Bernstein and A. V. Zelevinsky, *Induced representations of reductive $p$-adic groups I*, and H. Jacquet, *Principal $L$-functions of the linear group*, in the same proceedings as Borel.
+* The companion [ClassTower.lean](ClassTower.lean) records abstract quotient and finite combinatorial arguments. To interpret the word model, take all finite quotients by open normal subgroups with right multiplication by topological generators starting at the identity. Positive words reach every state by finiteness, and intersections give common refinements and separate any finite list of distinct elements. For fixed open normal $V$ use words representing $V^{\mathrm{ab}}$ inside the finite quotient $G/\overline{[V,V]}$. They work simultaneously in every quotient abelian on $V$. Use irreducibles of all finite quotients for separation and Jordan's theorem as in §3. For the finite pattern count, consecutive pairs in each even cycle supply the required column pairings. For the power calculation, if $U_0$ is a primitive $2^{e+1}$-th root, then $U_0^{2^e}=-1$ and $1,U_0,\ldots,U_0^{2^e-1}$ form a rational basis of its cyclotomic field. In §6 the common polynomial from $C$ is integral by exact division by $(1-T)^2$ on the trace-two side. Substitution of $U_0^iT$ in it handles each auxiliary exponent $i$. The arithmetic realization, representation theory, densities and automorphic deduction here are mathematical arguments in the text.
