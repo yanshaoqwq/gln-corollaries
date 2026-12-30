@@ -67,6 +67,18 @@ Under the same hypothesis, the minimum of the three prime factor counts with mul
 
 [Lean](RadicalLimits.lean) checks finite interpolation, congruence, counting and inequality steps under the [stated hypotheses](RadicalLimits.md#lean-companion). The construction of the maps, the arithmetic estimates and the asymptotics are written proofs.
 
+## How freely can higher roots prescribe a prime ideal race?
+
+Fix $L\ge2$, a prime $q\nmid L$ and an integer $X\ge1$. In one finite metabelian group of exponent $qL$, choose one element $x_s$ for each assignment of integers $s(d)\in[-X,X]$ to the divisors $d>1$ of $L$. With $s(1)=0$, the construction gives
+
+$$
+ \#\{y:y^k=x_s\}=B(n)+Cs(n),\qquad n=\gcd(k,L),\quad q\nmid k,
+$$
+
+with the same positive integer $C$ for all entries. There are no roots when $q\mid k$. The elements commute, have order $q$ and have conjugacy classes of equal size. For fixed $L,q$ the group has order polynomial in $X$.
+
+[Simultaneous higher-root counts and prime ideal races](RootTables.md) also prescribes equality patterns of induced functions. In a regular embedding it determines all relations with coefficients summing to zero among the counts above individual rational primes at each residue degree. For a suitable choice of extension these counts agree above every ramified rational prime. The arithmetic argument uses ordinary Chebotarev. See the [Lean proofs](RootTables.lean) of the finite counting identities and the [enumeration checks](RootTablesChecks.mjs).
+
 ## When do completely split primes first take the lead?
 
 For a finite Galois extension $F/K$, write $n=[F:\mathbb Q]$ and $L=3+\log|\operatorname{disc}F|/n$. Write $\pi_1$ and $\pi_C$ for the counts by norm of unramified prime ideals with identity Frobenius and Frobenius in $C$, respectively. Under the Artin holomorphy and Riemann hypotheses in [Theorem A](ChebotarevLeads.md#1-the-question-and-the-bounds) for all nontrivial irreducibles, every nonidentity conjugacy class $C$ satisfies
@@ -409,6 +421,7 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 | [RadicalCounts.lean](RadicalCounts.lean) | Finite signed-solution, primitive-pair, local-radical and supplied-list estimates for the stated radical-count construction. It does not formalize the asymptotic analytic proof or guarantee an input list |
 | [MonogenicCubics.lean](MonogenicCubics.lean) | The signed equation for a power basis, its integral solutions and [finite counts for small denominators](MonogenicCubics.md#lean-companion) with the stated decomposition data |
 | [RadicalLimits.lean](RadicalLimits.lean) | [Finite steps in §§1–4](RadicalLimits.md#lean-companion) including interpolation from rank hypotheses, primitive grid and image counts, congruences and inequalities from supplied logarithmic bounds |
+| [RootTables.lean](RootTables.lean) | Signed residue sums, the paired tests and binary counts. The modules, permutation actions and prime ideal results have written proofs |
 | [ChebotarevLeads.lean](ChebotarevLeads.lean) | Finite phase returns and sign-measure witnesses from the stated periodic and local bounds. It does not prove Artin hypotheses, explicit-formula estimates or prime-counting conclusions |
 | [FrobeniusHeat.lean](FrobeniusHeat.lean) | Coefficient, heat-energy, Parseval, projection, component-conditioning and sampling-cover bounds under explicit pairing and approximation hypotheses. It does not prove prime estimates, transfers or entropy conclusions |
 | [SinhaBias.lean](SinhaBias.lean) | Smooth cofactors, prime powers, strict jumps and a finite Fourier identity given a root of the required order |
@@ -430,7 +443,7 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 
 The two Chebyshev papers give written proofs of the analytic limits. Their Lean modules cover the finite steps listed here.
 
-The remaining three modules have scope descriptions in the linked proofs above. The 26 default libraries build with Lean alone and contain 1,466 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
+The remaining three modules have scope descriptions in the linked proofs above. The 27 default libraries build with Lean alone and contain 1,485 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
 
 For background, see [Walji on matching densities](https://doi.org/10.1090/proc/12996) and [Martin and Walji on distinguishing characters](https://doi.org/10.4064/aa170120-1-5). We make no claim of priority.
 
