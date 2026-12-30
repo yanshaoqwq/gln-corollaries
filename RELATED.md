@@ -176,6 +176,12 @@ The [agreement criterion](CubicPrimes.md#6-a-finite-criterion-for-agreement) use
 
 For rational binary forms of degree at least three with nonzero discriminant, [Fouvry and Koymans, Theorem 1.7](https://arxiv.org/pdf/2404.11231v1#page=5) shows that equality of all values on primitive vectors determines the integral class. Their Corollary 1.4 describes equality on all integral vectors under condition (C1), including the index-two restriction in one pair of our examples. Restricting to prime values allows the [seven-class and four-class examples](CubicPrimes.md#8-exact-examples).
 
+## Minimum degrees for higher-root races
+
+[Hayani, Theorems 1.5, 4.1 and 4.2 and Question 1](https://arxiv.org/abs/2607.23150v1) gives the lower bound $8p^2$, a construction using consecutive quaternion groups, and $n_3=96$, $n_5=320$. We read the family on p. 4 with $\gamma=2\iota=2d$ as specified on p. 5. [Jingzhi Chen, Theorems 1.1–1.3](https://doi.org/10.5281/zenodo.25683915) gives the prescribed divisor embedding, identifies the least relative degree with the least group order for $P(2d)$, and disproves Hayani's proposed formula (5.1). Chen's Theorems 4.2 and 4.3 give the values at $17$ and $19$.
+
+[Higher-root minima](HigherRootMinima.md) proves sharpness of Chen's Proposition 4.1 when $e=0$ and $p\ge7$, including $7$ and $31$, and of Hayani's $p-1$ construction at every Fermat prime. At $11$ and $13$ the respective upper bounds $5632$ and $6656$ in Chen's §4.2 are halved by two complements of order $256$. A restriction on all orders below $24p^2$ proves minimality. The bounds concern a single pair. [Root tables](RootTables.md) treats simultaneous prescription and equality patterns in a common group.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.

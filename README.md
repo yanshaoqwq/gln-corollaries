@@ -91,6 +91,18 @@ with the same positive integer $C$ for all entries. There are no roots when $q\m
 
 [Simultaneous higher-root counts and prime ideal races](RootTables.md) also prescribes equality patterns of induced functions. In a regular embedding it determines all relations with coefficients summing to zero among the counts above individual rational primes at each residue degree. For a suitable choice of extension these counts agree above every ramified rational prime. The arithmetic argument uses ordinary Chebotarev. See the [Lean proofs](RootTables.lean) of the finite counting identities and the [enumeration checks](RootTablesChecks.mjs).
 
+## How small can the Galois group be when higher-root counts first differ?
+
+For an odd prime $p$, compare two elements of the same order in a finite group. Suppose their numbers of $j$-th roots agree for every squarefree $j<2p$ and differ at $2p$. The minimum group order equals Hayani's minimum relative degree $n_p$ with $\gamma=2\iota=2p$. In particular,
+
+$$
+ n_7=896,\qquad n_{11}=2816,\qquad n_{13}=3328,\qquad n_{31}=15872.
+$$
+
+For $p\ge7$, the only possible order below $16p(p+1)$ is $16p(p-1)$, attained exactly when $p-1$ is a power of two. The upper endpoint is attained exactly when $p+1$ is a power of two. For the same primes any order below $24p^2$ must be $2pn$ for the unique power of two $6p<n<12p$. Equality at $24p^2$ is impossible.
+
+[A gap in the orders of finite groups with unequal higher-root counts](HigherRootMinima.md) proves the bounds, gives explicit groups and specifies number fields by polynomials and fixed subgroups. These are unconditional written proofs. The interpretation as a bias in prime ideal races uses Hayani's analytic hypotheses. The [Lean file](HigherRootMinima.lean) verifies the two general constructions and derives the lower bounds from specified local data. The [enumeration checks](HigherRootMinimaChecks.mjs) include the examples at $11$ and $13$.
+
 ## When do completely split primes first take the lead?
 
 For a finite Galois extension $F/K$, write $n=[F:\mathbb Q]$ and $L=3+\log|\operatorname{disc}F|/n$. Write $\pi_1$ and $\pi_C$ for the counts by norm of unramified prime ideals with identity Frobenius and Frobenius in $C$, respectively. Under the Artin holomorphy and Riemann hypotheses in [Theorem A](ChebotarevLeads.md#1-the-question-and-the-bounds) for all nontrivial irreducibles, every nonidentity conjugacy class $C$ satisfies
@@ -434,6 +446,7 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 | [RadicalCounts.lean](RadicalCounts.lean) | Finite signed-solution, primitive-pair, local-radical and supplied-list estimates for the stated radical-count construction. It does not formalize the asymptotic analytic proof or guarantee an input list |
 | [MonogenicCubics.lean](MonogenicCubics.lean) | The signed equation for a power basis, its integral solutions and [finite counts for small denominators](MonogenicCubics.md#lean-companion) with the stated decomposition data |
 | [RadicalLimits.lean](RadicalLimits.lean) | [Finite steps in §§1–4](RadicalLimits.md#lean-companion) including interpolation from rank hypotheses, primitive grid and image counts, congruences and inequalities from supplied logarithmic bounds |
+| [HigherRootMinima.lean](HigherRootMinima.lean) | Power fibers, two families of witnesses and lower bounds from explicit local group and counting hypotheses |
 | [RootTables.lean](RootTables.lean) | Signed residue sums, the paired tests and binary counts. The modules, permutation actions and prime ideal results have written proofs |
 | [ChebotarevLeads.lean](ChebotarevLeads.lean) | Finite phase returns and sign-measure witnesses from the stated periodic and local bounds. It does not prove Artin hypotheses, explicit-formula estimates or prime-counting conclusions |
 | [FrobeniusHeat.lean](FrobeniusHeat.lean) | Coefficient, heat-energy, Parseval, projection, component-conditioning and sampling-cover bounds under explicit pairing and approximation hypotheses. It does not prove prime estimates, transfers or entropy conclusions |
@@ -456,7 +469,7 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 
 The two Chebyshev papers give written proofs of the analytic limits. Their Lean modules cover the finite steps listed here.
 
-The remaining three modules have scope descriptions in the linked proofs above. The 28 default libraries build with Lean alone and contain 1,690 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
+The remaining three modules have scope descriptions in the linked proofs above. The 29 default libraries build with Lean alone and contain 1,898 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
 
 For background, see [Walji on matching densities](https://doi.org/10.1090/proc/12996) and [Martin and Walji on distinguishing characters](https://doi.org/10.4064/aa170120-1-5). We make no claim of priority.
 
