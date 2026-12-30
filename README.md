@@ -4,6 +4,30 @@ Each paper states its arithmetic hypotheses. Where a paper invokes [constantterm
 
 The [cubic field count without a cutoff](MonogenicCubics.md#results) and the [radical limits](RadicalLimits.md#the-arithmetic-hypothesis) assume [ordinary $abc$](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/ABC/Main.lean#L46-L48). The computable thresholds in the second paper use [additional effective statements](RadicalLimits.md#the-arithmetic-hypothesis). We take the cited statements of `openai/math` as hypotheses.
 
+## How often does the Chebyshev error change sign?
+
+Let $W_\psi(T)$ count strict sign changes of $\psi(x)-x$ up to $T$. Assume [the finite assertion (B)](PsiChanges.md#1-the-question-and-the-finite-input) from Best and Trudgian, which excludes nonzero integer relations among the first $100$ positive zeta ordinates with every coefficient of absolute value at most $80$. Under this assumption [Theorem A](PsiChanges.md) gives
+
+$$
+ \liminf_{T\to\infty}\frac{W_\psi(T)}{\log T}>9.30>\frac{2\gamma_1}{\pi},
+$$
+
+where $\gamma_1$ is the first positive ordinate. This gives the bound in [Martin’s #17, Problem 1(b)](https://arxiv.org/pdf/2407.03530v1#page=7). Under RH the proof compares two samples of a Gaussian average. If RH fails, Kaczorowski’s theorem gives the conclusion without the finite assertion.
+
+The [numerical certificate](PsiCertificate/README.md) checks zero brackets, Bessel estimates and quadrature sums. [Lean](PsiChanges.lean) proves [finite implications](PsiChanges.md#10-lean-companion). The exclusion of integer relations remains an external input.
+
+## How often do nearby values of the Chebyshev error have opposite signs?
+
+Assume RH for the Riemann zeta function. Fix a single deletion of positive zero ordinates removing $O(\sqrt{t\log t})$ copies through height $t$. Assume the remaining list admits no nonzero finitely supported integer relation with all coefficients of absolute value at most two. Under these hypotheses [Small increments and sign changes of the Chebyshev error](PsiIncrements.md) gives the logarithmic density $d(h)$ of opposite signs of $\psi(x)-x$ at $x$ and $xe^h$ for each fixed $h>0$. As $h\downarrow0$,
+
+$$
+ d(h)\sim p(0)\sqrt{\frac{2}{\pi}h\log(1/h)},
+$$
+
+where $p$ is the limiting density of $(\psi(x)-x)/\sqrt x$ in logarithmic time and $p(0)>0$. Consequently the number of strict sign changes up to $T$ divided by $\log T$ tends to infinity.
+
+[Lean](PsiIncrements.lean) checks finite frequency collisions, a diagonal sum and an increment bound for natural heights. The [integer verifier](verify-increments.cjs) checks the numerical bounds for the resonance integral. The limiting arguments are [written proofs](PsiIncrements.md#7-crossings-near-zero).
+
 ## How many cubic fields have a power integral basis?
 
 Let $M_\pm(X)$ count cubic fields up to isomorphism with $0<\pm D_K<X$ and $\mathcal O_K=\mathbf Z[\theta]$ for some $\theta$. Assuming [ordinary abc](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/ABC/Main.lean#L46-L48), [Monogenic cubic fields ordered by discriminant](MonogenicCubics.md) gives the cubic case of [Bhargava, Shankar and Wang I, Remark 5.6, (42)](https://arxiv.org/pdf/1611.09806v3#page=26). For each sign and every $\varepsilon>0$,
@@ -367,6 +391,8 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 
 | Source | What Lean proves |
 |---|---|
+| [PsiChanges.lean](PsiChanges.lean) | Resonance packing under the finite relation hypothesis, error budgets and strict grid alternations given the moment and quadrature bounds |
+| [PsiIncrements.lean](PsiIncrements.lean) | Frequency collisions and a diagonal sum under restricted independence, plus an increment bound for positive natural heights |
 | [MonogenicCubics.lean](MonogenicCubics.lean) | The signed equation for a power basis, its integral solutions and [finite counts for small denominators](MonogenicCubics.md#lean-companion) with the stated decomposition data |
 | [RadicalLimits.lean](RadicalLimits.lean) | [Finite steps in §§1–4](RadicalLimits.md#lean-companion) including interpolation from rank hypotheses, primitive grid and image counts, congruences and inequalities from supplied logarithmic bounds |
 | [ChebotarevLeads.lean](ChebotarevLeads.lean) | Finite phase returns and sign-measure witnesses from the stated periodic and local bounds. It does not prove Artin hypotheses, explicit-formula estimates or prime-counting conclusions |
@@ -388,7 +414,9 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 | [ClassTower.lean](ClassTower.lean) | Finite quotient argument, discriminant lifts, dimension and packing bounds, twist obstruction, coefficient congruences and power traces |
 | [DelayedMismatch.lean](DelayedMismatch.lean) | Square-class arithmetic, spacing and collision bounds, progressions and an explicit primorial bound |
 
-The remaining three modules have scope descriptions in the linked proofs above. The 23 default libraries build with Lean alone and contain 1,398 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
+The two Chebyshev papers give written proofs of the analytic limits. Their Lean modules cover the finite steps listed here.
+
+The remaining three modules have scope descriptions in the linked proofs above. The 25 default libraries build with Lean alone and contain 1,440 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
 
 For background, see [Walji on matching densities](https://doi.org/10.1090/proc/12996) and [Martin and Walji on distinguishing characters](https://doi.org/10.4064/aa170120-1-5). We make no claim of priority.
 
@@ -401,5 +429,9 @@ Run `node verify-cubics.cjs` with Node.js 22 to reproduce the [finite checks](ve
 From this directory with Node.js 22, run `node verify-walji.cjs`. The [script](verify-walji.cjs) uses only Node’s built-in assertion module. It checks group counts, the two monomial actions and their induced columns, $30$ disagreements among $108$ elements, the Hessian trace counts and the degree-eleven polynomial reductions. It also checks the class sizes and possible remaining degrees for $\mathrm{PSL}_2(\mathbb F_7)$. These are finite calculations. They do not establish the prime densities.
 
 Run `node verify-tower.mjs` to reproduce the [explicit field](ClassTower.md#a-reproducible-instance). The [script](verify-tower.mjs) certifies the 256 auxiliary primes and checks all 321 specified discriminant valuations with exact integers. This calculation may take several minutes.
+
+For [the finite sign bound](PsiChanges.md), run `node PsiCertificate/verify.cjs` and `node PsiCertificate/test.cjs` with Node.js 22. The [certificate](PsiCertificate/README.md) checks zero brackets, Bessel bounds and quadrature. The [tests](PsiCertificate/test.cjs) cover rounding and other finite checks. The integer exclusion (B) remains an external input.
+
+For [small increments](PsiIncrements.md), run `node verify-increments.cjs` with Node.js 22. The [verifier](verify-increments.cjs) bounds the resonance integral using integer arithmetic. The proof requires RH and the infinite condition (D). Neither follows from the finite certificate.
 
 See [Related work and search scope](RELATED.md) for references and limitations.

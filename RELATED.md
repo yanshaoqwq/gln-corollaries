@@ -136,6 +136,18 @@ In [arXiv 1104.2635v2, Theorems 1–2](https://arxiv.org/pdf/1104.2635v2#page=2)
 
 Under [Amri, arXiv 2610.36464v2, Conjecture 3.4](https://arxiv.org/abs/2610.36464v2), his Proposition 3.1 combined with Lee's summation already yields the sharp-weight power range. [FrobeniusHeat](FrobeniusHeat.md) tracks degree, ramification and heat together, proves a conditional range without a critical-line hypothesis and gives a separate sampling obstruction. The two ranges leave the transition unresolved.
 
+## Sign changes of the Chebyshev error
+
+[Grześkowiak, Kaczorowski, Pańkowski and Radziejewski, Theorem 1](https://arxiv.org/pdf/2408.10399v2) give the unconditional lower bound $\gamma_1/\pi+1/60$ in our indexing. [Kaczorowski, Theorem 2](https://doi.org/10.4064/aa-45-1-65-74) gives $\gamma^*/\pi$ for the same lower limit, as stated in [Morrill, Platt and Trudgian, (2)](https://arxiv.org/pdf/1910.14203v3#page=2). Here $\gamma^*$ is the least positive ordinate of a zero attaining the supremum of the real parts of the nontrivial zeros, or $+\infty$ if the supremum is unattained.
+
+[The finite argument](PsiChanges.md) takes [Best and Trudgian, Appendix A, Table 2](https://arxiv.org/pdf/1209.3843v3#page=13) in the integer sense of [their (1.1)](https://arxiv.org/pdf/1209.3843v3#page=1). It uses only the exclusion of nonzero relations on the first $100$ positive ordinates with each integer coefficient of absolute value at most $80$. It allows arbitrary relations involving later ordinates. The argument does not settle [Problem 1(c)](https://arxiv.org/pdf/2407.03530v1#page=7).
+
+## Small increments of the Chebyshev error
+
+[Martin’s entry 17, Problem 1(c)](https://arxiv.org/pdf/2407.03530v1#page=7) asks for an infinite lower limit of $W_\psi(T)/\log T$, allowing RH. [Grześkowiak, Kaczorowski, Pańkowski and Radziejewski, Theorem 1](https://arxiv.org/pdf/2408.10399v2#page=1) give the unconditional lower bound $\gamma_1/\pi+1/60$ with $\gamma_1$ the first positive ordinate. The [two-point asymptotic](PsiIncrements.md#1-the-question-and-the-two-conditional-results) requires **both RH and the infinite condition (D)**. The [finite computation of Best and Trudgian](https://arxiv.org/pdf/1209.3843v3#page=12) concerns initial segments and supplies neither premise. The finite target in Problem 1(b) is separate.
+
+Problem 2 asks for methods beyond repeated averaging. Here a conditional normal limit near zero gives a crossing probability for the original error. Counting opposite signs on grids of different offsets relates this probability to the strict sign count.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
