@@ -1,6 +1,6 @@
 name = "subset-pairs"
 version = "0.1.0"
-defaultTargets = ["SubsetPairs", "TensorMatching", "PointStabilizer", "Icosahedral", "TraceGap", "ClassTower", "DelayedMismatch", "JointSatoTate", "JointBudget", "QuinticSpectrum", "QuinticRay", "PrimeErasure", "TwistExtremes", "TwistPools", "TwistMeasures", "ZetaSeparation", "SinhaBias", "WaljiDensity", "DistinctDiscriminants", "MonogenicCubics", "RadicalLimits", "ChebotarevLeads", "FrobeniusHeat", "PsiChanges", "PsiIncrements"]
+defaultTargets = ["SubsetPairs","TensorMatching","PointStabilizer","Icosahedral","TraceGap","ClassTower","DelayedMismatch","JointSatoTate","JointBudget","QuinticSpectrum","QuinticRay","PrimeErasure","TwistExtremes","TwistPools","TwistMeasures","ZetaSeparation","SinhaBias","WaljiDensity","DistinctDiscriminants","MonogenicCubics","RadicalLimits","ChebotarevLeads","FrobeniusHeat","PsiChanges","PsiIncrements","RadicalCounts"]
 [[lean_lib]]
 name = "SubsetPairs"
 
@@ -75,3 +75,6 @@ name = "PsiChanges"
 
 [[lean_lib]]
 name = "PsiIncrements"
+
+[[lean_lib]]
+name = "RadicalCounts"

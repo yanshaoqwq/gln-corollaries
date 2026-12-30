@@ -40,6 +40,17 @@ $$
 
 Under the same hypothesis, the error term also bounds the total number of generator classes in fields with at least two classes. We identify generators up to sign and integral translation before taking any field automorphisms into account. [Theorem 2](MonogenicCubics.md#results) gives unconditional estimates with a cutoff on the centered conjugates. [Lean](MonogenicCubics.lean) checks the signed equation and finite counts for small denominators in [Section 7](MonogenicCubics.md#7-how-often-do-two-generators-occur). The [finite tests](verify-cubics.cjs#L54-L89) include congruences in the maximality sieve.
 
+## How often can three radicals have prescribed sizes?
+
+Let $a,b$ be coprime positive integers with $a+b=c$, and let $\operatorname{rad} n$ be the product of the distinct prime divisors of $n$. Fix a nonempty open interval $I\subseteq(0,1)$. For every fixed $6/17\le r\le1$ and every sufficiently large real $X$, at least a constant times $X^{3r-1}$ ordered triples satisfy
+
+$$
+ X<c<2X,\qquad a/c\in I,\qquad
+ \operatorname{rad} a\asymp\operatorname{rad} b\asymp\operatorname{rad} c\asymp X^r .
+$$
+
+The constants may depend on $r,I$. [Prescribing the three radicals of a primitive sum](RadicalCounts.md) also treats unequal exponents. The bounds are unconditional. [Lean](RadicalCounts.lean) checks the construction of two independent signed solutions and [finite estimates for a supplied list of primitive pairs](RadicalCounts.md#9-lean-companion). The paper proves the asymptotic lower bounds.
+
 ## Which triples of radicals occur in a primitive sum?
 
 Let $r(n)$ be the product of the distinct prime divisors of $n$. For coprime positive integers $a,b$ with $a+b=c$, [Simultaneous radical limits at primitive integral points](RadicalLimits.md) answers the [Martin–Simpson question](https://personal.math.ubc.ca/~gerg/index.shtml?abstract=TDSLPRAC) under the [ordinary $abc$ hypothesis](RadicalLimits.md#the-arithmetic-hypothesis). As $c\to\infty$, the limit set of
@@ -393,6 +404,7 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 |---|---|
 | [PsiChanges.lean](PsiChanges.lean) | Resonance packing under the finite relation hypothesis, error budgets and strict grid alternations given the moment and quadrature bounds |
 | [PsiIncrements.lean](PsiIncrements.lean) | Frequency collisions and a diagonal sum under restricted independence, plus an increment bound for positive natural heights |
+| [RadicalCounts.lean](RadicalCounts.lean) | Finite signed-solution, primitive-pair, local-radical and supplied-list estimates for the stated radical-count construction. It does not formalize the asymptotic analytic proof or guarantee an input list |
 | [MonogenicCubics.lean](MonogenicCubics.lean) | The signed equation for a power basis, its integral solutions and [finite counts for small denominators](MonogenicCubics.md#lean-companion) with the stated decomposition data |
 | [RadicalLimits.lean](RadicalLimits.lean) | [Finite steps in §§1–4](RadicalLimits.md#lean-companion) including interpolation from rank hypotheses, primitive grid and image counts, congruences and inequalities from supplied logarithmic bounds |
 | [ChebotarevLeads.lean](ChebotarevLeads.lean) | Finite phase returns and sign-measure witnesses from the stated periodic and local bounds. It does not prove Artin hypotheses, explicit-formula estimates or prime-counting conclusions |
@@ -416,7 +428,7 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 
 The two Chebyshev papers give written proofs of the analytic limits. Their Lean modules cover the finite steps listed here.
 
-The remaining three modules have scope descriptions in the linked proofs above. The 25 default libraries build with Lean alone and contain 1,440 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
+The remaining three modules have scope descriptions in the linked proofs above. The 26 default libraries build with Lean alone and contain 1,466 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
 
 For background, see [Walji on matching densities](https://doi.org/10.1090/proc/12996) and [Martin and Walji on distinguishing characters](https://doi.org/10.4064/aa170120-1-5). We make no claim of priority.
 

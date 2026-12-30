@@ -148,6 +148,12 @@ Under [Amri, arXiv 2610.36464v2, Conjecture 3.4](https://arxiv.org/abs/2610.3646
 
 Problem 2 asks for methods beyond repeated averaging. Here a conditional normal limit near zero gives a crossing probability for the original error. Counting opposite signs on grids of different offsets relates this probability to the strict sign count.
 
+## Prescribed radical sizes in primitive sums
+
+For $0<x_i\le1$ and $s=\sum_i x_i>1$, [Kane, arXiv:1104.2635v2, 15 September 2014, Theorems 1 and 2](https://arxiv.org/pdf/1104.2635v2#page=2) gives a lower bound $\gg_x N^{s-1}/(\log N)^2$ for primitive signed triples of sum zero with $|A_i|\le N$ and $\operatorname{rad} A_i\le |A_i|^{x_i}$. [Section 5 of RadicalCounts](RadicalCounts.md#proof-of-theorem-1-and-the-strict-cutoffs) gives $\gg_{x,I} N^{s-1}$ with both inequalities strict, $(A_1,A_2,A_3)=(a,b,-c)$, $a,b>0$ and $a/c$ in a prescribed nonempty open interval $I\subseteq(0,1)$.
+
+[RadicalCounts](RadicalCounts.md) also gives $\gg_{x,I} X^{s-1}$ primitive positive sums with $X<c<2X$, $a/c$ in a fixed nonempty open interval $I\subseteq(0,1)$ and all three radicals within constant factors of $X^{x_i}$. This holds for $x\in[0,1]^3$ with $s>1$ and $2(s-1)\ge\max_i x_i$ and in [additional ranges](RadicalCounts.md#theorem-2-further-ranges), including the [diagonal from $6/17$](RadicalCounts.md#corollary-equal-radical-sizes). The [Martin–Simpson abstract](https://personal.math.ubc.ca/~gerg/index.shtml?abstract=TDSLPRAC) gives no defining inequalities for its announced open set. [RadicalLimits](RadicalLimits.md#theorem-1-quantitative-attainment) treats the full limit region under ordinary $abc$.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
