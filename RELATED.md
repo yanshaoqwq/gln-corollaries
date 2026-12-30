@@ -110,6 +110,20 @@ Bhargava, Shankar and Wang count monogenic degree $n$ fields with normal closure
 
 For fixed $n\ge5$, signature and prime exclusions, [Distinct quadratic discriminants](DistinctDiscriminants.md#1-the-counting-question) bounds repetitions within one polynomial family. The resulting exponent for distinct signed values is $1/(n-1)+1/n-\varepsilon$, exceeding $2/n$ for $0<\varepsilon<1/(n(n-1))$. Each value determines a different quadratic base. Taking zero or one nonreal pair gives the everywhere unramified result for real or imaginary bases, respectively.
 
+## Monogenic cubic fields
+
+Bhargava, Shankar and Wang [I, 1611.09806v3, Theorem 1.2](https://arxiv.org/pdf/1611.09806v3#page=2) give the maximality density in weighted height. Their [Remark 5.6, (42)](https://arxiv.org/pdf/1611.09806v3#page=26) predicts the count of fields by discriminant. Bhargava, Hanke and Shankar [2010.15744v1, Definition 2.5 and Theorem 2.7](https://arxiv.org/pdf/2010.15744v1#page=8) retain a chosen element up to translation and isomorphism. Ploumidis [2609.33027v1, Theorem 41 and Remark 42](https://arxiv.org/pdf/2609.33027v1#page=33) discusses the bounded number of integral solutions of $F(u,v)=1$ for a fixed irreducible integral binary cubic $F$.
+
+[Monogenic cubic fields](MonogenicCubics.md) uses the integer point estimate of Chan and Koymans [2611.31390v1, 23 November 2026, Theorem 1.2](https://arxiv.org/pdf/2611.31390v1#page=3). The [sieve](MonogenicCubics.md#6-summing-the-sieve) counts normalized irreducible polynomials generating maximal orders and [Section 7](MonogenicCubics.md#7-how-often-do-two-generators-occur) bounds exceptions to uniqueness before quotienting by field automorphisms. Ordinary abc enters only to [remove the cutoff](MonogenicCubics.md#8-removing-the-cutoff). Different fields sharing a discriminant count separately.
+
+## Simultaneous radical limits
+
+[Martin and Simpson](https://personal.math.ubc.ca/~gerg/index.shtml?abstract=TDSLPRAC) propose the full heptahedron and report an unconditional open set obtained by the circle method. Their author-hosted abstract describes a manuscript in preparation. The [conditional result for positive primitive sums](RadicalLimits.md) gives two-sided approximation throughout the closed region. Its lower bound for binary forms uses the classical [Belyi construction](https://doi.org/10.1070/IM1980v014n02ABEH001096). A separate rational map prescribes multiplicities in the fibers over the roots of the forms.
+
+In [arXiv 1104.2635v2, Theorems 1–2](https://arxiv.org/pdf/1104.2635v2#page=2), Kane treats relatively prime triples of nonzero signed integers of sum zero with $\max_i|A_i|\le N$ and $r(A_i)\le |A_i|^{\beta_i}$ for $0<\beta_i\le1$. For fixed exponents with $s=\sum_i\beta_i$, his unconditional bounds are $\gg N^{s-1}/(\log N)^2$ for $s>1$ and $\ll_\varepsilon N^{s-1+\varepsilon}+N^{1+\varepsilon}$ throughout the range for every $\varepsilon>0$. These upper cutoffs use the individual heights in the definition on pp. 1–2. [Theorem 1 here](RadicalLimits.md#theorem-1-quantitative-attainment) takes $(a,b,-c)$ with $a,b>0$ and approximates each normalized logarithm on the common scale $\log c$, with restrictions on $c$, $a/c$ and the residue class.
+
+[Luca and Pollack](https://www.pollack-math.net/research.html#paper37) study the maximal order of the prime factor count with multiplicity for one polynomial value. The [three-entry count](RadicalLimits.md#5-the-sharp-simultaneous-order-of-three-multiplicities) gives a growth exponent for large total multiplicity in every entry and a main term with a power saving for large powers dividing every entry.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.

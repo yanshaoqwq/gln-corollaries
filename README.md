@@ -1,6 +1,34 @@
-# Frobenius traces, automorphic spectra and values of $L$-functions
+# Cubic fields, radicals, Frobenius traces, automorphic spectra and values of $L$-functions
 
 Each paper states its arithmetic hypotheses. Where a paper invokes [constantterm/gln at revision 9924a35](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean), the cited statements are assumptions. See [what Lean proves](#reproduce-the-lean-proofs) for the scope of the accompanying modules.
+
+The [cubic field count without a cutoff](MonogenicCubics.md#results) and the [radical limits](RadicalLimits.md#the-arithmetic-hypothesis) assume [ordinary $abc$](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/ABC/Main.lean#L46-L48). The computable thresholds in the second paper use [additional effective statements](RadicalLimits.md#the-arithmetic-hypothesis). We take the cited statements of `openai/math` as hypotheses.
+
+## How many cubic fields have a power integral basis?
+
+Let $M_\pm(X)$ count cubic fields up to isomorphism with $0<\pm D_K<X$ and $\mathcal O_K=\mathbf Z[\theta]$ for some $\theta$. Assuming [ordinary abc](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/ABC/Main.lean#L46-L48), [Monogenic cubic fields ordered by discriminant](MonogenicCubics.md) gives the cubic case of [Bhargava, Shankar and Wang I, Remark 5.6, (42)](https://arxiv.org/pdf/1611.09806v3#page=26). For each sign and every $\varepsilon>0$,
+
+$$
+ M_\pm(X)=\frac{3C_\pm}{2\zeta(2)}X^{5/6}+O_\varepsilon(X^{2/3+\varepsilon}),
+ \qquad C_+=\frac{2^{1/3}\mathrm B(1/6,1/2)}{15\sqrt3},
+ \qquad C_-=\sqrt3\,C_+ .
+$$
+
+Under the same hypothesis, the error term also bounds the total number of generator classes in fields with at least two classes. We identify generators up to sign and integral translation before taking any field automorphisms into account. [Theorem 2](MonogenicCubics.md#results) gives unconditional estimates with a cutoff on the centered conjugates. [Lean](MonogenicCubics.lean) checks the signed equation and finite counts for small denominators in [Section 7](MonogenicCubics.md#7-how-often-do-two-generators-occur). The [finite tests](verify-cubics.cjs#L54-L89) include congruences in the maximality sieve.
+
+## Which triples of radicals occur in a primitive sum?
+
+Let $r(n)$ be the product of the distinct prime divisors of $n$. For coprime positive integers $a,b$ with $a+b=c$, [Simultaneous radical limits at primitive integral points](RadicalLimits.md) answers the [Martin–Simpson question](https://personal.math.ubc.ca/~gerg/index.shtml?abstract=TDSLPRAC) under the [ordinary $abc$ hypothesis](RadicalLimits.md#the-arithmetic-hypothesis). As $c\to\infty$, the limit set of
+
+$$
+ \frac{(\log r(a),\log r(b),\log r(c))}{\log c}
+$$
+
+is the part of the unit cube where the coordinates sum to at least one. The same set occurs with any prescribed limit of $a/c$ in $[0,1]$ and any fixed class $(a_*,b_*)$ modulo $M\ge1$ with $\gcd(a_*,b_*,M)=1$. The paper gives a lower bound for the number of realizations in short intervals and proves a [theorem for binary forms](RadicalLimits.md#theorem-2-a-uniform-estimate-for-binary-forms).
+
+Under the same hypothesis, the minimum of the three prime factor counts with multiplicity has limsup $2/\log30$ after division by $\log c$. The same limsup holds for the largest $k$ such that each entry is divisible by a $k$th power with base at least two, allowing a different base for each entry. The [counting theorem](RadicalLimits.md#theorem-6-the-extremum-and-the-counts) imposes no extra residue class. The effective $abc$ inputs give computable thresholds for rational data.
+
+[Lean](RadicalLimits.lean) checks finite interpolation, congruence, counting and inequality steps under the [stated hypotheses](RadicalLimits.md#lean-companion). The construction of the maps, the arithmetic estimates and the asymptotics are written proofs.
 
 ## How large is the lead in the greatest prime factor race?
 
@@ -315,6 +343,8 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 
 | Source | What Lean proves |
 |---|---|
+| [MonogenicCubics.lean](MonogenicCubics.lean) | The signed equation for a power basis, its integral solutions and [finite counts for small denominators](MonogenicCubics.md#lean-companion) with the stated decomposition data |
+| [RadicalLimits.lean](RadicalLimits.lean) | [Finite steps in §§1–4](RadicalLimits.md#lean-companion) including interpolation from rank hypotheses, primitive grid and image counts, congruences and inequalities from supplied logarithmic bounds |
 | [SinhaBias.lean](SinhaBias.lean) | Smooth cofactors, prime powers, strict jumps and a finite Fourier identity given a root of the required order |
 | [WaljiDensity.lean](WaljiDensity.lean) | Induction from a nonnormal subgroup, the cyclic obstruction after pullback and the count $30/108$ under the stated scalar assumptions |
 | [DistinctDiscriminants.lean](DistinctDiscriminants.lean) | Divisibility from the missing linear term, counting distinct signed values given factor and injectivity data, and sieve deletions given local bounds |
@@ -332,13 +362,15 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 | [ClassTower.lean](ClassTower.lean) | Finite quotient argument, discriminant lifts, dimension and packing bounds, twist obstruction, coefficient congruences and power traces |
 | [DelayedMismatch.lean](DelayedMismatch.lean) | Square-class arithmetic, spacing and collision bounds, progressions and an explicit primorial bound |
 
-The remaining three modules have scope descriptions in the linked proofs above. The 19 default libraries build with Lean alone and contain 1,290 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
+The remaining three modules have scope descriptions in the linked proofs above. The 21 default libraries build with Lean alone and contain 1,353 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
 
 For background, see [Walji on matching densities](https://doi.org/10.1090/proc/12996) and [Martin and Walji on distinguishing characters](https://doi.org/10.4064/aa170120-1-5). We make no claim of priority.
 
 ## Independent checks and references
 
 Run `node verify.mjs` with Node.js 22 or newer. The [verification script](verify.mjs) enumerates actual permutations, obtains Euler polynomials by Newton's identities and checks them against the orbits on subsets. It also compares all six pairs of words on the 81 ordered conjugacy-class pairs of $A_7^2$ and checks the reductions of the two defining polynomials at 2 and 3.
+
+Run `node verify-cubics.cjs` with Node.js 22 to reproduce the [finite checks](verify-cubics.cjs) for [monogenic cubic fields](MonogenicCubics.md#lean-companion). They cover changes of generator, local tests at the six primes through 13 and examples of the phase reduction. The estimates for the tails of the sums are written arguments.
 
 From this directory with Node.js 22, run `node verify-walji.cjs`. The [script](verify-walji.cjs) uses only Node’s built-in assertion module. It checks group counts, the two monomial actions and their induced columns, $30$ disagreements among $108$ elements, the Hessian trace counts and the degree-eleven polynomial reductions. It also checks the class sizes and possible remaining degrees for $\mathrm{PSL}_2(\mathbb F_7)$. These are finite calculations. They do not establish the prime densities.
 
