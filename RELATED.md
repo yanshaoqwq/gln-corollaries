@@ -223,6 +223,10 @@ analytic inputs listed in the paper. The exact limsup at two remains outside
 this result. The comparison uses the linked versions and does not establish
 priority.
 
+## Maximizing the generalized Sun profile
+
+[Chen, Theorem 5.3](https://doi.org/10.5281/zenodo.23575496) gives a complete arithmetic expansion of the limsup for large $a$. The statement explicitly distinguishes the expansion from attainment of the exact supremum at a fixed phase. [The maximizing phase](PhasePeak.md) gives the exact absolutely convergent series for every real $a\ge7$. Its proof controls the variation close to phase zero by counting multiples of powers of three in short intervals. The result leaves open smaller parameters including the critical case $a=2$.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.

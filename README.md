@@ -64,6 +64,18 @@ with Node.js 22 and a 64-bit GNU C++17 compiler supporting `__int128`.
 The [Lean proofs](SunPoint.lean) cover the components listed in
 [§9](SunPoint.md#9-scope-of-the-lean-verification).
 
+## Where does the limiting Sun profile attain its maximum?
+
+For real $a\ge7$ and $W_a(x)=\sum_{m\le x}(-a)^{\Omega(m)}$, [the limiting profile](PhasePeak.md) has a unique maximizing phase at the powers of two. In fact
+
+$$
+ \limsup_{x\to\infty}\frac{|W_a(x)|}{x^{\log_2 a}}
+ =\frac{1}{1+1/a}\sum_{m\ {\rm odd}}
+       (-1/a)^{\lceil\log_2m\rceil-\Omega(m)} .
+$$
+
+The sum converges absolutely. A dyadic estimate for every interval of phases starting at zero gives a strict gap away from zero. Run `node PhasePeakChecks.cjs` for the integer inequalities. The [Lean module](PhasePeak.lean) covers selected finite steps.
+
 ## How many cubic fields have a power integral basis?
 
 Let $M_\pm(X)$ count cubic fields up to isomorphism with $0<\pm D_K<X$ and $\mathcal O_K=\mathbf Z[\theta]$ for some $\theta$. Assuming [ordinary abc](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/ABC/Main.lean#L46-L48), [Monogenic cubic fields ordered by discriminant](MonogenicCubics.md) gives the cubic case of [Bhargava, Shankar and Wang I, Remark 5.6, (42)](https://arxiv.org/pdf/1611.09806v3#page=26). For each sign and every $\varepsilon>0$,
@@ -486,6 +498,7 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 | [PsiIncrements.lean](PsiIncrements.lean) | Frequency collisions and a diagonal sum under restricted independence, plus an increment bound for positive natural heights |
 | [SimpleZeroMoments.lean](SimpleZeroMoments.lean) | Finite diagonal identities, the contradiction from signed variation inequalities, probability estimates and the transfer of supplied analytic and sampling bounds to moment inequalities, plus finite shell and product bounds |
 | [SunPoint.lean](SunPoint.lean) | Finite arithmetic comparison for the generalized Sun sum, terminal weights, recurrence errors, alternating sums, polynomial tests and the algebra of the sharp constants |
+| [PhasePeak.lean](PhasePeak.lean) | Dyadic jump estimates, counts of multiples, comparisons of powers and ordered-ring implications for the maximizing phase |
 | [CubicPrimes.lean](CubicPrimes.lean) | Height and packing inequalities, trace equations, pair and triple bounds from stated inputs, the class bounds and exact prime sets in the examples |
 | [RadicalCounts.lean](RadicalCounts.lean) | Finite signed-solution, primitive-pair, local-radical and supplied-list estimates for the stated radical-count construction. It does not formalize the asymptotic analytic proof or guarantee an input list |
 | [MonogenicCubics.lean](MonogenicCubics.lean) | The signed equation for a power basis, its integral solutions and [finite counts for small denominators](MonogenicCubics.md#lean-companion) with the stated decomposition data |
@@ -514,7 +527,7 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 
 The two Chebyshev papers give written proofs of the analytic limits. Their Lean modules cover the finite steps listed here.
 
-The remaining three modules have scope descriptions in the linked proofs above. The 32 default libraries build with Lean alone and contain 2,450 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
+The remaining three modules have scope descriptions in the linked proofs above. The 33 default libraries build with Lean alone and contain 2,460 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
 
 For background, see [Walji on matching densities](https://doi.org/10.1090/proc/12996) and [Martin and Walji on distinguishing characters](https://doi.org/10.4064/aa170120-1-5). We make no claim of priority.
 
