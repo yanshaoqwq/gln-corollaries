@@ -297,6 +297,12 @@ $$
 
 The [report](K3SparsePicard/REPORT.md) explains the power and the gap to the predicted $B^{-1/2}$ asymptotic. The paper gives local counts for prescribed Frobenius angles, a determinant formula through collisions and a bound for interval discrepancy. The [Lean file](K3SparsePicard/SparseWeyl.lean) checks selected finite inequalities. See [verification](K3SparsePicard/VERIFICATION.md) for the separate Mathlib setup and numerical checks.
 
+## When do products of Frobenius eigenvalues first come close to one?
+
+For the two quartics above, let $t_1,\ldots,t_{10}$ be the ten angles in turns after determinant normalization. Scan every $H$ from 1 to $V=B^b$ and record each primitive integer pair $(m,n)$ up to sign as soon as $0<|m|_\infty\le H$ and $H^{10}|m\cdot t-n|\le \tau/\log V$. Under (H), for a uniform good prime in $(B,2B]$ and $0<b<1/2310$, the count approaches a Poisson law of mean $10240\tau/\zeta(11)$. Including multiples produces clusters of size $K$ with tail $\Pr(K\ge k)=k^{-11}$ in the limiting model.
+
+[Poisson approximation for near relations](RareRelations/PoissonRelations.md) gives a total variation error and treats irregular sampling and marked counts. See the [report](RareRelations/REPORT.md), [Lean file](RareRelations/RareRelations.lean) and [verification record](RareRelations/VERIFICATION.md).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |

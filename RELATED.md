@@ -231,6 +231,10 @@ priority.
 
 [Pham, Theorem 1.4(b), (1.6)](https://hexagonmath.org/pdf/2612.09323v2) gives an excess-jump bound which, as a proportion for the two quartics, is $O_X(B^{-1/211}(\log B)^{4/211})$. The [K3 paper](K3SparsePicard/SparsePicard.md) obtains $O_X(B^{-1/40}(\log(2B))^{1/20})$ under its hypothesis (H) by counting only the roots involving the assigned angles. The hypotheses differ. For interval discrepancy, [Amri, Theorem 4.1](https://arxiv.org/abs/2610.36464v2) already gives the dimension power for connected abelian varieties. See the [report](K3SparsePicard/REPORT.md) for scope and limitations.
 
+## Near relations among Frobenius angles
+
+[Dolgopyat and Fayad, Theorem B](https://arxiv.org/abs/1211.4323v3) prove a marked Poisson limit for small divisors with multiplicative coordinate weights. [Dolgopyat, Fayad and Liu](https://arxiv.org/abs/2103.08382v1) treat primitive approximations over a full height range in §9 and give abstract Poisson laws in §2.6. [Björklund and Gorodnik, Theorem 1.10](https://arxiv.org/abs/2201.05116v1) study separated heights. [Aggarwal and Ghosh, Theorems 1.4–1.5](https://arxiv.org/abs/2401.02747v3) treat joint geometric and arithmetic marks at fixed tolerance. The [near-relations paper](RareRelations/PoissonRelations.md) estimates total variation for labeled counts at arbitrary sampling heights, computes the effect of retaining multiples and gives a conditional transfer to K3 prime samples. See [§8](RareRelations/PoissonRelations.md#8-comparisons-and-references) for the comparison and [verification notes](RareRelations/VERIFICATION.md) for search limitations.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
