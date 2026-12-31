@@ -333,6 +333,12 @@ $$
 
 where $r=\tanh(\pi(1/2+T)/(4T(1-T)))$. This counts zeros with multiplicity in a genuinely shrinking interval and uses neither RH nor ERH. It gives a first positive ordinate at most $(\pi/4+o(1))/\log\log W$ and at least $\log^*W-O_T(1)$ distinct positive ordinates below every fixed $T$. The [verification record](StripZerosVerification.md) and [independent checks](StripZerosChecks.cjs) state the finite Lean and Node.js scope. The written proof uses standard completed-zeta properties and makes no priority claim.
 
+## Which number fields have the highest first zeros?
+
+Among fields of degree at least two, the three largest first positive ordinates occur at the quadratic fields of discriminants $-3,5,-4$, in that order. They are approximately $8.03973716$, $6.64845334$ and $6.02094890$. Every other such field has a zero with $1/2<\gamma<6$. The ranking is unchanged if real zeros count as height zero.
+
+[The three largest first zero heights](FirstHeights.md) gives an unconditional proof. A three-point comparison alone puts a zero in $(\sqrt8,10)$ in every degree $n\ge2$ and in $(\sqrt3,6)$ for $n\ge3$. For Dirichlet characters the paper gives a conductor-dependent count in the open band $1/2<|\gamma|<6$ and identifies the same three quadratic exceptions. See the [verification record](FirstHeightsVerification.md), [local Lean proofs](FirstHeights.lean) and [finite certificate](FirstHeightsChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |

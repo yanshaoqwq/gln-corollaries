@@ -249,6 +249,12 @@ The [follow-up](FirstPower/AllDimensions/Powers.md) bounds the first power for a
 
 [Unconditionally many positive Dedekind zeros approaching the real axis](StripZeros.md) gives a separate unconditional argument. For every number field and $0<T\le1/4$ it supplies an explicit lower bound in $(h,T)$, with $h$ of order $T\exp(-\pi/(4T))/\log(1/T)$. Choosing $T=A/\log\log W$ gives $W^{1-o(1)}$ zeros below $(A+o(1))/\log\log W$ for every $A>\pi/4$, and iterating the estimate gives logarithmically many distinct positive ordinates in each fixed interval. The proof uses positivity of the gamma and prime terms after removing low zeros, a disk-to-strip map, and a finite Taylor taper. It does not use ERH. The [verification record](StripZerosVerification.md) distinguishes the written analytic steps from the finite Lean and Node.js checks. This repository makes no claim that the result is first.
 
+## The highest first zeros in degrees at least two
+
+[Odlyzko's survey, p. 132](https://doi.org/10.5802/jtnb.22) reports the height-14 result. [Trudgian and Zuniga-Alterman, §7.2](https://arxiv.org/abs/2610.16010v2) discuss recovering the assertion for all degrees $n\ge2$. [The three largest first zero heights](FirstHeights.md) gives an elementary comparison after Hadamard factorization, with a lower bound on the number of positive ordinates strictly between $\sqrt8$ and $10$. A second comparison and finite certificates give an exact classification above height six.
+
+[Zhao, §6](https://arxiv.org/abs/2503.15832v2) asks for the least conductor cutoff for a prescribed height. At height six, [Bennett, Martin, O'Bryant and Rechnitzer](https://arxiv.org/abs/2005.02989) already reduce the absolute-height question to a small finite check. Our [comparison](FirstHeights.md#7-comparison-and-verification) explains the distinction. The conductor bound here counts zeros in $1/2<|\gamma|<6$, including for nonreal characters.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
