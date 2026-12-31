@@ -311,6 +311,8 @@ In every characteristic there is an ordinary absolutely simple abelian variety o
 
 The [follow-up](FirstPower/AllDimensions/Powers.md) proves $\log T_p(g)\le\tfrac12\sqrt g\log g+O(\sqrt g)$ in every dimension without a Galois hypothesis. For a fixed prime $s$ and $g=s^a$ it proves $\log T_p(g)=n\log n+O_s(n)$, with $n=2^{\lfloor a/2\rfloor}$ for $s=2$ and $n=s^{\lfloor(a-1)/2\rfloor}$ for odd $s$. In dimension $3125$ two examples have the same first power $5^{36}$ and angle rank. One attains its minimum exceptional codimension there, the other at $2\cdot5^{36}$. See the [summary](FirstPower/AllDimensions/REPORT.md) and [checks](FirstPower/AllDimensions/VERIFICATION.md).
 
+For the original variety in dimension $27$, [Five exceptional Tate polynomials](FirstPower/Dimension27/Dimension27.md) completes the case raised by Xie on the last possible first codimension. Exactly five polynomials occur, with angle ranks $25$, $21$ and $19$. Under a Galois Frobenius field, the two nonabelian groups of order $27$ remove two of the possibilities, as recorded in the theorem table. The exact enumerations, explicit witnesses and selected Lean lemmas are documented in the [verification record](FirstPower/Dimension27/VERIFICATION.md).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |
