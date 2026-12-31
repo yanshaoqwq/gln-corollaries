@@ -323,6 +323,16 @@ $$
 
 The same lower bound holds in **every** open interval of length $(3\pi+\varepsilon)/\log W$ on the nonnegative half-line. Counts include multiplicity. Disjoint intervals then give at least $(T/(3\pi)-o(1))\log W$ distinct positive ordinates below each fixed $T>0$. [Many low Dedekind zeros](LowDedekindZeros.md) treats [Odlyzko's Open Problem 6.2](https://doi.org/10.5802/jtnb.22) and gives an Artin variant for nonnegative characters. See the [verification record](LowDedekindZerosVerification.md) for the twelve local Lean lemmas and numerical comparisons.
 
+Without ERH, [Unconditionally many positive Dedekind zeros approaching the real axis](StripZeros.md) proves that, for $0<T\le1/4$,
+
+$$
+1+N_K((h,T))\ge\frac{W T^3}{65536\,4^m},\qquad
+h=\frac{T}{2m+2},\qquad
+m=\left\lceil\frac{30\log(1/T)}{1-r}\right\rceil,
+$$
+
+where $r=\tanh(\pi(1/2+T)/(4T(1-T)))$. This counts zeros with multiplicity in a genuinely shrinking interval and uses neither RH nor ERH. It gives a first positive ordinate at most $(\pi/4+o(1))/\log\log W$ and at least $\log^*W-O_T(1)$ distinct positive ordinates below every fixed $T$. The [verification record](StripZerosVerification.md) and [independent checks](StripZerosChecks.cjs) state the finite Lean and Node.js scope. The written proof uses standard completed-zeta properties and makes no priority claim.
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |
