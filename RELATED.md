@@ -255,6 +255,12 @@ The [follow-up](FirstPower/AllDimensions/Powers.md) bounds the first power for a
 
 [Zhao, §6](https://arxiv.org/abs/2503.15832v2) asks for the least conductor cutoff for a prescribed height. At height six, [Bennett, Martin, O'Bryant and Rechnitzer](https://arxiv.org/abs/2005.02989) already reduce the absolute-height question to a small finite check. Our [comparison](FirstHeights.md#7-comparison-and-verification) explains the distinction. The conductor bound here counts zeros in $1/2<|\gamma|<6$, including for nonreal characters.
 
+## Sharp Dirichlet conductor cutoffs
+
+[BMOR, p. 3](https://arxiv.org/pdf/2005.02989v1#page=3) report 241 as the largest conductor **in their data** without a zero of absolute height at most two. They give $1.2\cdot10^7$ as a sufficient cutoff. [O'Bryant's repository](https://github.com/truculentmath/DirichletCharacters) describes Rechnitzer's precise zeros through conductor 934. [Zhao, §6](https://arxiv.org/pdf/2503.15832v2#page=22) asks for the least cutoff at a given height and gives about $4.1\cdot10^9$ at height one under GRH.
+
+[Sharp conductor cutoffs](DirichletCutoffs.md) uses a reflected rational function to reduce height two to conductors below 1540 and proves the classification with new finite checks. This gives the entire cutoff function from height two onwards. A second test, together with [Platt's Theorems 7.1 and 7.2](https://arxiv.org/pdf/1305.3087v1#page=14), gives the same cutoffs for nonreal zeros. A third gives $3.28\cdot10^9$ at height one unconditionally. The optimal cutoff at height one remains open.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.

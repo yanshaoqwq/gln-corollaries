@@ -339,6 +339,12 @@ Among fields of degree at least two, the three largest first positive ordinates 
 
 [The three largest first zero heights](FirstHeights.md) gives an unconditional proof. A three-point comparison alone puts a zero in $(\sqrt8,10)$ in every degree $n\ge2$ and in $(\sqrt3,6)$ for $n\ge3$. For Dirichlet characters the paper gives a conductor-dependent count in the open band $1/2<|\gamma|<6$ and identifies the same three quadratic exceptions. See the [verification record](FirstHeightsVerification.md), [local Lean proofs](FirstHeights.lean) and [finite certificate](FirstHeightsChecks.py).
 
+## When must a Dirichlet zero have absolute height at most two?
+
+The sharp conductor cutoff is **242**. Exactly 247 primitive characters of conductor greater than one have no nontrivial zero of absolute height at most two. The last exception is the quadratic character of conductor 241, whose first height is between $2.1738321015$ and $2.1738321016$.
+
+[Sharp conductor cutoffs](DirichletCutoffs.md) determines the least cutoff at every real height $t\ge2$, including when a nonreal zero is required. At height one the paper gives the unconditional sufficient cutoffs $3.28\cdot10^9$ for even characters and $3.03\cdot10^8$ for odd characters, allowing real zeros. See the [verification record](DirichletCutoffsVerification.md), [Lean proofs](DirichletCutoffs.lean), [finite verifier](DirichletCutoffsChecks.py) and [exceptional characters up to conjugation](DirichletCutoffs.csv).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |
