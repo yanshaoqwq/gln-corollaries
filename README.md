@@ -303,6 +303,12 @@ For the two quartics above, let $t_1,\ldots,t_{10}$ be the ten angles in turns a
 
 [Poisson approximation for near relations](RareRelations/PoissonRelations.md) gives a total variation error and treats irregular sampling and marked counts. See the [report](RareRelations/REPORT.md), [Lean file](RareRelations/RareRelations.lean) and [verification record](RareRelations/VERIFICATION.md).
 
+## How many self-powers can pass the divisor test before it fails?
+
+In every characteristic there is an ordinary absolutely simple abelian variety of dimension 1024 over a finite field for which the first self-power with a geometric rational Tate class outside the divisor algebra is exactly $2^{58}$. For $g=2^a$ and $n=2^{\lfloor a/2\rfloor}$, the largest finite first power among ordinary absolutely simple $g$-folds with Galois Frobenius field has logarithm $n\log n+O(n)$, uniformly in the characteristic.
+
+[First exceptional powers](FirstPower/FirstPower.md) gives the construction, upper bounds and a complex CM analogue. The [report](FirstPower/REPORT.md) and [verification notes](FirstPower/VERIFICATION.md) describe the scope and checks.
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |
