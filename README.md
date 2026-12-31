@@ -28,6 +28,21 @@ where $p$ is the limiting density of $(\psi(x)-x)/\sqrt x$ in logarithmic time a
 
 [Lean](PsiIncrements.lean) checks finite frequency collisions, a diagonal sum and an increment bound for natural heights. The [integer verifier](verify-increments.cjs) checks the numerical bounds for the resonance integral. The limiting arguments are [written proofs](PsiIncrements.md#7-crossings-near-zero).
 
+## How much of a derivative moment can simple zeros on the critical line supply?
+
+Write $L=\log T$. For each fixed real $k$, [Real moments of the derivative of the Riemann zeta function](SimpleZeroMoments.md) gives the unconditional bound
+
+$$
+\sum_{\rho\in\mathcal S}|\zeta(2\rho)|^{2v}|\zeta'(\rho)|^{-2k}
+\gg_{k,v} T L^{(1-k)^2}
+$$
+
+for every fixed real $v$. The set $\mathcal S$ consists of simple zeros $\rho=1/2+i\gamma$ with $T<\gamma<2T$ satisfying (1). Each is at complex distance at least $d/L$ from every other zero, $D^{-1}\le|\zeta(2\rho)|\le D$, and $\log|\zeta'(\rho)|$ lies within $D\sqrt{\log L}$ of $(1-k)\log L$. The constants $0<d<1<D$ can depend on $k$.
+
+Taking $v=k>0$ gives the quotient moment with the [corrected exponent in Ng's Problem 2](https://arxiv.org/abs/2606.12376v2). At $k=1$ the bound has an unspecified positive coefficient. Theorem 2 gives two-sided order with the additional polynomial test (4). Both theorems have written proofs.
+
+We can also define the family by zero locations alone. Keep simplicity, the critical line and separation. For every $1\le R\le L^2$ require all subintervals within ordinate distance $R/L$ to have zero counts within $C(2+R)^\theta$ of the integrated density, and every zero there within horizontal distance $C(2+R)^\theta/L$ of the critical line. For any fixed $0<\theta<1$ and suitable $C,d$, [Theorem 9](SimpleZeroMoments.md#10-two-sided-order-under-tests-on-the-zeros-alone) gives two-sided order $T L^{(1-k)^2}$ for this family, with no derivative or numerator test. [Theorem 8](SimpleZeroMoments.md#9-local-zero-counts-around-the-selected-zeros) supplies the lower bound even with logarithmic errors. The [Lean file](SimpleZeroMoments.lean) verifies finite parts of the argument under the [specified hypotheses](SimpleZeroMoments.md#scope-of-the-lean-verification).
+
 ## How many cubic fields have a power integral basis?
 
 Let $M_\pm(X)$ count cubic fields up to isomorphism with $0<\pm D_K<X$ and $\mathcal O_K=\mathbf Z[\theta]$ for some $\theta$. Assuming [ordinary abc](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/ABC/Main.lean#L46-L48), [Monogenic cubic fields ordered by discriminant](MonogenicCubics.md) gives the cubic case of [Bhargava, Shankar and Wang I, Remark 5.6, (42)](https://arxiv.org/pdf/1611.09806v3#page=26). For each sign and every $\varepsilon>0$,
@@ -448,6 +463,7 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 |---|---|
 | [PsiChanges.lean](PsiChanges.lean) | Resonance packing under the finite relation hypothesis, error budgets and strict grid alternations given the moment and quadrature bounds |
 | [PsiIncrements.lean](PsiIncrements.lean) | Frequency collisions and a diagonal sum under restricted independence, plus an increment bound for positive natural heights |
+| [SimpleZeroMoments.lean](SimpleZeroMoments.lean) | Finite diagonal identities, the contradiction from signed variation inequalities, probability estimates and the transfer of supplied analytic and sampling bounds to moment inequalities, plus finite shell and product bounds |
 | [CubicPrimes.lean](CubicPrimes.lean) | Height and packing inequalities, trace equations, pair and triple bounds from stated inputs, the class bounds and exact prime sets in the examples |
 | [RadicalCounts.lean](RadicalCounts.lean) | Finite signed-solution, primitive-pair, local-radical and supplied-list estimates for the stated radical-count construction. It does not formalize the asymptotic analytic proof or guarantee an input list |
 | [MonogenicCubics.lean](MonogenicCubics.lean) | The signed equation for a power basis, its integral solutions and [finite counts for small denominators](MonogenicCubics.md#lean-companion) with the stated decomposition data |
@@ -476,7 +492,7 @@ The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/R
 
 The two Chebyshev papers give written proofs of the analytic limits. Their Lean modules cover the finite steps listed here.
 
-The remaining three modules have scope descriptions in the linked proofs above. The 30 default libraries build with Lean alone and contain 2,099 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
+The remaining three modules have scope descriptions in the linked proofs above. The 31 default libraries build with Lean alone and contain 2,287 public theorem and lemma declarations. The field constructions, Haar integrals, spectral geometry, prime estimates, analytic continuation and automorphic consequences are written arguments. In particular, the default build does not import the upstream correspondence. [PrimeSpectralBounds](MathlibProofs/PrimeSpectralBounds.lean) separately proves the quadratic inequality for a supplied candidate with the required entrywise estimates.
 
 For background, see [Walji on matching densities](https://doi.org/10.1090/proc/12996) and [Martin and Walji on distinguishing characters](https://doi.org/10.4064/aa170120-1-5). We make no claim of priority.
 
