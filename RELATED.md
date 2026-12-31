@@ -239,6 +239,8 @@ priority.
 
 [White, §4, p. 130](https://www.numdam.org/item/CM_1993__88_2_123_0.pdf) interprets sporadic Hodge classes on powers by bounded group-ring annihilators. [Zarhin, Theorem 1.8](https://arxiv.org/abs/2005.04478v6) establishes finite detection for Tate classes. [Xie, Theorem 1.1](https://doi.org/10.5281/zenodo.25686142) optimizes the first codimension on the original variety in odd prime-power dimension. [First exceptional powers](FirstPower/FirstPower.md) bounds the first self-power itself and realizes an asymptotically matching logarithmic estimate in the Galois family for dimensions that are powers of two. See [§7](FirstPower/FirstPower.md#7-scope-and-sources) and [verification](FirstPower/VERIFICATION.md).
 
+The [follow-up](FirstPower/AllDimensions/Powers.md) bounds the first power for arbitrary dimension using a determinant on a representation of the full group. It removes the restriction to Galois fields in the leading estimate and gives an odd-prime construction. [Saller](https://doi.org/10.5281/zenodo.23293296) studies generation of a defect lattice by Weil characters. [Li](https://doi.org/10.5281/zenodo.25220153) treats finite detection of the Tate conjecture for powers of K3 surfaces. The follow-up also distinguishes the first exceptional power from the earliest power attaining the minimum codimension. See [§7](FirstPower/AllDimensions/Powers.md#7-comparisons-and-sources) and the [verification notes](FirstPower/AllDimensions/VERIFICATION.md).
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.

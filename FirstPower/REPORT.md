@@ -20,6 +20,8 @@ Thus $\log T=n\log n+O(n)$ uniformly in the characteristic. The upper bound uses
 
 White already related the Hodge problem to small annihilators. Zarhin established finite detection on the Tate side. Xie studied first codimension on a single ordinary absolutely simple variety in odd prime-power dimension. See [§7](FirstPower.md#7-scope-and-sources) for the comparisons.
 
+The [follow-up](AllDimensions/REPORT.md) supplies the unrestricted leading term, extends the result to odd prime powers and separates the earliest exceptional power from the earliest power attaining the minimum codimension.
+
 ## Reproduction
 
 The [checks](VERIFICATION.md) separate the written argument, eight Lean lemmas and exact finite calculations. The code works with signs and integer matrices. The passage to finite fields uses a solvable realization theorem and Honda–Tate theory. No explicit defining equations of the resulting varieties are needed or computed.

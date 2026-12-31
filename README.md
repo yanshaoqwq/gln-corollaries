@@ -309,6 +309,8 @@ In every characteristic there is an ordinary absolutely simple abelian variety o
 
 [First exceptional powers](FirstPower/FirstPower.md) gives the construction, upper bounds and a complex CM analogue. The [report](FirstPower/REPORT.md) and [verification notes](FirstPower/VERIFICATION.md) describe the scope and checks.
 
+The [follow-up](FirstPower/AllDimensions/Powers.md) proves $\log T_p(g)\le\tfrac12\sqrt g\log g+O(\sqrt g)$ in every dimension without a Galois hypothesis. For a fixed prime $s$ and $g=s^a$ it proves $\log T_p(g)=n\log n+O_s(n)$, with $n=2^{\lfloor a/2\rfloor}$ for $s=2$ and $n=s^{\lfloor(a-1)/2\rfloor}$ for odd $s$. In dimension $3125$ two examples have the same first power $5^{36}$ and angle rank. One attains its minimum exceptional codimension there, the other at $2\cdot5^{36}$. See the [summary](FirstPower/AllDimensions/REPORT.md) and [checks](FirstPower/AllDimensions/VERIFICATION.md).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |
