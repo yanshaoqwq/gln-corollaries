@@ -267,6 +267,26 @@ The [follow-up](FirstPower/AllDimensions/Powers.md) bounds the first power for a
 
 [Separated zeros in short intervals](UniformGaps.md) gives $A$ under the latter growth condition with a different secondary term. For zeta in a fixed window the lower bound is $\gg_T\log\log |t|$ with explicit separation in the complex plane. The proof uses a contour integral with factors that suppress whole disks and preserve a sign near the central height. [The verification record](UniformGapsVerification.md) details the sources and limitations of the comparison.
 
+## Butterfly regions and the secondary term for gaps
+
+[Hayman's review of Hall–Hayman](https://api.zbmath.org/v1/document/1526500)
+reports a butterfly region for zeta with central half-width
+$(\log\log t)^{-\kappa}$ and wing slope $\tan(\pi\alpha/2)$ for
+$0<\kappa<\alpha/2$, including some varying parameters.
+[The butterfly paper](Butterfly.md) reaches each fixed
+$0<\kappa<\alpha<1$ and the scale with exponent $\alpha$ up to a
+constant factor. Its outer height bound uses the maximum of the two
+terms. It gives a lower bound with Euclidean separation and weights
+depending on horizontal position.
+
+For zeta, [Zhao, p. 1](https://arxiv.org/pdf/2511.13898v2#page=1)
+quotes the Hall–Hayman radius with denominator $w-\log\log w-32$,
+where $w=\log\log\log t$. The new strip bound gives
+$w-\log\log\log w-O(1)$ for that denominator and also treats general
+degree under the growth condition $X\to\infty$. See the
+[verification record](ButterflyVerification.md) for the limits of
+the comparison.
+
 ## Separated low Dedekind zeros
 
 For fields of growing degree with bounded root discriminant, the parameter $X$ above can remain bounded at height zero. [Separated low zeros of Dedekind zeta functions](SeparatedDedekind.md) instead uses $W=n+\log D$. At the shrinking scale of [the strip estimate](StripZeros.md), it gives $\gg_\delta\log\log W$ separated points and a lower bound for the multiplicity remaining after disk deletions. Different points may have equal ordinates. The argument replaces low poles by hyperbolic cotangents and chooses a positive average of Taylor truncations. The polynomial for one conjugate pair uses the classical degree in [Kepka and Korbelář, Theorem 2.2](https://arxiv.org/pdf/1210.6868v1#page=3).

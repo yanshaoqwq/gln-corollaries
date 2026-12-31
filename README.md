@@ -351,6 +351,22 @@ For the Riemann zeta function, every fixed window $0<|\gamma-t|<T$ contains $\gg
 
 [Separated zeros in short intervals](UniformGaps.md) proves the unconditional bound uniformly in the degree $m$ for the class of $L$-functions in §1. With $X=\log C(t)/m$ and $A=\pi(1+2\vartheta)/4$, the lower bound is $2^{-17}e^{-A/T}\log X$ whenever $0<T\le1/4$ and $e^{-A/T}\log X\ge2^{17}\log(1/T)$. A second inequality counts the multiplicity left after deleting prescribed disks and a central band. See the [verification record](UniformGapsVerification.md), [Lean proofs](UniformGaps.lean) and [finite checks](UniformGapsChecks.py).
 
+## How narrow can the centre of a butterfly region be?
+
+For fixed $0<\alpha<1$ and $X=\log C(t)/m$, the region
+$0<|\gamma-t|<\max(T,|\beta-1/2|\tan(\pi\alpha/2))$
+contains $\gg_\alpha T^{1/\alpha}\log X$ separated zeros as soon as
+$T\ge C_\alpha(\log X)^{-\alpha}$, $T\le1/4$, for sufficiently large $X$.
+Here one may fix the pairwise separation at $X^{-1/128}$.
+
+[Zeros in butterfly regions](Butterfly.md) gives a weighted version
+allowing disk deletions. For ordinary short intervals the same method
+gives a radius $A/(v-\log\log\log v-O(1))$ with $v=\log\log X$
+and $A=\pi(1+2\vartheta)/4$. The proof uses the negative contributions
+of exterior zeros to bound the error in a smoothed contour integral.
+See the [verification record](ButterflyVerification.md),
+[Lean proofs](Butterfly.lean) and [numerical checks](ButterflyChecks.py).
+
 ## How many low Dedekind zeros remain after removing clusters?
 
 Put $W=n+\log D$ for a number field of degree $n$ and absolute discriminant $D$. [Separated low zeros of Dedekind zeta functions](SeparatedDedekind.md) gives $\gg_\delta\log\log W$ complex zeros in $0<\gamma<(1+\delta)\pi/(4\log\log W)$, pairwise farther apart than $W^{-\varepsilon}$ for fixed $\delta,\varepsilon>0$ and all sufficiently large $W$. This is unconditional even for bounded root discriminant. The paper also counts multiplicity outside prescribed disks and a band around the real axis. See the [verification record](SeparatedDedekindVerification.md), [Lean proofs](SeparatedDedekind.lean) and [finite tests](SeparatedDedekindChecks.py).
