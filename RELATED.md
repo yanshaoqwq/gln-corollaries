@@ -227,6 +227,10 @@ priority.
 
 [Chen, Theorem 5.3](https://doi.org/10.5281/zenodo.23575496) gives a complete arithmetic expansion of the limsup for large $a$. The statement explicitly distinguishes the expansion from attainment of the exact supremum at a fixed phase. [The maximizing phase](PhasePeak.md) gives the exact absolutely convergent series for every real $a\ge7$. Its proof controls the variation close to phase zero by counting multiples of powers of three in short intervals. The result leaves open smaller parameters including the critical case $a=2$.
 
+## Sparse Picard-rank jumps and Frobenius angles
+
+[Pham, Theorem 1.4(b), (1.6)](https://hexagonmath.org/pdf/2612.09323v2) gives an excess-jump bound which, as a proportion for the two quartics, is $O_X(B^{-1/211}(\log B)^{4/211})$. The [K3 paper](K3SparsePicard/SparsePicard.md) obtains $O_X(B^{-1/40}(\log(2B))^{1/20})$ under its hypothesis (H) by counting only the roots involving the assigned angles. The hypotheses differ. For interval discrepancy, [Amri, Theorem 4.1](https://arxiv.org/abs/2610.36464v2) already gives the dimension power for connected abelian varieties. See the [report](K3SparsePicard/REPORT.md) for scope and limitations.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.

@@ -287,6 +287,16 @@ The proof counts all the allowed residue patterns, then bounds collisions of qua
 
 Both constructions give finite-image Galois representations unconditionally. Their cuspidal interpretations use the Artin hypothesis below. The papers specify which parts of each proof have been formalized.
 
+## How often do excess Picard ranks occur at K3 reductions?
+
+At good reductions of Costa and Tschinkel's two quartic K3 surfaces, the geometric Picard number increases from one to at least two. Under the analytic hypothesis (H) in [Prescribed Frobenius angles](K3SparsePicard/SparsePicard.md), the proportion of primes up to $B$ where it exceeds two satisfies
+
+$$
+\gamma(X,B)\ll_X B^{-1/40}(\log(2B))^{1/20}.
+$$
+
+The [report](K3SparsePicard/REPORT.md) explains the power and the gap to the predicted $B^{-1/2}$ asymptotic. The paper gives local counts for prescribed Frobenius angles, a determinant formula through collisions and a bound for interval discrepancy. The [Lean file](K3SparsePicard/SparseWeyl.lean) checks selected finite inequalities. See [verification](K3SparsePicard/VERIFICATION.md) for the separate Mathlib setup and numerical checks.
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |
@@ -490,7 +500,7 @@ With Lean 4.34.1 on the path, run the following from a checkout.
 lake build
 ```
 
-The default build needs only Lean. The [optional Mathlib proofs](MathlibProofs/README.md) treat the marked tower and the finite spectral estimates. They have their own build instructions and use Mathlib at a pinned revision.
+The default build needs only Lean. The optional proofs for the [marked tower and finite spectral estimates](MathlibProofs/README.md) and the [K3 inequalities](K3SparsePicard/VERIFICATION.md) have their own build instructions and use Mathlib at a pinned revision.
 
 | Source | What Lean proves |
 |---|---|
