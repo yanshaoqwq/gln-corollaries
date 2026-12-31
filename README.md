@@ -345,6 +345,12 @@ The sharp conductor cutoff is **242**. Exactly 247 primitive characters of condu
 
 [Sharp conductor cutoffs](DirichletCutoffs.md) determines the least cutoff at every real height $t\ge2$, including when a nonreal zero is required. At height one the paper gives the unconditional sufficient cutoffs $3.28\cdot10^9$ for even characters and $3.03\cdot10^8$ for odd characters, allowing real zeros. See the [verification record](DirichletCutoffsVerification.md), [Lean proofs](DirichletCutoffs.lean), [finite verifier](DirichletCutoffsChecks.py) and [exceptional characters up to conjugation](DirichletCutoffs.csv).
 
+## How many separated zeros must a short interval contain?
+
+For the Riemann zeta function, every fixed window $0<|\gamma-t|<T$ contains $\gg_T\log\log |t|$ zeros at large height, with pairwise distances greater than $(\log(3+|t|))^{-1/128}$ in the complex plane. This counts different points, possibly at a common ordinate.
+
+[Separated zeros in short intervals](UniformGaps.md) proves the unconditional bound uniformly in the degree $m$ for the class of $L$-functions in §1. With $X=\log C(t)/m$ and $A=\pi(1+2\vartheta)/4$, the lower bound is $2^{-17}e^{-A/T}\log X$ whenever $0<T\le1/4$ and $e^{-A/T}\log X\ge2^{17}\log(1/T)$. A second inequality counts the multiplicity left after deleting prescribed disks and a central band. See the [verification record](UniformGapsVerification.md), [Lean proofs](UniformGaps.lean) and [finite checks](UniformGapsChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |

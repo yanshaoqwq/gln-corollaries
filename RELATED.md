@@ -261,6 +261,12 @@ The [follow-up](FirstPower/AllDimensions/Powers.md) bounds the first power for a
 
 [Sharp conductor cutoffs](DirichletCutoffs.md) uses a reflected rational function to reduce height two to conductors below 1540 and proves the classification with new finite checks. This gives the entire cutoff function from height two onwards. A second test, together with [Platt's Theorems 7.1 and 7.2](https://arxiv.org/pdf/1305.3087v1#page=14), gives the same cutoffs for nonreal zeros. A third gives $3.28\cdot10^9$ at height one unconditionally. The optimal cutoff at height one remains open.
 
+## Separated zeros in short intervals
+
+[Hall and Hayman, Theorem 1 as reproduced by Hayman](https://api.zbmath.org/v1/document/1526500) give a lower bound of order $(\log\log\log t)^2$ for distinct zeta zeros in a fixed interval at height $t$. [Zhao v2, Theorems 1–2](https://arxiv.org/pdf/2511.13898v2#page=4) gives a radius with leading constant $A=\pi(1+2\vartheta)/4$ under a degree restriction and $2A$ under the sole growth condition $X=\log C(t)/m\to\infty$.
+
+[Separated zeros in short intervals](UniformGaps.md) gives $A$ under the latter growth condition with a different secondary term. For zeta in a fixed window the lower bound is $\gg_T\log\log |t|$ with explicit separation in the complex plane. The proof uses a contour integral with factors that suppress whole disks and preserve a sign near the central height. [The verification record](UniformGapsVerification.md) details the sources and limitations of the comparison.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
