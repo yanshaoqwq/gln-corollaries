@@ -351,6 +351,10 @@ For the Riemann zeta function, every fixed window $0<|\gamma-t|<T$ contains $\gg
 
 [Separated zeros in short intervals](UniformGaps.md) proves the unconditional bound uniformly in the degree $m$ for the class of $L$-functions in §1. With $X=\log C(t)/m$ and $A=\pi(1+2\vartheta)/4$, the lower bound is $2^{-17}e^{-A/T}\log X$ whenever $0<T\le1/4$ and $e^{-A/T}\log X\ge2^{17}\log(1/T)$. A second inequality counts the multiplicity left after deleting prescribed disks and a central band. See the [verification record](UniformGapsVerification.md), [Lean proofs](UniformGaps.lean) and [finite checks](UniformGapsChecks.py).
 
+## How many low Dedekind zeros remain after removing clusters?
+
+Put $W=n+\log D$ for a number field of degree $n$ and absolute discriminant $D$. [Separated low zeros of Dedekind zeta functions](SeparatedDedekind.md) gives $\gg_\delta\log\log W$ complex zeros in $0<\gamma<(1+\delta)\pi/(4\log\log W)$, pairwise farther apart than $W^{-\varepsilon}$ for fixed $\delta,\varepsilon>0$ and all sufficiently large $W$. This is unconditional even for bounded root discriminant. The paper also counts multiplicity outside prescribed disks and a band around the real axis. See the [verification record](SeparatedDedekindVerification.md), [Lean proofs](SeparatedDedekind.lean) and [finite tests](SeparatedDedekindChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |
