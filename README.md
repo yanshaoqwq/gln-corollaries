@@ -313,6 +313,16 @@ The [follow-up](FirstPower/AllDimensions/Powers.md) proves $\log T_p(g)\le\tfrac
 
 For the original variety in dimension $27$, [Five exceptional Tate polynomials](FirstPower/Dimension27/Dimension27.md) completes the case raised by Xie on the last possible first codimension. Exactly five polynomials occur, with angle ranks $25$, $21$ and $19$. Under a Galois Frobenius field, the two nonabelian groups of order $27$ remove two of the possibilities, as recorded in the theorem table. The exact enumerations, explicit witnesses and selected Lean lemmas are documented in the [verification record](FirstPower/Dimension27/VERIFICATION.md).
 
+## How many positive Dedekind zeros lie near the real axis?
+
+Let $K$ have degree $n$, absolute discriminant $D$, and $W=n+\log D$. Under ERH for $\zeta_K$, for each $\varepsilon>0$ and all sufficiently large $W$ there are $\gg_\varepsilon W/(\log W)^3$ zeros with
+
+$$
+ 0<\gamma<\frac{3\pi/2+\varepsilon}{\log W}.
+$$
+
+The same lower bound holds in **every** open interval of length $(3\pi+\varepsilon)/\log W$ on the nonnegative half-line. Counts include multiplicity. Disjoint intervals then give at least $(T/(3\pi)-o(1))\log W$ distinct positive ordinates below each fixed $T>0$. [Many low Dedekind zeros](LowDedekindZeros.md) treats [Odlyzko's Open Problem 6.2](https://doi.org/10.5802/jtnb.22) and gives an Artin variant for nonnegative characters. See the [verification record](LowDedekindZerosVerification.md) for the twelve local Lean lemmas and numerical comparisons.
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |

@@ -243,6 +243,10 @@ The [follow-up](FirstPower/AllDimensions/Powers.md) bounds the first power for a
 
 [Five exceptional Tate polynomials in dimension 27](FirstPower/Dimension27/Dimension27.md) answers the remaining-polynomial question on p. 56 of [Xie, *The first exceptional Tate classes in odd prime-power dimension*](https://doi.org/10.5281/zenodo.25686142). It classifies the five possible generating polynomials when the first exceptional codimension is nine, refines the list by angle rank and, in the Galois case, by the three groups of order 27. The proof combines the nine-triple character reduction with exact finite enumerations and gives explicit sign-row witnesses. This is a downstream classification of the stated setup, rather than a claim that the underlying question or all related Tate-class problems are new. The [verification record](FirstPower/Dimension27/VERIFICATION.md) states the Lean scope, numerical outputs and bounded literature search.
 
+## Low Dedekind zeros in shrinking intervals
+
+[Odlyzko, Open Problem 6.2, p. 132](https://www.numdam.org/item/JTNB_1990__2_1_119_0.pdf#page=15) already reports a GRH zero at height $O(1/\log n)$. [Tsfasman–Vlăduţ, GRH Proposition 5.2](https://arxiv.org/abs/math/0205129) gives qualitative convergence of the lowest height. [Trudgian and Zuniga Alterman, Theorem 1.2](https://arxiv.org/abs/2610.16010v2) prove an unconditional linear count in $[0,0.58]$. [Carneiro–Finder, Corollary 3(ii)](https://arxiv.org/abs/1504.01833v1) bounds gaps using the analytic conductor per degree. [The shrinking-interval paper](LowDedekindZeros.md) counts positive ordinates under ERH, uniformly even for bounded root discriminant. See [the comparison](LowDedekindZeros.md#7-comparisons-and-verification) and [verification record](LowDedekindZerosVerification.md).
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
