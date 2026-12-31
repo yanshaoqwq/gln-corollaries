@@ -204,6 +204,25 @@ The methods include a linear combination of zeta and its derivative with a Möbi
 
 [Theorem 9](SimpleZeroMoments.md#10-two-sided-order-under-tests-on-the-zeros-alone) uses the positions of all nontrivial zeros near a center. A disk factorization and a short Dirichlet polynomial give the moment upper bound for the entire family passing the two tests in (71) and the separation test. The result applies without RH for all fixed real exponents on both factors, with a lower bound on choosing the thresholds suitably. It leaves open the contribution from zeros failing these tests.
 
+## The generalized Sun inequality
+
+[SunPoint](SunPoint.md) concerns [Sun's problem](https://arxiv.org/abs/1204.6689v13)
+and [Johnston, Leong and Tudzi](https://arxiv.org/abs/2408.04143v3),
+Conjecture 1.4. The latter asks for an eventual inequality with the threshold
+allowed to depend on $a$. Their Theorem 1.6 treats $a=3$.
+[Mossinghoff and Trudgian](https://arxiv.org/abs/2007.14537v2), §5 and Table 1,
+report the finite extrema for $a=2$, including the value at 3130.
+
+Sihan Chen's preprints give the [$a=2$ inequality from 3078](https://doi.org/10.5281/zenodo.23575284)
+and a [limsup bound for $a\ge3$](https://doi.org/10.5281/zenodo.23575496)
+with a parameter-dependent threshold and a large-parameter expansion.
+We use specific lemmas from the former and draw on the odd-part expansion
+in the latter. The pointwise argument covers $2<a<3$, gives a uniform
+threshold and proves the sharp cubic estimate, with the numerical and
+analytic inputs listed in the paper. The exact limsup at two remains outside
+this result. The comparison uses the linked versions and does not establish
+priority.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
