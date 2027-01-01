@@ -482,6 +482,20 @@ minimum among all polynomials remains open.
 See the [verification record](SphericalCapsVerification.md),
 [Lean proofs](SphericalCaps.lean) and [numerical tests](SphericalCapsChecks.py).
 
+## How small can the positive set be for an ultraspherical weight?
+
+On $[-1,1]$ take both the mean and the measure with weight
+$(1-t^2)^\alpha$, for any real $\alpha>0$.
+[The global minimum](WeightedIntervals.md) for nonzero mean-zero
+polynomials is attained on one end interval in odd degree and on
+two unequal end intervals in even degree. The minimizing polynomial
+is unique up to reflection and positive scaling. This determines
+the global minimum in the zonal class on $S^d$ for $d>2$.
+The proof compares the cumulative mass traversed by moving
+quadrature nodes and rules out a bounded positive interval.
+See the [verification record](WeightedIntervalsVerification.md),
+[Lean proofs](WeightedIntervals.lean) and [numerical checks](WeightedIntervalsChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |

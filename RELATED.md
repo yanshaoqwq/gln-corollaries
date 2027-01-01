@@ -391,6 +391,21 @@ correction to the area gain. See
 [§7](SphericalCaps.md#7-comparison-with-earlier-results)
 and the [verification record](SphericalCapsVerification.md).
 
+## The same ultraspherical weight for area and mean
+
+[Tikhanovtseva (2010)](https://www.mathnet.ru/eng/timm664)
+solves the quadratic problem.
+[Kuznetsov and Tikhanovtseva (2012)](https://www.mathnet.ru/eng/timm880)
+give a two-root variation, bounds on the number of intervals,
+and the cubic solution. [Tikhanovtseva (2014)](https://www.mathnet.ru/eng/timm1049)
+gives the order in the degree. The upper estimate there already
+contains the limiting constant.
+[The all-degree result](WeightedIntervals.md) proves exact
+minimality and uniqueness for all real $\alpha>0$. The two-cap
+calculation from [the local theorem](SphericalCaps.md) selects
+the parameter once all other sign patterns have been excluded.
+See [the proof checks](WeightedIntervalsVerification.md).
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
