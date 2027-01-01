@@ -392,6 +392,19 @@ for $W=n+\log D$ sufficiently large, even with bounded root
 discriminant. See the [verification record](SectorTestsVerification.md),
 [Lean proofs](SectorTests.lean) and [numerical tests](SectorTestsChecks.py).
 
+## Do signs at the primes control the pole?
+
+[Sampling Fourier signs at primes](SampledPoles.md) shows that for the
+sector tests, nonpositive Fourier samples at $(\log l)/R$ for primes
+$l$, a nonnegative value at frequency zero and one nonnegative
+archimedean term force $-f(iR/2)$ to approach the supremum of
+$|f|$ on the closed strip in relative error. Without the archimedean
+conditions the pole value can be set to zero even with the sign at
+every integer sample $l\ge2$. The paper also bounds the extra strip
+width that rules out this construction. See the
+[verification record](SampledPolesVerification.md),
+[Lean proofs](SampledPoles.lean) and [numerical tests](SampledPolesChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |

@@ -310,6 +310,18 @@ higher zeros off the line. The count includes multiplicity.
 explains the distinction from the separation results and the scope
 of the lower bound for test functions.
 
+## Discrete Fourier signs and the pole
+
+[Sampling Fourier signs at primes](SampledPoles.md) replaces the
+half-line sign in [the sector estimate](SectorTests.md) with discrete
+samples and an archimedean condition. The logarithmic moment in
+that condition controls the integrated error between samples.
+[Carneiro, Milinovich and Soundararajan](https://arxiv.org/abs/1708.04122)
+use Fourier optimization to study prime gaps. Here the
+[Baker–Harman–Pintz interval](https://api.zbmath.org/v1/document/1696343)
+gives a sufficiently fine mesh. The counterexample without the
+archimedean condition also works for all integer logarithms.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
