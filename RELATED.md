@@ -467,6 +467,19 @@ For the role of Gaussian smoothing, earlier spectral-cap
 bounds and the precise scope of the Lean proofs, see the
 [verification record](GammaCrossingsVerification.md).
 
+## Fourth convex order at fixed skewness
+
+[Pang, Theorem 2.1 and (12)](https://arxiv.org/abs/2609.05914v1)
+gives a three-moment upper comparison for central Gaussian
+quadratics. His chord argument works on the shorter scale
+interval in [the fourth-order paper](GammaOrder.md#3-proof-of-the-two-mixture-bounds).
+[GammaSigns, (19)](GammaSigns.md#10-the-two-crossings-near-the-mean)
+already bounds the fourth moment from above. The Erlang mixture
+comparison also gives the lower law, handles linear terms and
+yields two attainable endpoints under a shape constraint.
+For the relation to moment fitting and Gaussian chaos inequalities
+see the [verification record](GammaOrderVerification.md).
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.

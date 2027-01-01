@@ -546,6 +546,20 @@ chosen from the positive coefficients.
 See the [verification record](GammaCrossingsVerification.md),
 [Lean proofs](GammaCrossings.lean) and [finite checks](GammaCrossingsChecks.py).
 
+## Which quadratic polynomials are extremal at fixed skewness?
+
+For a centered Gaussian quadratic polynomial of variance one,
+[the fourth-order comparison](GammaOrder.md) gives sharp lower
+and upper bounds for every test with convex second derivative.
+A polynomial in one normal variable and a weighted difference of
+two squares attain them. At zero skewness the two laws are a
+normal and a product of independent normals. An ordered path
+between the extrema realizes every intermediate fourth moment
+in two dimensions. The proof covers signed noncentral gamma sums
+with any positive lower bound on the shapes.
+See the [verification record](GammaOrderVerification.md),
+[Lean proofs](GammaOrder.lean) and [finite checks](GammaOrderChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |
