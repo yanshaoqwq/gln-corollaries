@@ -424,6 +424,20 @@ gives counterexamples for $\log d\ge CE$.
 See the [verification record](PrimeMomentsVerification.md),
 [Lean proofs](PrimeMoments.lean) and [numerical tests](PrimeMomentsChecks.py).
 
+## How many prime Fourier signs can be omitted?
+
+[Missing Fourier signs](MissingSigns.md) charges each omitted prime
+$(\log p)/p$. For sector tests with a controlled real tail the
+limiting cost of making the pole value zero is $4\pi/\tan\theta$,
+even with scattered omissions. The result for all primes with
+the larger tail weight is unconditional. At the threshold the
+exceptions concentrate in a single logarithmic interval and the
+normalized complex edge has an explicit limiting shape after
+modulation. The paper also gives the first-order change in the
+optimal pole fraction on both sides of the threshold.
+See the [verification record](MissingSignsVerification.md),
+[Lean proofs](MissingSigns.lean) and [numerical tests](MissingSignsChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |

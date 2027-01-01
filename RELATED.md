@@ -336,6 +336,18 @@ a sign. The sharp tail order uses only the zeta case of
 Growing moduli use the uniform Dirichlet clause. The counterexamples
 and the larger sufficient weights are unconditional.
 
+## Omitting sign constraints at arbitrary frequencies
+
+[Logan's extremizer as recorded by Gorbachev, Ivanov and Tikhonov](https://arxiv.org/pdf/1904.11328v1#page=1)
+appears in the limit in [Missing Fourier signs](MissingSigns.md).
+[Ismailov](https://arxiv.org/abs/2302.05308v4) studies measures of
+positivity sets of trigonometric polynomials and almost periodic
+functions. Here the exceptional set is measured with prime weights.
+A high interval of fixed logarithmic length suffices to cancel
+the pole. The [initial omission](PrimeMoments.md#7-a-gap-that-hides-the-pole)
+has a different scale. See [§7](MissingSigns.md#7-comparisons)
+and the [verification record](MissingSignsVerification.md).
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
