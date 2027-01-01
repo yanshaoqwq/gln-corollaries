@@ -1,6 +1,6 @@
 # Cubic fields, radicals, Frobenius traces, automorphic spectra and values of $L$-functions
 
-**[Find a manuscript by topic · 中英文选题检索](https://yanshaoqwq.github.io/gln-corollaries/)** · [All 56 questions](TOPICS.md) · [14 selected papers in one PDF](https://github.com/yanshaoqwq/gln-corollaries/releases/download/selected-v1.0.0/Selected-Manuscripts.pdf)
+**[Find a manuscript by topic · 中英文选题检索](https://yanshaoqwq.github.io/gln-corollaries/)** · [All 56 questions](TOPICS.md) · [Problem sources](https://yanshaoqwq.github.io/gln-corollaries/problems/) · [14 selected papers in one PDF](https://github.com/yanshaoqwq/gln-corollaries/releases/download/selected-v1.0.0/Selected-Manuscripts.pdf)
 
 > **yanshao** · All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.
 >
@@ -36,7 +36,7 @@ The [cubic field count without a cutoff](MonogenicCubics.md#results) and the [ra
 
 ## How often does the Chebyshev error change sign?
 
-Let $W_\psi(T)$ count strict sign changes of $\psi(x)-x$ up to $T$. Assume [the finite assertion (B)](PsiChanges.md#1-the-question-and-the-finite-input) from Best and Trudgian, which excludes nonzero integer relations among the first $100$ positive zeta ordinates with every coefficient of absolute value at most $80$. Under this assumption [Theorem A](PsiChanges.md) gives
+Let $W_\psi(T)$ count strict sign changes of $\psi(x)-x$ up to $T$. Assume [the finite assertion (B)](PsiChanges.md#1-the-question-and-the-finite-input) from Best and Trudgian, which excludes nonzero integer relations among the first $100$ positive zeta ordinates with every coefficient of absolute value at most $80$. Under this assumption [Theorem A](https://yanshaoqwq.github.io/gln-corollaries/papers/chebyshev-psi-sign-changes/) gives
 
 $$
  \liminf_{T\to\infty}\frac{W_\psi(T)}{\log T}>9.30>\frac{2\gamma_1}{\pi},
@@ -48,7 +48,7 @@ The [numerical certificate](PsiCertificate/README.md) checks zero brackets, Bess
 
 ## How often do nearby values of the Chebyshev error have opposite signs?
 
-Assume RH for the Riemann zeta function. Fix a single deletion of positive zero ordinates removing $O(\sqrt{t\log t})$ copies through height $t$. Assume the remaining list admits no nonzero finitely supported integer relation with all coefficients of absolute value at most two. Under these hypotheses [Small increments and sign changes of the Chebyshev error](PsiIncrements.md) gives the logarithmic density $d(h)$ of opposite signs of $\psi(x)-x$ at $x$ and $xe^h$ for each fixed $h>0$. As $h\downarrow0$,
+Assume RH for the Riemann zeta function. Fix a single deletion of positive zero ordinates removing $O(\sqrt{t\log t})$ copies through height $t$. Assume the remaining list admits no nonzero finitely supported integer relation with all coefficients of absolute value at most two. Under these hypotheses [Small increments and sign changes of the Chebyshev error](https://yanshaoqwq.github.io/gln-corollaries/papers/chebyshev-error-short-increments/) gives the logarithmic density $d(h)$ of opposite signs of $\psi(x)-x$ at $x$ and $xe^h$ for each fixed $h>0$. As $h\downarrow0$,
 
 $$
  d(h)\sim p(0)\sqrt{\frac{2}{\pi}h\log(1/h)},
@@ -60,7 +60,7 @@ where $p$ is the limiting density of $(\psi(x)-x)/\sqrt x$ in logarithmic time a
 
 ## How much of a derivative moment can simple zeros on the critical line supply?
 
-Write $L=\log T$. For each fixed real $k$, [Real moments of the derivative of the Riemann zeta function](SimpleZeroMoments.md) gives the unconditional bound
+Write $L=\log T$. For each fixed real $k$, [Real moments of the derivative of the Riemann zeta function](https://yanshaoqwq.github.io/gln-corollaries/papers/simple-zeta-zero-derivative-moments/) gives the unconditional bound
 
 $$
 \sum_{\rho\in\mathcal S}|\zeta(2\rho)|^{2v}|\zeta'(\rho)|^{-2k}
@@ -75,7 +75,7 @@ We can also define the family by zero locations alone. Keep simplicity, the crit
 
 ## One starting point for the generalized Sun inequality
 
-For $W_a(x)=\sum_{m\le x}(-a)^{\Omega(m)}$, the [pointwise bound](SunPoint.md)
+For $W_a(x)=\sum_{m\le x}(-a)^{\Omega(m)}$, the [pointwise bound](https://yanshaoqwq.github.io/gln-corollaries/papers/generalized-sun-inequality/)
 holds for every real $a\ge2$ and $x\ge3078$.
 
 $$
@@ -96,7 +96,7 @@ The [Lean proofs](SunPoint.lean) cover the components listed in
 
 ## Where does the limiting Sun profile attain its maximum?
 
-For real $a\ge7$ and $W_a(x)=\sum_{m\le x}(-a)^{\Omega(m)}$, [the limiting profile](PhasePeak.md) has a unique maximizing phase at the powers of two. In fact
+For real $a\ge7$ and $W_a(x)=\sum_{m\le x}(-a)^{\Omega(m)}$, [the limiting profile](https://yanshaoqwq.github.io/gln-corollaries/papers/sun-profile-maximizer/) has a unique maximizing phase at the powers of two. In fact
 
 $$
  \limsup_{x\to\infty}\frac{|W_a(x)|}{x^{\log_2 a}}
@@ -108,7 +108,7 @@ The sum converges absolutely. A dyadic estimate for every interval of phases sta
 
 ## How many cubic fields have a power integral basis?
 
-Let $M_\pm(X)$ count cubic fields up to isomorphism with $0<\pm D_K<X$ and $\mathcal O_K=\mathbf Z[\theta]$ for some $\theta$. Assuming [ordinary abc](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/ABC/Main.lean#L46-L48), [Monogenic cubic fields ordered by discriminant](MonogenicCubics.md) gives the cubic case of [Bhargava, Shankar and Wang I, Remark 5.6, (42)](https://arxiv.org/pdf/1611.09806v3#page=26). For each sign and every $\varepsilon>0$,
+Let $M_\pm(X)$ count cubic fields up to isomorphism with $0<\pm D_K<X$ and $\mathcal O_K=\mathbf Z[\theta]$ for some $\theta$. Assuming [ordinary abc](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/ABC/Main.lean#L46-L48), [Monogenic cubic fields ordered by discriminant](https://yanshaoqwq.github.io/gln-corollaries/papers/monogenic-cubic-fields/) gives the cubic case of [Bhargava, Shankar and Wang I, Remark 5.6, (42)](https://arxiv.org/pdf/1611.09806v3#page=26). For each sign and every $\varepsilon>0$,
 
 $$
  M_\pm(X)=\frac{3C_\pm}{2\zeta(2)}X^{5/6}+O_\varepsilon(X^{2/3+\varepsilon}),
@@ -122,7 +122,7 @@ Under the same hypothesis, the error term also bounds the total number of genera
 
 ## When can binary cubics represent the same primes?
 
-[Exceptional primes and rigidity for binary cubic forms](CubicPrimes.md) considers primitive irreducible integral binary cubics and positive primes, with no height cutoff on the representing vectors. For two forms with the same cyclic cubic root field $K$, the number of primes up to $X$ admitting representations unrelated by a rational change of variables is
+[Exceptional primes and rigidity for binary cubic forms](https://yanshaoqwq.github.io/gln-corollaries/papers/binary-cubic-forms-prime-values/) considers primitive irreducible integral binary cubics and positive primes, with no height cutoff on the representing vectors. For two forms with the same cyclic cubic root field $K$, the number of primes up to $X$ admitting representations unrelated by a rational change of variables is
 
 $$
 O\left(\left(1+\frac{\log X}{\log(2d_K)}\right)^2\right).
@@ -141,11 +141,11 @@ $$
  \operatorname{rad} a\asymp\operatorname{rad} b\asymp\operatorname{rad} c\asymp X^r .
 $$
 
-The constants may depend on $r,I$. [Prescribing the three radicals of a primitive sum](RadicalCounts.md) also treats unequal exponents. The bounds are unconditional. [Lean](RadicalCounts.lean) checks the construction of two independent signed solutions and [finite estimates for a supplied list of primitive pairs](RadicalCounts.md#9-lean-companion). The paper proves the asymptotic lower bounds.
+The constants may depend on $r,I$. [Prescribing the three radicals of a primitive sum](https://yanshaoqwq.github.io/gln-corollaries/papers/prescribed-radicals-abc/) also treats unequal exponents. The bounds are unconditional. [Lean](RadicalCounts.lean) checks the construction of two independent signed solutions and [finite estimates for a supplied list of primitive pairs](RadicalCounts.md#9-lean-companion). The paper proves the asymptotic lower bounds.
 
 ## Which triples of radicals occur in a primitive sum?
 
-Let $r(n)$ be the product of the distinct prime divisors of $n$. For coprime positive integers $a,b$ with $a+b=c$, [Simultaneous radical limits at primitive integral points](RadicalLimits.md) answers the [Martin–Simpson question](https://personal.math.ubc.ca/~gerg/index.shtml?abstract=TDSLPRAC) under the [ordinary $abc$ hypothesis](RadicalLimits.md#the-arithmetic-hypothesis). As $c\to\infty$, the limit set of
+Let $r(n)$ be the product of the distinct prime divisors of $n$. For coprime positive integers $a,b$ with $a+b=c$, [Simultaneous radical limits at primitive integral points](https://yanshaoqwq.github.io/gln-corollaries/papers/martin-simpson-radical-limits/) answers the [Martin–Simpson question](https://personal.math.ubc.ca/~gerg/index.shtml?abstract=TDSLPRAC) under the [ordinary $abc$ hypothesis](RadicalLimits.md#the-arithmetic-hypothesis). As $c\to\infty$, the limit set of
 
 $$
  \frac{(\log r(a),\log r(b),\log r(c))}{\log c}
@@ -167,7 +167,7 @@ $$
 
 with the same positive integer $C$ for all entries. There are no roots when $q\mid k$. The elements commute, have order $q$ and have conjugacy classes of equal size. For fixed $L,q$ the group has order polynomial in $X$.
 
-[Simultaneous higher-root counts and prime ideal races](RootTables.md) also prescribes equality patterns of induced functions. In a regular embedding it determines all relations with coefficients summing to zero among the counts above individual rational primes at each residue degree. For a suitable choice of extension these counts agree above every ramified rational prime. The arithmetic argument uses ordinary Chebotarev. See the [Lean proofs](RootTables.lean) of the finite counting identities and the [enumeration checks](RootTablesChecks.mjs).
+[Simultaneous higher-root counts and prime ideal races](https://yanshaoqwq.github.io/gln-corollaries/papers/prime-ideal-races-higher-roots/) also prescribes equality patterns of induced functions. In a regular embedding it determines all relations with coefficients summing to zero among the counts above individual rational primes at each residue degree. For a suitable choice of extension these counts agree above every ramified rational prime. The arithmetic argument uses ordinary Chebotarev. See the [Lean proofs](RootTables.lean) of the finite counting identities and the [enumeration checks](RootTablesChecks.mjs).
 
 ## How small can the Galois group be when higher-root counts first differ?
 
@@ -179,13 +179,13 @@ $$
 
 For $p\ge7$, the only possible order below $16p(p+1)$ is $16p(p-1)$, attained exactly when $p-1$ is a power of two. The upper endpoint is attained exactly when $p+1$ is a power of two. For the same primes any order below $24p^2$ must be $2pn$ for the unique power of two $6p<n<12p$. Equality at $24p^2$ is impossible.
 
-[A gap in the orders of finite groups with unequal higher-root counts](HigherRootMinima.md) proves the bounds, gives explicit groups and specifies number fields by polynomials and fixed subgroups. These are unconditional written proofs. The interpretation as a bias in prime ideal races uses Hayani's analytic hypotheses. The [Lean file](HigherRootMinima.lean) verifies the two general constructions and derives the lower bounds from specified local data. The [enumeration checks](HigherRootMinimaChecks.mjs) include the examples at $11$ and $13$.
+[A gap in the orders of finite groups with unequal higher-root counts](https://yanshaoqwq.github.io/gln-corollaries/papers/minimum-group-order-higher-roots/) proves the bounds, gives explicit groups and specifies number fields by polynomials and fixed subgroups. These are unconditional written proofs. The interpretation as a bias in prime ideal races uses Hayani's analytic hypotheses. The [Lean file](HigherRootMinima.lean) verifies the two general constructions and derives the lower bounds from specified local data. The [enumeration checks](HigherRootMinimaChecks.mjs) include the examples at $11$ and $13$.
 
 ## How small a group can realize a progression of root counts?
 
 Fix distinct primes $p,q$ and let $f$ be the multiplicative order of $q$ modulo $p$. In a metabelian group of exponent $pq$, take $N\ge2$ elements of order $q$ with equal conjugacy class sizes and distinct numbers of $p$-th roots. The least possible $\log |G|$ has order $f\log q\log N$ with absolute constants. This remains true if the counts must form an arithmetic progression.
 
-[The size of a metabelian group with prescribed prime-root counts](PrimeTables.md) proves the lower bound assuming only equality of the $p$-parts of the class sizes. The upper bound uses a chain of linear tests and gives commuting elements with pairwise nonconjugate cyclic subgroups. See the [Lean proofs](PrimeTables.lean) of the odd-prime counting identities and the conditional lower bound, and the [finite checks](PrimeTablesChecks.mjs) for both constructions.
+[The size of a metabelian group with prescribed prime-root counts](https://yanshaoqwq.github.io/gln-corollaries/papers/metabelian-prime-root-counts/) proves the lower bound assuming only equality of the $p$-parts of the class sizes. The upper bound uses a chain of linear tests and gives commuting elements with pairwise nonconjugate cyclic subgroups. See the [Lean proofs](PrimeTables.lean) of the odd-prime counting identities and the conditional lower bound, and the [finite checks](PrimeTablesChecks.mjs) for both constructions.
 
 ## When do completely split primes first take the lead?
 
@@ -207,13 +207,13 @@ $$
  s=(t\log X/M^2)^{1/3},\qquad J=\lceil\sqrt{s/t}\rceil
 $$
 
-for fixed $0<\epsilon<1/2$. [Frobenius classes at growing division level and shrinking heat time](FrobeniusHeat.md) also proves convergence for $M\ll X^a$, $t\gg X^{-2b}$ and $4a+3b<1$ with $a,b\ge0$, under the transfers and the critical-line hypothesis for nonconstant modes through $\lceil\sqrt{2\log X/t}\rceil$. In the opposite direction, $X\sqrt t/(M^2\log X)\to0$ forces total variation to tend to one by sampling alone.
+for fixed $0<\epsilon<1/2$. [Frobenius classes at growing division level and shrinking heat time](https://yanshaoqwq.github.io/gln-corollaries/papers/sato-tate-division-fields/) also proves convergence for $M\ll X^a$, $t\gg X^{-2b}$ and $4a+3b<1$ with $a,b\ge0$, under the transfers and the critical-line hypothesis for nonconstant modes through $\lceil\sqrt{2\log X/t}\rceil$. In the opposite direction, $X\sqrt t/(M^2\log X)\to0$ forces total variation to tend to one by sampling alone.
 
 [Lean](FrobeniusHeat.lean) checks the [summation, projection, conditioning and covering arguments](FrobeniusHeat.md#8-scope-of-the-lean-companion) given the coefficient, geometric, pairing and approximation hypotheses. The prime estimates and entropy bounds are written proofs.
 
 ## How large is the lead in the greatest prime factor race?
 
-Let $P(n)$ be the greatest prime factor of $n$ and let $f_b(x)$ count $2\le n\le x$ with $P(n)\equiv b\pmod 4$. [The bias in the greatest prime factor race modulo four](SinhaBias.md) answers [Sinha’s Question 2](https://mathoverflow.net/questions/433862/) assuming RH for the Dirichlet beta function alone. As $x\to\infty$,
+Let $P(n)$ be the greatest prime factor of $n$ and let $f_b(x)$ count $2\le n\le x$ with $P(n)\equiv b\pmod 4$. [The bias in the greatest prime factor race modulo four](https://yanshaoqwq.github.io/gln-corollaries/papers/greatest-prime-factor-race/) answers [Sinha’s Question 2](https://mathoverflow.net/questions/433862/) assuming RH for the Dirichlet beta function alone. As $x\to\infty$,
 
 $$
  f_3(x)-f_1(x)\sim\frac12\sum_{2\le n\le x}\frac1{\sqrt{P(n)}}
@@ -228,13 +228,13 @@ where $\rho$ is the Dickman function. The pointwise comparison with the exact su
 
 Take two inequivalent unitary cuspidal representations of $\mathrm{GL}_3$ over a number field. Assume neither is induced from a character over **any cubic extension**, including a non-Galois one, in the sense of the local polynomial identity in [equation (1)](WaljiDensity.md#1-the-question-and-the-answer). Under the [common parameter, local compatibility and prime sum hypotheses](WaljiDensity.md#2-hypotheses) and the [finite projective classification](WaljiDensity.md#53-a-single-finite-projective-image), the natural and Dirichlet densities of primes with unequal Satake traces coincide. The value is $2/7$, $1/3$ or at least $10/27$.
 
-[Trace disagreement on $\mathrm{GL}_3$ and components of joint parameter groups](WaljiDensity.md) characterizes the first two values and allows arbitrary unitary norm twists. Excluding only **cyclic** cubic induction admits a [conditional example of density $5/18$](WaljiDensity.md#62-a-pair-missed-by-every-cyclic-cubic-test), with the ground field allowed to vary.
+[Trace disagreement on $\mathrm{GL}_3$ and components of joint parameter groups](https://yanshaoqwq.github.io/gln-corollaries/papers/walji-gl3-trace-disagreement/) characterizes the first two values and allows arbitrary unitary norm twists. Excluding only **cyclic** cubic induction admits a [conditional example of density $5/18$](WaljiDensity.md#62-a-pair-missed-by-every-cyclic-cubic-test), with the ground field allowed to vary.
 
 [Lean](WaljiDensity.lean) checks the two actions in [§6.2](WaljiDensity.md#62-a-pair-missed-by-every-cyclic-cubic-test), the obstruction to cyclic induction and the count $30/108$ under the [stated scalar assumptions](WaljiDensity.md#lean-companion). The field construction, automorphic transfer and density theorem are written arguments.
 
 ## How many quadratic fields admit an unramified alternating extension?
 
-Count quadratic fields $K$ of absolute discriminant at most $X$ that admit a Galois extension $L/K$ with group $A_n$ unramified at every finite and infinite place. Require $L/\mathbf Q$ to be unramified above a fixed finite set $S$ of rational primes. Write $N^+_{n,S}(X)$ for the real count and $N^-_{n,S}(X)$ for the imaginary count. For fixed $n\ge5$ and every $\varepsilon>0$, [Distinct quadratic discriminants and unramified alternating extensions](DistinctDiscriminants.md) proves unconditionally that
+Count quadratic fields $K$ of absolute discriminant at most $X$ that admit a Galois extension $L/K$ with group $A_n$ unramified at every finite and infinite place. Require $L/\mathbf Q$ to be unramified above a fixed finite set $S$ of rational primes. Write $N^+_{n,S}(X)$ for the real count and $N^-_{n,S}(X)$ for the imaginary count. For fixed $n\ge5$ and every $\varepsilon>0$, [Distinct quadratic discriminants and unramified alternating extensions](https://yanshaoqwq.github.io/gln-corollaries/papers/unramified-alternating-extensions/) proves unconditionally that
 
 $$
  N^\pm_{n,S}(X)\gg_{n,S,\varepsilon}X^{(2n-1)/(n(n-1))-\varepsilon}.
@@ -248,7 +248,7 @@ Each base counts once. The construction uses polynomials with all roots real for
 
 Form a matrix with a column for each normalized unitary cuspidal representation and a row of weighted traces for each prime in a smooth dyadic window. If the column degrees are $d_i$, the elementary lower bound for the surviving energy degenerates at erased weight $1/\sum_i d_i^2$.
 
-[Critical erasure of prime traces](PrimeErasure.md) describes what happens near that threshold under the parameter and analytic hypotheses of §4 and the window and erasure bounds (H). For a sufficiently small least squared singular value $\ell$, the columns contain almost all the constituents of an induced character, measured by squared degree. For the unique minimizing triple, let $m$ be the missing fraction and $t$ the surviving weight of the corresponding Frobenius class times the extension degree. Then
+[Critical erasure of prime traces](https://yanshaoqwq.github.io/gln-corollaries/papers/critical-density-prime-traces/) describes what happens near that threshold under the parameter and analytic hypotheses of §4 and the window and erasure bounds (H). For a sufficiently small least squared singular value $\ell$, the columns contain almost all the constituents of an induced character, measured by squared degree. For the unique minimizing triple, let $m$ be the missing fraction and $t$ the surviving weight of the corresponding Frobenius class times the extension degree. Then
 
 $$
 \ell=m+t+O_w((m+t)^2).
@@ -260,11 +260,11 @@ The estimate holds at fixed small tolerances. As those tolerances and the score 
 
 Consider a compact tower for an inner form of $\mathrm{PGL}_{25}$ over $\mathbb Q(i)$. Under forward finite-image reciprocity, a prescribed quintic with Galois closure group $S_5$ gives a subspace of a single Laplace eigenspace on each component at level $7^r$ for $r\ge2$. The subspace has dimension comparable to $\operatorname{vol}^{21/52}$. For sufficiently large $r$, one can simultaneously approximate arbitrary targets in $[0,25]$ for about $r/(\log r)^2$ commuting positive Hecke operators.
 
-[A quintic field in the joint Hecke spectrum](QuinticSpectrum.md) also gives fixed tests that recognize the inducing field among finite-image matches. Spherical Ramanujan at the complex place in **rank five** makes the eigenvalue the first positive one at $25/26$ of the symmetric-space threshold. A separate converse supplies finite image at that minimum. The uniform operator bound on the whole mean-zero space uses finite-place Ramanujan. [QuinticSpectrum.lean](QuinticSpectrum.lean) and [QuinticRay.lean](QuinticRay.lean) check the [finite models and conditional cubature argument](QuinticSpectrum.md#10-scope-of-the-lean-component).
+[A quintic field in the joint Hecke spectrum](https://yanshaoqwq.github.io/gln-corollaries/papers/hecke-spectrum-quintic-field/) also gives fixed tests that recognize the inducing field among finite-image matches. Spherical Ramanujan at the complex place in **rank five** makes the eigenvalue the first positive one at $25/26$ of the symmetric-space threshold. A separate converse supplies finite image at that minimum. The uniform operator bound on the whole mean-zero space uses finite-place Ramanujan. [QuinticSpectrum.lean](QuinticSpectrum.lean) and [QuinticRay.lean](QuinticRay.lean) check the [finite models and conditional cubature argument](QuinticSpectrum.md#10-scope-of-the-lean-component).
 
 ## Can all quadratic twists meet independent targets?
 
-Take the $2^r-1$ quadratic subfields of $\mathbb Q(\sqrt{q_1},\ldots,\sqrt{q_r})$ for distinct primes $q_i$ in a prescribed progression in $(X,2X]$. Fix a list of distinct mixed symmetric powers of odd total degree formed from pairwise geometrically nonisogenous non-CM elliptic curves over $\mathbb Q$. Prescribe a large or small value at $s=1$ independently for each power and each quadratic twist. Under the hypotheses of [Simultaneous edge values](TwistExtremes.md), the worst pattern's optimal common signed logarithmic margin is asymptotic to
+Take the $2^r-1$ quadratic subfields of $\mathbb Q(\sqrt{q_1},\ldots,\sqrt{q_r})$ for distinct primes $q_i$ in a prescribed progression in $(X,2X]$. Fix a list of distinct mixed symmetric powers of odd total degree formed from pairwise geometrically nonisogenous non-CM elliptic curves over $\mathbb Q$. Prescribe a large or small value at $s=1$ independently for each power and each quadratic twist. Under the hypotheses of [Simultaneous edge values](https://yanshaoqwq.github.io/gln-corollaries/papers/quadratic-twists-edge-values/), the worst pattern's optimal common signed logarithmic margin is asymptotic to
 
 $$
 \frac{c}{D_r}\big(\log\log\log X-\log(r\log 2)\big),
@@ -279,7 +279,7 @@ The [Lean verification](TwistExtremes.md#9-scope-of-the-lean-verification) cover
 
 If two number fields of degree $n\ge3$ have different Dedekind zeta functions, their quotient has both zeros and poles in many intervals of length two high in the critical strip. In each dyadic block $[T,2T]$ the paper gives at least $T\exp(-C\log T/(\log\log T)^2)$ disjoint such intervals. Each contains at least $c(\log T/\log\log T)^{1/n}$ of **each** sign, counted with multiplicity after cancellation at identical complex points.
 
-[Zeros and poles after cancellation](ZetaSeparation.md) proves this field bound and the separate microscopic result for quadratic fields using classical inputs. Prescribed patterns of sharp counts for general automorphic products use the additional critical-line and pair hypotheses in §8. [Finite proofs in Lean](ZetaSeparation.lean)
+[Zeros and poles after cancellation](https://yanshaoqwq.github.io/gln-corollaries/papers/zeta-zeros-poles-cancellation/) proves this field bound and the separate microscopic result for quadratic fields using classical inputs. Prescribed patterns of sharp counts for general automorphic products use the additional critical-line and pair hypotheses in §8. [Finite proofs in Lean](ZetaSeparation.lean)
 
 ## How many strict sign patterns can primes realize?
 
@@ -293,7 +293,7 @@ $$
 
 where $\epsilon>0$ is fixed and $N$ is the product of the distinct primes of bad reduction. The coefficient of $\log X$ before subtracting $\epsilon$ is about **0.2228**. The constant $B^d$ is the exact minimum norm for a supported test of integral one. The true prime threshold remains open in this argument.
 
-[Joint Sato–Tate in logarithmic dimension](JointSatoTate.md) gives a separate sharp-count estimate. In the setting above the relative error is $O(X^{-1/64})$ for $d\le(\log X)/40$. The paper also treats products of intervals, a finite Galois condition and compatible signs of quadratic twists.
+[Joint Sato–Tate in logarithmic dimension](https://yanshaoqwq.github.io/gln-corollaries/papers/joint-sato-tate-growing-dimension/) gives a separate sharp-count estimate. In the setting above the relative error is $O(X^{-1/64})$ for $d\le(\log X)/40$. The paper also treats products of intervals, a finite Galois condition and compatible signs of quadratic twists.
 
 [JointBudget.lean](JointBudget.lean) checks the conductor bounds and finite sums for a single product given local and analytic estimates. [JointSatoTate.lean](JointSatoTate.lean) checks the truncation, the dual inequality and norm remainder, and the passage from parity estimates to realized and missing words. The [scope section](JointSatoTate.md#7-scope-of-the-lean-verification) identifies the inputs to each calculation.
 
@@ -305,7 +305,7 @@ The construction can force agreement above any specified finite set of rational 
 
 ## Two ways to hide a local difference
 
-**Keep the field fixed and increase the rank.** Given a finite set $S$ of rational primes and $b\ge\max(64,6+4\#S)$, one imaginary quadratic field works for every $n=2^a$, $a\ge1$. At rank $14n$ there are at least $2^{(b-1)n}$ pairs, all inequivalent up to twist. Every pair has the **same** Euler matching set of density $7/9$, including every place over $S$. Yet the ordinary traces of the entire family agree on a set of density at least $1-13/(28n)$. On one density-one set of places they even vanish eventually as the rank grows. The argument combines a tower with prescribed splitting, ray class constraints and induction. See [the proof over a fixed field](ClassTower.md) and [the Lean file](ClassTower.lean).
+**Keep the field fixed and increase the rank.** Given a finite set $S$ of rational primes and $b\ge\max(64,6+4\#S)$, one imaginary quadratic field works for every $n=2^a$, $a\ge1$. At rank $14n$ there are at least $2^{(b-1)n}$ pairs, all inequivalent up to twist. Every pair has the **same** Euler matching set of density $7/9$, including every place over $S$. Yet the ordinary traces of the entire family agree on a set of density at least $1-13/(28n)$. On one density-one set of places they even vanish eventually as the rank grows. The argument combines a tower with prescribed splitting, ray class constraints and induction. See [the proof over a fixed field](https://yanshaoqwq.github.io/gln-corollaries/papers/class-field-tower-euler-matching/) and [the Lean file](ClassTower.lean).
 
 **Keep the rank fixed and increase the discriminant.** For each fixed $0<\delta<1/6$ and $0<\beta<3/(16\log 2)$, every sufficiently large $X$ gives at least $X^\delta$ distinct imaginary quadratic fields of absolute discriminant at most $X$. Each supports a rank-14 pair with matching density $7/9$ and full agreement at every place above every rational prime
 
@@ -313,7 +313,7 @@ $$
 p\le\beta\log X\,\log\log\log X.
 $$
 
-The proof counts all the allowed residue patterns, then bounds collisions of quadratic fields. It gives a relative asymptotic for the fields in this construction. See [the proof of the lower bound for the first mismatch](DelayedMismatch.md) and [the Lean file](DelayedMismatch.lean).
+The proof counts all the allowed residue patterns, then bounds collisions of quadratic fields. It gives a relative asymptotic for the fields in this construction. See [the proof of the lower bound for the first mismatch](https://yanshaoqwq.github.io/gln-corollaries/papers/least-distinguishing-prime/) and [the Lean file](DelayedMismatch.lean).
 
 Both constructions give finite-image Galois representations unconditionally. Their cuspidal interpretations use the Artin hypothesis below. The papers specify which parts of each proof have been formalized.
 
@@ -351,9 +351,9 @@ $$
  0<\gamma<\frac{3\pi/2+\varepsilon}{\log W}.
 $$
 
-The same lower bound holds in **every** open interval of length $(3\pi+\varepsilon)/\log W$ on the nonnegative half-line. Counts include multiplicity. Disjoint intervals then give at least $(T/(3\pi)-o(1))\log W$ distinct positive ordinates below each fixed $T>0$. [Many low Dedekind zeros](LowDedekindZeros.md) treats [Odlyzko's Open Problem 6.2](https://doi.org/10.5802/jtnb.22) and gives an Artin variant for nonnegative characters. See the [verification record](LowDedekindZerosVerification.md) for the twelve local Lean lemmas and numerical comparisons.
+The same lower bound holds in **every** open interval of length $(3\pi+\varepsilon)/\log W$ on the nonnegative half-line. Counts include multiplicity. Disjoint intervals then give at least $(T/(3\pi)-o(1))\log W$ distinct positive ordinates below each fixed $T>0$. [Many low Dedekind zeros](https://yanshaoqwq.github.io/gln-corollaries/papers/low-dedekind-zeros-erh/) treats [Odlyzko's Open Problem 6.2](https://doi.org/10.5802/jtnb.22) and gives an Artin variant for nonnegative characters. See the [verification record](LowDedekindZerosVerification.md) for the twelve local Lean lemmas and numerical comparisons.
 
-Without ERH, [Unconditionally many positive Dedekind zeros approaching the real axis](StripZeros.md) proves that, for $0<T\le1/4$,
+Without ERH, [Unconditionally many positive Dedekind zeros approaching the real axis](https://yanshaoqwq.github.io/gln-corollaries/papers/unconditional-low-dedekind-zeros/) proves that, for $0<T\le1/4$,
 
 $$
 1+N_K((h,T))\ge\frac{W T^3}{65536\,4^m},\qquad
@@ -379,7 +379,7 @@ The sharp conductor cutoff is **242**. Exactly 247 primitive characters of condu
 
 For the Riemann zeta function, every fixed window $0<|\gamma-t|<T$ contains $\gg_T\log\log |t|$ zeros at large height, with pairwise distances greater than $(\log(3+|t|))^{-1/128}$ in the complex plane. This counts different points, possibly at a common ordinate.
 
-[Separated zeros in short intervals](UniformGaps.md) proves the unconditional bound uniformly in the degree $m$ for the class of $L$-functions in §1. With $X=\log C(t)/m$ and $A=\pi(1+2\vartheta)/4$, the lower bound is $2^{-17}e^{-A/T}\log X$ whenever $0<T\le1/4$ and $e^{-A/T}\log X\ge2^{17}\log(1/T)$. A second inequality counts the multiplicity left after deleting prescribed disks and a central band. See the [verification record](UniformGapsVerification.md), [Lean proofs](UniformGaps.lean) and [finite checks](UniformGapsChecks.py).
+[Separated zeros in short intervals](https://yanshaoqwq.github.io/gln-corollaries/papers/separated-zeros-short-intervals/) proves the unconditional bound uniformly in the degree $m$ for the class of $L$-functions in §1. With $X=\log C(t)/m$ and $A=\pi(1+2\vartheta)/4$, the lower bound is $2^{-17}e^{-A/T}\log X$ whenever $0<T\le1/4$ and $e^{-A/T}\log X\ge2^{17}\log(1/T)$. A second inequality counts the multiplicity left after deleting prescribed disks and a central band. See the [verification record](UniformGapsVerification.md), [Lean proofs](UniformGaps.lean) and [finite checks](UniformGapsChecks.py).
 
 ## How narrow can the centre of a butterfly region be?
 
@@ -389,7 +389,7 @@ contains $\gg_\alpha T^{1/\alpha}\log X$ separated zeros as soon as
 $T\ge C_\alpha(\log X)^{-\alpha}$, $T\le1/4$, for sufficiently large $X$.
 Here one may fix the pairwise separation at $X^{-1/128}$.
 
-[Zeros in butterfly regions](Butterfly.md) gives a weighted version
+[Zeros in butterfly regions](https://yanshaoqwq.github.io/gln-corollaries/papers/littlewood-gap-butterfly-regions/) gives a weighted version
 allowing disk deletions. For ordinary short intervals the same method
 gives a radius $A/(v-\log\log\log v-O(1))$ with $v=\log\log X$
 and $A=\pi(1+2\vartheta)/4$. The proof uses the negative contributions
@@ -399,11 +399,11 @@ See the [verification record](ButterflyVerification.md),
 
 ## How many low Dedekind zeros remain after removing clusters?
 
-Put $W=n+\log D$ for a number field of degree $n$ and absolute discriminant $D$. [Separated low zeros of Dedekind zeta functions](SeparatedDedekind.md) gives $\gg_\delta\log\log W$ complex zeros in $0<\gamma<(1+\delta)\pi/(4\log\log W)$, pairwise farther apart than $W^{-\varepsilon}$ for fixed $\delta,\varepsilon>0$ and all sufficiently large $W$. This is unconditional even for bounded root discriminant. The paper also counts multiplicity outside prescribed disks and a band around the real axis. See the [verification record](SeparatedDedekindVerification.md), [Lean proofs](SeparatedDedekind.lean) and [finite tests](SeparatedDedekindChecks.py).
+Put $W=n+\log D$ for a number field of degree $n$ and absolute discriminant $D$. [Separated low zeros of Dedekind zeta functions](https://yanshaoqwq.github.io/gln-corollaries/papers/separated-low-dedekind-zeros/) gives $\gg_\delta\log\log W$ complex zeros in $0<\gamma<(1+\delta)\pi/(4\log\log W)$, pairwise farther apart than $W^{-\varepsilon}$ for fixed $\delta,\varepsilon>0$ and all sufficiently large $W$. This is unconditional even for bounded root discriminant. The paper also counts multiplicity outside prescribed disks and a band around the real axis. See the [verification record](SeparatedDedekindVerification.md), [Lean proofs](SeparatedDedekind.lean) and [finite tests](SeparatedDedekindChecks.py).
 
 ## What does a sector sign cost in the explicit formula?
 
-[Fourier tests on sectors](SectorTests.md) gives matching upper and lower
+[Fourier tests on sectors](https://yanshaoqwq.github.io/gln-corollaries/papers/sector-signs-explicit-formula/) gives matching upper and lower
 bounds for the logarithm of the normalized pole value. With a sector
 of opening $\pi/q$, a real cutoff at one and the Fourier sign required
 for $|u|\ge(\log 2)/R$, the order for the Dedekind test is
@@ -424,7 +424,7 @@ discriminant. See the [verification record](SectorTestsVerification.md),
 
 ## Do signs at the primes control the pole?
 
-[Sampling Fourier signs at primes](SampledPoles.md) shows that for the
+[Sampling Fourier signs at primes](https://yanshaoqwq.github.io/gln-corollaries/papers/prime-samples-fourier-signs/) shows that for the
 sector tests, nonpositive Fourier samples at $(\log l)/R$ for primes
 $l$, a nonnegative value at frequency zero and one nonnegative
 archimedean term force $-f(iR/2)$ to approach the supremum of
@@ -437,7 +437,7 @@ width that rules out this construction. See the
 
 ## How much tail control do prime samples need?
 
-[The prime moment bounds](PrimeMoments.md) show that a fixed zero-free
+[The prime moment bounds](https://yanshaoqwq.github.io/gln-corollaries/papers/prime-sampling-tail-weights/) show that a fixed zero-free
 half-plane for the Riemann zeta function makes $\log\log t$ the
 sharp order of the weight on the real tail. It controls the modulus
 on the whole closed strip. Necessity holds unconditionally even for
@@ -456,7 +456,7 @@ See the [verification record](PrimeMomentsVerification.md),
 
 ## How many prime Fourier signs can be omitted?
 
-[Missing Fourier signs](MissingSigns.md) charges each omitted prime
+[Missing Fourier signs](https://yanshaoqwq.github.io/gln-corollaries/papers/missing-prime-fourier-signs/) charges each omitted prime
 $(\log p)/p$. For sector tests with a controlled real tail the
 limiting cost of making the pole value zero is $4\pi/\tan\theta$,
 even with scattered omissions. The result for all primes with
@@ -471,7 +471,7 @@ See the [verification record](MissingSignsVerification.md),
 ## How much of the strip maximum remains at the pole?
 
 Let $L=4\pi/\tan\theta$ be the cancellation threshold above.
-[The exact pole curve](PoleCurve.md) gives the limiting minimum
+[The exact pole curve](https://yanshaoqwq.github.io/gln-corollaries/papers/sharp-pole-bound-missing-signs/) gives the limiting minimum
 of $-f(iR/2)/M$ for a missing sign budget $0\le b\le L$,
 where $M$ is the supremum of the modulus on the strip. The limit stays
 at one up to $2L/3$, then decreases as $2\cos(\pi b/(2L))$.
@@ -530,7 +530,7 @@ See the [verification record](WeightedIntervalsVerification.md),
 
 [Eriksson](https://airr.science/papers/ARR-2026-1598PK68ZV86TVZ5/) gives the depth and stationary
 directions at the mean for arbitrary positive parameters.
-[The slice proof](DirichletDepth.md) uses conditional moments,
+[The slice proof](https://yanshaoqwq.github.io/gln-corollaries/papers/dirichlet-distribution-tukey-depth/) uses conditional moments,
 gives bounds with prescribed signs and shows that the mean is
 deepest exactly at symmetry.
 [Moving the point](DirichletDepth.md#5-moving-the-point) gives
@@ -543,7 +543,7 @@ near equal parameters. See the [verification record](DirichletDepthVerification.
 [Colbrook](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/references/colbrook-transfer-2026-09-11/manuscripts/04_gamma_auxiliary_counterexamples.tex) disproved two auxiliary bounds.
 Stepaniants proved the conjectured trace bounds for
 [relative](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/randomized-and-low-rank-approximation/RA-12/solution.md) and [absolute](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/randomized-and-low-rank-approximation/RA-13/solution.md) error.
-[The threshold paper](TraceThresholds.md) gives replacement
+[The threshold paper](https://yanshaoqwq.github.io/gln-corollaries/papers/gaussian-trace-estimation-thresholds/) gives replacement
 bounds with sharp first-order constants for arbitrary pairs,
 a three-exponential counterexample and sharpness tests for
 individual tails along paths to the extremal spectra.
@@ -554,7 +554,7 @@ See the [verification record](TraceThresholdsVerification.md),
 
 [Eriksson](https://airr.science/papers/ARR-2026-1598PK68ZV86TVZ5/) determined the minimum probability of
 exceeding the mean. For signed noncentral gamma sums of
-variance one, [the skewness comparison](GammaSigns.md)
+variance one, [the skewness comparison](https://yanshaoqwq.github.io/gln-corollaries/papers/noncentral-gamma-tail-crossings/)
 relates the excess to a third moment. The first shifts
 of the two crossings as the minimum shape grows
 have sharp range $[2\sqrt2-3,1)$ after scaling by the square
@@ -566,7 +566,7 @@ See the [verification record](GammaSignsVerification.md),
 
 ## How many Gaussian measurements suffice for two crossings?
 
-[The explicit crossing theorem](GammaCrossings.md) interlaces
+[The explicit crossing theorem](https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-density-crossings/) interlaces
 two survival crossings with three density crossings against
 the standardized gamma reference, apart from equality. Shape
 five suffices, or two in the central case. For repeated
@@ -579,7 +579,7 @@ See the [verification record](GammaCrossingsVerification.md),
 ## Which quadratic polynomials are extremal at fixed skewness?
 
 For a centered Gaussian quadratic polynomial of variance one,
-[the fourth-order comparison](GammaOrder.md) gives sharp lower
+[the fourth-order comparison](https://yanshaoqwq.github.io/gln-corollaries/papers/fourth-convex-order-skewness/) gives sharp lower
 and upper bounds for every test with convex second derivative.
 A polynomial in one normal variable and a weighted difference of
 two squares attain them. At zero skewness the two laws are a
@@ -654,9 +654,9 @@ See the [verification record](NoncentralCompressionVerification.md),
 
 | Result | Written proof | Lean verification |
 |---|---|---|
-| Restriction from A₇ to A₆ gives a common rank-nine summand. The remaining rank-five pair still matches at density **7/9**. | [Point stabilizer](PointStabilizer.md) | [PointStabilizer.lean](PointStabilizer.lean) |
-| Two icosahedral rank-three forms over infinitely many real quadratic fields match at density **3/5**. Their polynomials agree modulo √5 at every finite place. | [Icosahedral pair](Icosahedral.md) | [Icosahedral.lean](Icosahedral.lean) |
-| For complementary words as the length grows, ordinary trace matching tends to **1** and full polynomial matching tends to **0**. The argument also gives examples over a fixed number field if finite ramification is allowed. | [Trace gap](TraceGap.md) | [TraceGap.lean](TraceGap.lean) |
+| Restriction from A₇ to A₆ gives a common rank-nine summand. The remaining rank-five pair still matches at density **7/9**. | [Point stabilizer](https://yanshaoqwq.github.io/gln-corollaries/papers/alternating-groups-point-stabilizer/) | [PointStabilizer.lean](PointStabilizer.lean) |
+| Two icosahedral rank-three forms over infinitely many real quadratic fields match at density **3/5**. Their polynomials agree modulo √5 at every finite place. | [Icosahedral pair](https://yanshaoqwq.github.io/gln-corollaries/papers/icosahedral-cusp-forms/) | [Icosahedral.lean](Icosahedral.lean) |
+| For complementary words as the length grows, ordinary trace matching tends to **1** and full polynomial matching tends to **0**. The argument also gives examples over a fixed number field if finite ramification is allowed. | [Trace gap](https://yanshaoqwq.github.io/gln-corollaries/papers/trace-vs-euler-factor-matching/) | [TraceGap.lean](TraceGap.lean) |
 
 ## Artin input and conventions
 
@@ -904,8 +904,8 @@ From this directory with Node.js 22, run `node verify-walji.cjs`. The [script](v
 
 Run `node verify-tower.mjs` to reproduce the [explicit field](ClassTower.md#a-reproducible-instance). The [script](verify-tower.mjs) certifies the 256 auxiliary primes and checks all 321 specified discriminant valuations with exact integers. This calculation may take several minutes.
 
-For [the finite sign bound](PsiChanges.md), run `node PsiCertificate/verify.cjs` and `node PsiCertificate/test.cjs` with Node.js 22. The [certificate](PsiCertificate/README.md) checks zero brackets, Bessel bounds and quadrature. The [tests](PsiCertificate/test.cjs) cover rounding and other finite checks. The integer exclusion (B) remains an external input.
+For [the finite sign bound](https://yanshaoqwq.github.io/gln-corollaries/papers/chebyshev-psi-sign-changes/), run `node PsiCertificate/verify.cjs` and `node PsiCertificate/test.cjs` with Node.js 22. The [certificate](PsiCertificate/README.md) checks zero brackets, Bessel bounds and quadrature. The [tests](PsiCertificate/test.cjs) cover rounding and other finite checks. The integer exclusion (B) remains an external input.
 
-For [small increments](PsiIncrements.md), run `node verify-increments.cjs` with Node.js 22. The [verifier](verify-increments.cjs) bounds the resonance integral using integer arithmetic. The proof requires RH and the infinite condition (D). Neither follows from the finite certificate.
+For [small increments](https://yanshaoqwq.github.io/gln-corollaries/papers/chebyshev-error-short-increments/), run `node verify-increments.cjs` with Node.js 22. The [verifier](verify-increments.cjs) bounds the resonance integral using integer arithmetic. The proof requires RH and the infinite condition (D). Neither follows from the finite certificate.
 
 See [Related work and search scope](RELATED.md) for references and limitations.
