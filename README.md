@@ -560,6 +560,20 @@ with any positive lower bound on the shapes.
 See the [verification record](GammaOrderVerification.md),
 [Lean proofs](GammaOrder.lean) and [finite checks](GammaOrderChecks.py).
 
+## Can a fifth moment be isolated?
+
+For centered signed sums of independent central gamma variables
+with optional normal noise and a positive lower bound on the shapes,
+[the fifth moment range](GammaFifth.md) at fixed first four moments
+is one or two closed intervals. One interval can be a single point.
+An algebraic test decides when there is a gap. Three terms suffice
+for every attainable value and are sometimes necessary, even for
+data from a quadratic form in three real normals. The two outer
+laws also extremize every fourth power of a positive part and give
+the diameter in the fifth Zolotarev metric.
+See the [verification record](GammaFifthVerification.md),
+[Lean proofs](GammaFifth.lean) and [finite checks](GammaFifthChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |

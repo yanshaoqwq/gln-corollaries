@@ -480,6 +480,20 @@ yields two attainable endpoints under a shape constraint.
 For the relation to moment fitting and Gaussian chaos inequalities
 see the [verification record](GammaOrderVerification.md).
 
+## Fifth moments with a lower bound on gamma shapes
+
+[Principal representations](https://arxiv.org/abs/1306.4872v1)
+give moment extrema on a prescribed interval.
+[Clark](https://arxiv.org/abs/2610.19233v2) uses Gauss quadrature
+for gamma fitting of Bessel exit times. In the centered signed
+problem, a shape floor constrains the mass at each nonzero scale.
+[The fifth moment paper](GammaFifth.md) finds the sharp support
+bound, determines which excluded two-node values are recovered
+by three terms and distinguishes two cases for the distance across
+a gap. See the [verification record](GammaFifthVerification.md)
+for the comparison with earlier results on power sums and
+higher convex orders.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
