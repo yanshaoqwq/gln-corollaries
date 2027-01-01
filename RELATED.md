@@ -422,6 +422,22 @@ the extension asked about in §4 of the simplex paper.
 also describes the deepest point for parameters near symmetry.
 See the [proof checks](DirichletDepthVerification.md).
 
+## Thresholds for Gaussian trace estimation
+
+[Hallman](https://arxiv.org/abs/2411.15454v1) reduces pairwise
+comparisons to modes and inflections of augmented gamma sums.
+[Roosta-Khorasani and Székely](https://arxiv.org/abs/1601.04731v1)
+give the earlier majorization result for nonnegative weights.
+Using [Kwaśnicki's bell-shape result](https://arxiv.org/pdf/1710.11023v3#page=3),
+[the threshold paper](TraceThresholds.md) bounds the mode and
+both changes of convexity by evaluating convolution identities
+at a density maximum and a slope extremum. Two of Hallman's
+general upper cutoffs fail even for positive scales. Transfers
+from a smallest positive coefficient and a separate treatment
+of negative weights give both proposed cutoffs for the
+[trace estimator](TraceThresholds.md#6-trace-estimation).
+See the [proof checks](TraceThresholdsVerification.md).
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.

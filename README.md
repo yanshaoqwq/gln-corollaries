@@ -508,6 +508,18 @@ sharp bounds for prescribed signs and the quadratic expansion
 of depth near the mean. See the [verification record](DirichletDepthVerification.md),
 [Lean proofs](DirichletDepth.lean) and [finite tests](DirichletDepthChecks.py).
 
+## Where do the extremal bounds for Gaussian trace estimation hold?
+
+[The trace thresholds](TraceThresholds.md) prove
+[Hallman's Conjectures 3 and 4](https://arxiv.org/pdf/2411.15454v1#page=11)
+for relative and absolute error. Three exponentials of scales
+$1,1,1/2$ disprove the two proposed upper bounds in
+Conjectures 1 and 2. The lower mode bound holds. The proof
+gives replacement bounds with sharp first-order constants
+and explains why smaller cutoffs suffice for comparisons
+with the extremal spectra. See the [verification record](TraceThresholdsVerification.md),
+[Lean proofs](TraceThresholds.lean) and [finite checks](TraceThresholdsChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |
