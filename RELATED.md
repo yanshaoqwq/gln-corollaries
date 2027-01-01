@@ -509,6 +509,26 @@ trigonometric moment matrices for Gaussian mixtures in
 The [verification record](GammaCompressionVerification.md)
 details the different constraints, metrics and proofs.
 
+## Exact fitting with noncentral parameters
+
+[Noncentral compression](NoncentralCompression.md) matches
+$2N$ nontrivial cumulants of a centered law with $N$ terms.
+An inward movement at a central scale and a noncentral mass
+cancel to first order. Their second variation realizes a
+signed Hermite interpolation direction, keeping the original
+shapes. A squared nodal polynomial rules out another moment
+in general, even allowing arbitrary positive fitted shapes.
+
+[Clark](https://arxiv.org/abs/2610.19233v2) uses Gaussian
+quadrature for Bessel exit times. The [spectral approximation
+project](https://github.com/satoof2/gaussian-quadratic-compression/blob/cedf3300821be2b1d54d004644dad2ae651b6283/docs/proof.md)
+uses arbitrary positive real degrees of freedom to approximate
+a joint law. [Ahmed et al., §3.5.1](https://arxiv.org/abs/2605.09577v1)
+also discuss high-order fitting by gamma mixtures. See the
+[verification record](NoncentralCompressionVerification.md)
+for the comparison with independent sums, the scope of the
+proofs and the search limits.
+
 ## Uniform recovery from moments
 
 [Nourdin and Poly](https://arxiv.org/abs/1205.2682v4) analyze

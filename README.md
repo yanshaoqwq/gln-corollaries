@@ -605,6 +605,21 @@ noncentral gamma sums with a shape floor.
 See the [verification record](GammaStabilityVerification.md),
 [Lean proofs](GammaStability.lean) and [finite checks](GammaStabilityChecks.py).
 
+## How many moments can a noncentral fit match exactly?
+
+[Noncentral gamma compression](NoncentralCompression.md) matches
+through order $2N+1$ with $N$ terms. A normal counts once.
+The fit can keep each original shape and move each scale along
+its segment toward zero. This applies to signed sums and to
+Gaussian quadratic polynomials with linear terms. Matching one
+more moment can require another term, even with unrestricted
+positive fitted shapes. A separate fit retaining the largest
+scales gives total variation error $O(\rho^N)$ for Gaussian
+quadratics, where $\rho^3+\rho^2+\rho=1$ and $\rho>0$.
+See the [verification record](NoncentralCompressionVerification.md),
+[Lean proofs](NoncentralCompression.lean) and
+[exact finite checks](NoncentralCompressionChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |
