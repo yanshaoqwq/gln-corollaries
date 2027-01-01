@@ -322,6 +322,20 @@ use Fourier optimization to study prime gaps. Here the
 gives a sufficiently fine mesh. The counterexample without the
 archimedean condition also works for all integer logarithms.
 
+## Tail weights and samples in a progression
+
+[The prime moment paper](PrimeMoments.md) improves on the
+logarithmic weight in [SampledPoles](SampledPoles.md) by comparing
+a weighted prime measure to Lebesgue measure above a cutoff
+depending on the observation point.
+[Carneiro, Milinovich, Quesada-Herrera and Ramos](https://arxiv.org/abs/2404.08380)
+apply Fourier optimization to the least prime in a progression.
+Here the progression specifies which samples of the test have
+a sign. The sharp tail order uses only the zeta case of
+[the fixed zero-free half-plane input](PrimeMoments.md#1-definitions-and-results).
+Growing moduli use the uniform Dirichlet clause. The counterexamples
+and the larger sufficient weights are unconditional.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.

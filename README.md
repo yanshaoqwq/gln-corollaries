@@ -405,6 +405,25 @@ width that rules out this construction. See the
 [verification record](SampledPolesVerification.md),
 [Lean proofs](SampledPoles.lean) and [numerical tests](SampledPolesChecks.py).
 
+## How much tail control do prime samples need?
+
+[The prime moment bounds](PrimeMoments.md) show that a fixed zero-free
+half-plane for the Riemann zeta function makes $\log\log t$ the
+sharp order of the weight on the real tail. It controls the modulus
+on the whole closed strip. Necessity holds unconditionally even for
+all integer logarithms. The paper also gives unconditional sufficient
+weights for the strip and for the pole alone.
+
+With a uniform fixed zero-free half-plane for Dirichlet $L$-functions,
+a single reduced class of primes modulo $d$ suffices when
+$\log d\le cE$, where $E$ is the sector growth scale. Under the
+same hypothesis the resulting prime weights are equidistributed
+in this range when all the large-prime signs hold and the weighted
+tail is small. A perturbation supported in two frequency intervals
+gives counterexamples for $\log d\ge CE$.
+See the [verification record](PrimeMomentsVerification.md),
+[Lean proofs](PrimeMoments.lean) and [numerical tests](PrimeMomentsChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |
