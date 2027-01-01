@@ -509,6 +509,20 @@ trigonometric moment matrices for Gaussian mixtures in
 The [verification record](GammaCompressionVerification.md)
 details the different constraints, metrics and proofs.
 
+## Uniform recovery from moments
+
+[Nourdin and Poly](https://arxiv.org/abs/1205.2682v4) analyze
+convergence in total variation on Wiener chaos. For a quantitative
+bound toward a fixed second chaos target see
+[Arras, Azmoodeh, Poly and Swan](https://arxiv.org/abs/1704.01376v2).
+[Do and Dao](https://arxiv.org/abs/2611.36890v1) give sharp
+moment recovery rates for Gaussian location mixtures.
+[Moment stability](GammaStability.md) bounds total variation
+between two varying noncentral gamma sums without a common
+smoothing kernel. The [verification record](GammaStabilityVerification.md)
+compares the hypotheses and distinguishes the mathematical
+precision threshold from computational or sampling costs.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.

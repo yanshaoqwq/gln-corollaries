@@ -589,6 +589,22 @@ multiplicities, including the parity effect of a two-sided cap.
 See the [verification record](GammaCompressionVerification.md),
 [Lean proofs](GammaCompression.lean) and [finite checks](GammaCompressionChecks.py).
 
+## What can noisy moments recover about a quadratic polynomial?
+
+[Moment stability](GammaStability.md) compares any two centered
+variance-one Gaussian quadratic polynomials, allowing arbitrary
+linear terms. Matching moments through order $n+2$ gives total
+variation distance $O(e^{-cn})$ independently of dimension.
+For normalized moments with a common absolute error budget,
+exponential accuracy requires and is guaranteed by order $n^2$
+bits per entry. With a fixed positive floor on independent normal
+variance this drops to order $n\log n$. The paper gives the
+transition, including sharp orders in the exponent for recovery
+from a fixed frequency interval. The results cover signed
+noncentral gamma sums with a shape floor.
+See the [verification record](GammaStabilityVerification.md),
+[Lean proofs](GammaStability.lean) and [finite checks](GammaStabilityChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |
