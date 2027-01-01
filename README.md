@@ -371,6 +371,27 @@ See the [verification record](ButterflyVerification.md),
 
 Put $W=n+\log D$ for a number field of degree $n$ and absolute discriminant $D$. [Separated low zeros of Dedekind zeta functions](SeparatedDedekind.md) gives $\gg_\delta\log\log W$ complex zeros in $0<\gamma<(1+\delta)\pi/(4\log\log W)$, pairwise farther apart than $W^{-\varepsilon}$ for fixed $\delta,\varepsilon>0$ and all sufficiently large $W$. This is unconditional even for bounded root discriminant. The paper also counts multiplicity outside prescribed disks and a band around the real axis. See the [verification record](SeparatedDedekindVerification.md), [Lean proofs](SeparatedDedekind.lean) and [finite tests](SeparatedDedekindChecks.py).
 
+## What does a sector sign cost in the explicit formula?
+
+[Fourier tests on sectors](SectorTests.md) gives matching upper and lower
+bounds for the logarithm of the normalized pole value. With a sector
+of opening $\pi/q$, a real cutoff at one and the Fourier sign required
+for $|u|\ge(\log 2)/R$, the order for the Dedekind test is
+
+$$
+ R^{q/(q-1)}
+ \left(1+\log\left(1+\int_1^R x^{2-q}\,dx\right)\right).
+$$
+
+The change at $q=3$ persists for growth on a disk with just one
+Fourier difference. For a difference of order $2m$ it moves to
+$q=2m+1$. The arithmetic application counts at least
+$W^{1-\varepsilon}$ nonreal zeros with positive ordinate and
+multiplicity in a [butterfly region](SectorTests.md#5-applying-the-tests-to-number-fields)
+for $W=n+\log D$ sufficiently large, even with bounded root
+discriminant. See the [verification record](SectorTestsVerification.md),
+[Lean proofs](SectorTests.lean) and [numerical tests](SectorTestsChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |

@@ -291,6 +291,25 @@ the comparison.
 
 For fields of growing degree with bounded root discriminant, the parameter $X$ above can remain bounded at height zero. [Separated low zeros of Dedekind zeta functions](SeparatedDedekind.md) instead uses $W=n+\log D$. At the shrinking scale of [the strip estimate](StripZeros.md), it gives $\gg_\delta\log\log W$ separated points and a lower bound for the multiplicity remaining after disk deletions. Different points may have equal ordinates. The argument replaces low poles by hyperbolic cotangents and chooses a positive average of Taylor truncations. The polynomial for one conjugate pair uses the classical degree in [Kepka and Korbelář, Theorem 2.2](https://arxiv.org/pdf/1210.6868v1#page=3).
 
+## Sector signs and the cost of the pole
+
+[Gorbachev, Ivanov and Tikhonov](https://arxiv.org/pdf/1904.11328v1#page=1)
+optimize a sign-change radius times bandwidth under positive
+definiteness and moment conditions. [Carneiro, Ismoilov and Ramos](https://arxiv.org/abs/2408.01186v1)
+treat a bandlimited sign problem with integration against a measure.
+[Fourier tests on sectors](SectorTests.md) imposes a sign on the real
+part in two complex sectors and one Fourier difference at a shrinking
+mesh. The quantity minimized is logarithmic growth on a disk or,
+under extra frequency signs, at a specified imaginary point.
+
+For Dedekind zeta functions the construction works for all fields
+with $n+\log D$ large. The central width shrinks faster than the
+height in the [strip estimate](StripZeros.md), but the wings permit
+higher zeros off the line. The count includes multiplicity.
+[The comparison in §6](SectorTests.md#6-comparisons-and-limitations)
+explains the distinction from the separation results and the scope
+of the lower bound for test functions.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
