@@ -453,6 +453,21 @@ and the maximum modulus of its transform.
 See the [verification record](PoleCurveVerification.md),
 [Lean proofs](PoleCurve.lean) and [numerical tests](PoleCurveChecks.py).
 
+## How short can the positive set be under a power weight?
+
+Let $p>-1$. Consider nonzero real entire functions of type at
+most two, integrable with nonnegative integral against
+$|x|^p\,dx$. [The length theorem](BesselLengths.md) gives
+the infimum of the ordinary length of the positive set.
+For $0<p<2$ it is the gap between the first two positive zeros
+of $J_{(p-1)/2}$. For $p>2$ the infimum is $\pi$ and no test
+attains it. For small excess length $\varepsilon$, a single
+component accounts for all but $O_p(\varepsilon)$ of the length,
+and the normalized function is within $O_p(\sqrt{\varepsilon})$
+of an explicit profile in weighted $L^1$.
+See the [verification record](BesselLengthsVerification.md),
+[Lean proofs](BesselLengths.lean) and [numerical tests](BesselLengthsChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |

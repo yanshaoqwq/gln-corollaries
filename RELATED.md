@@ -360,6 +360,20 @@ bound up to the [cancellation threshold](MissingSigns.md).
 See [the weighted consequence](PoleCurve.md#8-a-weighted-consequence-and-comparisons)
 and the [verification record](PoleCurveVerification.md).
 
+## Power weights and the length of the positive set
+
+[Carneiro, Ismoilov and Ramos, Corollary 5](https://arxiv.org/pdf/2408.01186v1#page=8)
+give the sharp radius about zero for power weights.
+[Ramos, Corollary 7](https://arxiv.org/pdf/2404.07832v1#page=22)
+gives a kernel equation for the multiplication problem at any
+fixed center. [The length theorem](BesselLengths.md) optimizes
+over all locations and allows disconnected positive sets of
+finite length. The stability argument uses the same nonnegative
+factor for every right endpoint. For powers above two it gives
+a sharp lower bound on how far a near-minimizer must move.
+See [§8](BesselLengths.md#8-comparisons) and
+[the verification record](BesselLengthsVerification.md).
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
