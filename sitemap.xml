@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://yanshaoqwq.github.io/gln-corollaries/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/problems/</loc></url>
   <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/k3-picard-rank-jumps/</loc></url>
   <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/frobenius-angle-poisson/</loc></url>
   <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/exceptional-tate-self-powers/</loc></url>
@@ -15,4 +16,46 @@
   <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-sum-compression/</loc></url>
   <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/noisy-moments-gaussian-quadratics/</loc></url>
   <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/noncentral-gamma-moment-matching/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/chebyshev-psi-sign-changes/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/chebyshev-error-short-increments/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/simple-zeta-zero-derivative-moments/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/generalized-sun-inequality/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/sun-profile-maximizer/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/monogenic-cubic-fields/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/binary-cubic-forms-prime-values/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/prescribed-radicals-abc/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/martin-simpson-radical-limits/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/prime-ideal-races-higher-roots/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/minimum-group-order-higher-roots/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/metabelian-prime-root-counts/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/chebotarev-prime-race-first-lead/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/sato-tate-division-fields/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/greatest-prime-factor-race/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/walji-gl3-trace-disagreement/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/unramified-alternating-extensions/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/critical-density-prime-traces/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/hecke-spectrum-quintic-field/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/quadratic-twists-edge-values/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/zeta-zeros-poles-cancellation/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/joint-sato-tate-growing-dimension/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/class-field-tower-euler-matching/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/least-distinguishing-prime/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/icosahedral-cusp-forms/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/alternating-groups-point-stabilizer/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/trace-vs-euler-factor-matching/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/low-dedekind-zeros-erh/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/unconditional-low-dedekind-zeros/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/separated-zeros-short-intervals/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/littlewood-gap-butterfly-regions/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/separated-low-dedekind-zeros/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/sector-signs-explicit-formula/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/prime-samples-fourier-signs/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/prime-sampling-tail-weights/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/missing-prime-fourier-signs/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/sharp-pole-bound-missing-signs/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/dirichlet-distribution-tukey-depth/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/gaussian-trace-estimation-thresholds/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/noncentral-gamma-tail-crossings/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-density-crossings/</loc></url>
+  <url><loc>https://yanshaoqwq.github.io/gln-corollaries/papers/fourth-convex-order-skewness/</loc></url>
 </urlset>

@@ -3,11 +3,12 @@
   "author": "yanshao",
   "disclosure": "All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.",
   "disclosure_zh": "声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。",
-  "collection": {
+  "selected_collection": {
     "@type": "Collection",
     "name": "Frobenius angles and Tate classes, low zeros, positive sets, and Gaussian quadratic forms",
     "url": "https://github.com/yanshaoqwq/gln-corollaries/releases/tag/selected-v1.0.0"
   },
+  "problems": "https://yanshaoqwq.github.io/gln-corollaries/problems/",
   "papers": [
     {
       "title": "Prescribed Frobenius angles, excess Picard rank and interval discrepancy",
@@ -22,14 +23,51 @@
         "Sato–Tate discrepancy",
         "prescribed Frobenius angles",
         "SO(2r+1)",
-        "皮卡数跃升 弗罗贝尼乌斯角"
+        "Néron–Severi rank",
+        "Pham",
+        "皮卡数跃升 弗罗贝尼乌斯角 K3 曲面 皮卡数跳跃 皮卡秩跃升"
       ],
       "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/k3-picard-rank-jumps/",
       "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/K3SparsePicard/SparsePicard.md",
+      "selected": true,
       "number": "01",
+      "date": "2027-01-01",
       "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/k3-picard-rank-jumps/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/k3-picard-rank-jumps/citation.bib",
       "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/K3SparsePicard/VERIFICATION.md",
-      "abstract": "For the two rank-one quartic K3 surfaces of Costa and Tschinkel, the paper gives a conditional upper bound for the proportion of good primes up to B at which the geometric Picard number exceeds two. Under analytic hypothesis (H) the bound is a surface-dependent constant times B^(−1/40) (log(2B))^(1/20). The compact group argument estimates the cost of a prescribed angle even when target angles collide. The lower bound and the conjectural asymptotic remain open here."
+      "abstract": "For the two rank-one quartic K3 surfaces of Costa and Tschinkel, the paper gives a conditional upper bound for the proportion of good primes up to B at which the geometric Picard number exceeds two. Under analytic hypothesis (H) the bound is a surface-dependent constant times B^(−1/40) (log(2B))^(1/20). The compact group argument estimates the cost of a prescribed angle even when target angles collide. The lower bound and the conjectural asymptotic remain open here.",
+      "related_questions": [
+        {
+          "label": "Pham §8(4) · Effective Sato–Tate interval discrepancy",
+          "kind": "Conditional result",
+          "note": "The interval estimate uses hypothesis (H). The question on lower bounds in §8(5) remains separate.",
+          "url": "https://hexagonmath.org/pdf/2612.09323v2"
+        },
+        {
+          "label": "Costa and Tschinkel · K3 surfaces in Examples 1 and 2",
+          "kind": "Application",
+          "note": "The application bounds the frequency of Picard numbers greater than two for these two surfaces under (H).",
+          "url": "https://arxiv.org/abs/1405.2265v1"
+        }
+      ],
+      "cited_identifiers": [
+        "2610.36464v2",
+        "2002.08807v2",
+        "2612.09214v1",
+        "1111.4117v1",
+        "2309.08848v1",
+        "1405.2265v1",
+        "2610.42022v3",
+        "2612.11455v1",
+        "2610.06888v1",
+        "1512.02540v1",
+        "10.1017/fms.2016.23",
+        "10.1017/fms.2020.2",
+        "1301.6326v3",
+        "10.5281/zenodo.25796165",
+        "2612.09323v2",
+        "2311.05116v4"
+      ]
     },
     {
       "title": "Poisson approximation for near relations among Frobenius angles",
@@ -43,14 +81,38 @@
         "compound Poisson law",
         "marked point process",
         "near integer relations",
-        "泊松逼近 重复命中 近似关系"
+        "approximate integer relations",
+        "torus",
+        "泊松逼近 重复命中 近似关系 弗罗贝尼乌斯角近似关系 泊松分布"
       ],
       "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/frobenius-angle-poisson/",
       "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/RareRelations/PoissonRelations.md",
+      "selected": true,
       "number": "02",
+      "date": "2027-01-01",
       "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/frobenius-angle-poisson/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/frobenius-angle-poisson/citation.bib",
       "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/RareRelations/VERIFICATION.md",
-      "abstract": "An integer relation can be detected at several heights. This paper counts a primitive hit at its first detection and estimates the total variation error in a marked Poisson approximation. It treats irregular grids and continuous scans, and gives a cluster law for nonprimitive multiples. The torus results are unconditional. The application to primes uses analytic hypothesis (H) in Paper 01."
+      "abstract": "An integer relation can be detected at several heights. This paper counts a primitive hit at its first detection and estimates the total variation error in a marked Poisson approximation. It treats irregular grids and continuous scans, and gives a cluster law for nonprimitive multiples. The torus results are unconditional. The application to primes uses analytic hypothesis (H) in Paper 01.",
+      "related_questions": [
+        {
+          "label": "Li · Frobenius relation lattices and powers of K3 surfaces",
+          "kind": "Related work",
+          "note": "Li studies exact relations modulo torsion. This manuscript counts near relations at several heights.",
+          "url": "https://zenodo.org/records/25220153"
+        }
+      ],
+      "cited_identifiers": [
+        "1211.4323v3",
+        "2103.08382v1",
+        "1605.00311v1",
+        "2201.05116v1",
+        "2608.23401v2",
+        "1904.07582v2",
+        "2401.02747v3",
+        "25220153",
+        "2301.12823v2"
+      ]
     },
     {
       "title": "How late can exceptional Tate classes first appear on a self-power?",
@@ -64,14 +126,40 @@
         "divisor algebra",
         "angle rank",
         "CM Hodge classes",
-        "有限域 阿贝尔簇 自乘 例外泰特类"
+        "Zarhin",
+        "Kedlaya",
+        "divisor classes",
+        "Tate conjecture",
+        "有限域 阿贝尔簇 自乘 例外泰特类 除子类 泰特猜想"
       ],
       "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/exceptional-tate-self-powers/",
       "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/FirstPower/FirstPower.md",
+      "selected": true,
       "number": "03",
+      "date": "2027-01-01",
       "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/exceptional-tate-self-powers/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/exceptional-tate-self-powers/citation.bib",
       "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/FirstPower/VERIFICATION.md",
-      "abstract": "For ordinary absolutely simple abelian varieties, the paper studies the first self-power with a geometric rational Tate class outside the algebra generated by divisors. It constructs large delays in dimensions that are powers of two and compares the first exceptional power with the least codimension of failure. Paper 04 strengthens the general bounds. Exceptionality concerns generation by divisors."
+      "abstract": "For ordinary absolutely simple abelian varieties, the paper studies the first self-power with a geometric rational Tate class outside the algebra generated by divisors. It constructs large delays in dimensions that are powers of two and compares the first exceptional power with the least codimension of failure. Paper 04 strengthens the general bounds. Exceptionality concerns generation by divisors.",
+      "related_questions": [
+        {
+          "label": "Zarhin · Tate classes on self-products, Theorem 1.8",
+          "kind": "Quantitative question",
+          "note": "How late can the first exceptional class appear as the dimension varies? The manuscript constructs examples with long delays.",
+          "url": "https://arxiv.org/abs/2005.04478v6"
+        }
+      ],
+      "cited_identifiers": [
+        "2005.04478v6",
+        "10.5802/aif.3724",
+        "2112.02455v3",
+        "2505.09589v1",
+        "10.5281/zenodo.25686142",
+        "2612.03733",
+        "10.5281/zenodo.25511004",
+        "10.5802/jtnb.1215",
+        "10.1007/BF01404549"
+      ]
     },
     {
       "title": "The first exceptional self-power in every prime-power dimension",
@@ -85,14 +173,36 @@
         "CM abelian varieties",
         "Hodge classes",
         "self-powers",
-        "素数幂维数 霍奇类"
+        "Zarhin",
+        "detection of exceptional Tate classes",
+        "素数幂维数 霍奇类 有限域 阿贝尔簇 泰特类"
       ],
       "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/prime-power-tate-classes/",
       "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/FirstPower/AllDimensions/Powers.md",
+      "selected": true,
       "number": "04",
+      "date": "2027-01-01",
       "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/prime-power-tate-classes/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/prime-power-tate-classes/citation.bib",
       "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/FirstPower/AllDimensions/VERIFICATION.md",
-      "abstract": "The paper bounds the largest finite first exceptional power in every dimension, uniformly in the characteristic. For a fixed prime s and dimension sᵃ it derives a leading term for the logarithm of that maximum. It also constructs cases in which the least exceptional codimension is first attained at twice the first exceptional power. The results have analogues for simple complex CM varieties."
+      "abstract": "The paper bounds the largest finite first exceptional power in every dimension, uniformly in the characteristic. For a fixed prime s and dimension sᵃ it derives a leading term for the logarithm of that maximum. It also constructs cases in which the least exceptional codimension is first attained at twice the first exceptional power. The results have analogues for simple complex CM varieties.",
+      "related_questions": [
+        {
+          "label": "Zarhin · Finite detection on self-products",
+          "kind": "Quantitative question",
+          "note": "The manuscript gives bounds in general dimension and a leading asymptotic in prime-power dimensions.",
+          "url": "https://arxiv.org/abs/2005.04478v6"
+        }
+      ],
+      "cited_identifiers": [
+        "2005.04478v6",
+        "10.5802/aif.3724",
+        "2112.02455v3",
+        "10.5281/zenodo.25686142",
+        "10.5281/zenodo.23293296",
+        "10.5281/zenodo.25220153",
+        "10.5802/jtnb.1215"
+      ]
     },
     {
       "title": "Five exceptional Tate polynomials in dimension 27",
@@ -107,14 +217,31 @@
         "codimension 9",
         "Frobenius fields",
         "angle rank",
-        "27 维 例外泰特类 生成多项式"
+        "Tate generating polynomials",
+        "first exceptional codimension",
+        "27 维 例外泰特类 生成多项式 泰特多项式 例外泰特类"
       ],
       "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/tate-polynomials-dimension-27/",
       "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/FirstPower/Dimension27/Dimension27.md",
+      "selected": true,
       "number": "05",
+      "date": "2027-01-01",
       "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/tate-polynomials-dimension-27/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/tate-polynomials-dimension-27/citation.bib",
       "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/FirstPower/Dimension27/VERIFICATION.md",
-      "abstract": "Wei Xie asked which generating polynomials occur when the first exceptional Tate classes appear as late as possible in dimension 27. For ordinary absolutely simple abelian varieties in this case, the paper lists five polynomials and six polynomial–rank pairs. It also separates the possible Galois groups when the Frobenius field is normal. Exact enumeration supports the classification, which concerns generation by divisors and makes no claim of nonalgebraicity."
+      "abstract": "Wei Xie asked which generating polynomials occur when the first exceptional Tate classes appear as late as possible in dimension 27. For ordinary absolutely simple abelian varieties in this case, the paper lists five polynomials and six polynomial–rank pairs. It also separates the possible Galois groups when the Frobenius field is normal. Exact enumeration supports the classification, which concerns generation by divisors and makes no claim of nonalgebraicity.",
+      "related_questions": [
+        {
+          "label": "Wei Xie · Question on generating polynomials, p. 56",
+          "kind": "Classification",
+          "note": "The dimension is 27 and the first exceptional codimension is nine. The paper gives three further polynomials and a proposed exhaustive list of five.",
+          "url": "https://doi.org/10.5281/zenodo.25686142"
+        }
+      ],
+      "cited_identifiers": [
+        "10.5281/zenodo.25686142",
+        "10.5802/jtnb.1215"
+      ]
     },
     {
       "title": "The three largest first zero heights of Dedekind zeta functions",
@@ -128,14 +255,36 @@
         "quadratic discriminants",
         "number fields",
         "explicit formula",
-        "戴德金ζ函数 首零高度 最低零点"
+        "Odlyzko",
+        "Zhao",
+        "first nontrivial zero",
+        "lowest nontrivial zero",
+        "戴德金ζ函数 首零高度 最低零点 最小正零点 首个零点"
       ],
       "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/largest-dedekind-first-zeros/",
       "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/FirstHeights.md",
+      "selected": true,
       "number": "06",
+      "date": "2027-01-01",
       "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/largest-dedekind-first-zeros/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/largest-dedekind-first-zeros/citation.bib",
       "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/FirstHeightsVerification.md",
-      "abstract": "Among number fields of degree at least two, the three largest first positive zero heights are attained by the quadratic fields of discriminants −3, 5 and −4. The paper gives the same order for the least absolute height, counts real zeros in that convention and proves that every other field in the range has a zero of ordinate between one half and six. The argument does not assume the Riemann hypothesis."
+      "abstract": "Among number fields of degree at least two, the three largest first positive zero heights are attained by the quadratic fields of discriminants −3, 5 and −4. The paper gives the same order for the least absolute height, counts real zeros in that convention and proves that every other field in the range has a zero of ordinate between one half and six. The argument does not assume the Riemann hypothesis.",
+      "related_questions": [
+        {
+          "label": "Zhao §6 · Least conductor cutoff for a low Dirichlet zero",
+          "kind": "Special case",
+          "note": "Includes the conductor cutoff at height six alongside the main result on Dedekind zeta functions.",
+          "url": "https://arxiv.org/pdf/2503.15832v2#page=22"
+        }
+      ],
+      "cited_identifiers": [
+        "2503.15832v2",
+        "1211.5996v2",
+        "2610.16010v2",
+        "2401.10936v1",
+        "2005.02989"
+      ]
     },
     {
       "title": "Sharp conductor cutoffs for the lowest Dirichlet zero from height two onwards",
@@ -151,14 +300,34 @@
         "Conrey labels",
         "Q(2)=242",
         "conductor 241",
-        "狄利克雷特征 最低零点 导子界"
+        "lowest Dirichlet zero",
+        "first nontrivial zero",
+        "L(s,χ)",
+        "狄利克雷特征 最低零点 导子界 最小导子 狄利克雷L函数"
       ],
       "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/dirichlet-zero-conductor-cutoffs/",
       "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/DirichletCutoffs.md",
+      "selected": true,
       "number": "07",
+      "date": "2027-01-01",
       "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/dirichlet-zero-conductor-cutoffs/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/dirichlet-zero-conductor-cutoffs/citation.bib",
       "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/DirichletCutoffsVerification.md",
-      "abstract": "For primitive Dirichlet characters of conductor greater than one the paper obtains Q(2) = 242, classifies the 247 exceptional characters and gives a cutoff table for all real heights at least two. The proof combines a reflected rational function with certified finite calculations. The nonreal-zero variant uses Platt’s theorems. Neither assertion requires GRH. At height one the paper gives an upper bound and leaves the optimal cutoff open."
+      "abstract": "For primitive Dirichlet characters of conductor greater than one the paper obtains Q(2) = 242, classifies the 247 exceptional characters and gives a cutoff table for all real heights at least two. The proof combines a reflected rational function with certified finite calculations. The nonreal-zero variant uses Platt’s theorems. Neither assertion requires GRH. At height one the paper gives an upper bound and leaves the optimal cutoff open.",
+      "related_questions": [
+        {
+          "label": "Zhao §6 · Least conductor cutoff for a low Dirichlet zero",
+          "kind": "Range t ≥ 2",
+          "note": "The proposed answer gives the whole cutoff function for heights of at least two. Height one remains open here.",
+          "url": "https://arxiv.org/pdf/2503.15832v2#page=22"
+        }
+      ],
+      "cited_identifiers": [
+        "2503.15832v2",
+        "2005.02989v1",
+        "2606.31441v1",
+        "1305.3087v1"
+      ]
     },
     {
       "title": "Local minima of positive area on a sphere",
@@ -172,14 +341,30 @@
         "zonal harmonics",
         "spherical caps",
         "Jacobi polynomials",
-        "球冠 尤金问题 球面调和多项式"
+        "zonal polynomials",
+        "spherical cap",
+        "球冠 尤金问题 球面调和多项式 球面帽 球面多项式 正集"
       ],
       "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/yudin-spherical-caps/",
       "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SphericalCaps.md",
+      "selected": true,
       "number": "08",
+      "date": "2027-01-01",
       "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/yudin-spherical-caps/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/yudin-spherical-caps/citation.bib",
       "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SphericalCapsVerification.md",
-      "abstract": "The paper classifies zonal local minima of positive area under arbitrary spherical polynomial perturbations. In even degree on spheres of dimension greater than two, a single cap fails the local test and two unequal caps give a better upper bound for the global problem. The classification is confined to zonal candidates. It allows perturbations that are not zonal."
+      "abstract": "The paper classifies zonal local minima of positive area under arbitrary spherical polynomial perturbations. In even degree on spheres of dimension greater than two, a single cap fails the local test and two unequal caps give a better upper bound for the global problem. The classification is confined to zonal candidates. It allows perturbations that are not zonal.",
+      "related_questions": [
+        {
+          "label": "Yudin’s problem · Ismoilov §1.6.3",
+          "kind": "Local classification",
+          "note": "Classifies zonal local minima under all spherical polynomial perturbations. The unrestricted global minimum remains open here.",
+          "url": "https://arxiv.org/abs/2606.02299v1"
+        }
+      ],
+      "cited_identifiers": [
+        "2606.02299v1"
+      ]
     },
     {
       "title": "The smallest positive set for ultraspherical weights",
@@ -194,14 +379,31 @@
         "Yudin problem",
         "Tikhanovtseva",
         "mean-zero polynomials",
-        "超球权 正集测度 零均值 极值多项式"
+        "ultraspherical polynomials",
+        "Gegenbauer polynomials",
+        "ultraspherical measure",
+        "超球权 正集测度 零均值 极值多项式 超球多项式 正值集"
       ],
       "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/ultraspherical-positive-sets/",
       "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/WeightedIntervals.md",
+      "selected": true,
       "number": "09",
+      "date": "2027-01-01",
       "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/ultraspherical-positive-sets/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/ultraspherical-positive-sets/citation.bib",
       "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/WeightedIntervalsVerification.md",
-      "abstract": "Use the same weight (1−t²)ᵅ, with α positive, both for the mean and for the measure of the positive set on [−1,1]. The paper gives the minimum for every degree and uniqueness up to reflection and positive scaling. One end interval occurs in odd degree and two unequal end intervals in even degree. For spheres this solves the corresponding global problem within the zonal class."
+      "abstract": "Use the same weight (1−t²)ᵅ, with α positive, both for the mean and for the measure of the positive set on [−1,1]. The paper gives the minimum for every degree and uniqueness up to reflection and positive scaling. One end interval occurs in odd degree and two unequal end intervals in even degree. For spheres this solves the corresponding global problem within the zonal class.",
+      "related_questions": [
+        {
+          "label": "Yudin’s problem · Ultraspherical weights",
+          "kind": "Restricted class",
+          "note": "The result determines the optimal positive set for the one-variable problem with a common weight.",
+          "url": "https://arxiv.org/pdf/2606.02299v1#page=7"
+        }
+      ],
+      "cited_identifiers": [
+        "2606.02299v1"
+      ]
     },
     {
       "title": "The length of a positive set for power weights",
@@ -216,14 +418,33 @@
         "positive set length",
         "extremizers",
         "stability",
-        "带限函数 贝塞尔零点 幂权 正集长度"
+        "Logan problem A",
+        "entire functions",
+        "band-limited",
+        "带限函数 贝塞尔零点 幂权 正集长度 带限 整函数 正值集"
       ],
       "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/bandlimited-positive-set-length/",
       "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/BesselLengths.md",
+      "selected": true,
       "number": "10",
+      "date": "2027-01-01",
       "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/bandlimited-positive-set-length/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/bandlimited-positive-set-length/citation.bib",
       "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/BesselLengthsVerification.md",
-      "abstract": "The problem minimizes ordinary length subject to a nonnegative integral against the power weight |x|ᵖ. For real entire functions of exponential type at most two the answer depends on the gaps between Bessel zeros. At exponents strictly between zero and two the optimal interval lies on one side of zero. Above two the infimum is π and is not attained. The paper treats both transition cases and quantitative stability."
+      "abstract": "The problem minimizes ordinary length subject to a nonnegative integral against the power weight |x|ᵖ. For real entire functions of exponential type at most two the answer depends on the gaps between Bessel zeros. At exponents strictly between zero and two the optimal interval lies on one side of zero. Above two the infimum is π and is not attained. The paper treats both transition cases and quantitative stability.",
+      "related_questions": [
+        {
+          "label": "Logan’s problem A · Gorbachev, Ivanov and Tikhonov",
+          "kind": "Related extremal problem",
+          "note": "The manuscript considers length of the positive set for a power-weighted integral.",
+          "url": "https://arxiv.org/pdf/1904.11328v1#page=1"
+        }
+      ],
+      "cited_identifiers": [
+        "2408.01186v1",
+        "2404.07832v1",
+        "1904.11328v1"
+      ]
     },
     {
       "title": "Fifth moments of gamma sums can have a gap",
@@ -237,14 +458,21 @@
         "quadratic forms",
         "shape constraint",
         "Zolotarev metric",
-        "五阶矩 伽马分布 矩问题 取值间隙"
+        "fifth moment gap",
+        "gamma convolution",
+        "五阶矩 伽马分布 矩问题 取值间隙 伽马和 五阶矩间隙"
       ],
       "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-fifth-moment-gaps/",
       "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaFifth.md",
+      "selected": true,
       "number": "11",
+      "date": "2027-01-01",
       "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-fifth-moment-gaps/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-fifth-moment-gaps/citation.bib",
       "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaFifthVerification.md",
-      "abstract": "Fix four moments of a signed sum of independent central gamma variables, allow independent Gaussian noise and impose a shape floor. The attainable fifth moments form one or two closed intervals. The paper supplies a gap test and realizes every attainable value with at most three terms. Three can be necessary even for data from a quadratic form in three independent normals."
+      "abstract": "Fix four moments of a signed sum of independent central gamma variables, allow independent Gaussian noise and impose a shape floor. The attainable fifth moments form one or two closed intervals. The paper supplies a gap test and realizes every attainable value with at most three terms. Three can be necessary even for data from a quadratic form in three independent normals.",
+      "related_questions": [],
+      "cited_identifiers": []
     },
     {
       "title": "Compressing gamma sums with exponentially small total variation error",
@@ -258,14 +486,24 @@
         "total variation",
         "integer multiplicities",
         "moment compression",
-        "高斯二次型 卡方分布 总变差 指数逼近"
+        "central gamma sums",
+        "chi-squared distribution",
+        "spectral approximation",
+        "高斯二次型 卡方分布 总变差 指数逼近 卡方分布 加权卡方"
       ],
       "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-sum-compression/",
       "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaCompression.md",
+      "selected": true,
       "number": "12",
+      "date": "2027-01-01",
       "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-sum-compression/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-sum-compression/citation.bib",
       "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaCompressionVerification.md",
-      "abstract": "A centered gamma sum may have infinitely many positive and negative scales. With variance one and a common positive shape floor, the proposed approximation has exponentially small total variation error, matches a positive fraction of the available moments and can preserve integer multiplicities. A family with positive scales gives an exponential lower bound even for fits with unrestricted positive shapes."
+      "abstract": "A centered gamma sum may have infinitely many positive and negative scales. With variance one and a common positive shape floor, the proposed approximation has exponentially small total variation error, matches a positive fraction of the available moments and can preserve integer multiplicities. A family with positive scales gives an exponential lower bound even for fits with unrestricted positive shapes.",
+      "related_questions": [],
+      "cited_identifiers": [
+        "2404.08913v2"
+      ]
     },
     {
       "title": "How much do finitely many moments tell us about a Gaussian quadratic polynomial?",
@@ -279,14 +517,22 @@
         "moment stability",
         "Gaussian smoothing",
         "characteristic functions",
-        "含噪矩 矩稳定性 高斯平滑 分布恢复"
+        "moment recovery",
+        "Gaussian quadratic forms",
+        "moment problem",
+        "含噪矩 矩稳定性 高斯平滑 分布恢复 噪声矩 总变差距离"
       ],
       "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/noisy-moments-gaussian-quadratics/",
       "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaStability.md",
+      "selected": true,
       "number": "13",
+      "date": "2027-01-01",
       "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/noisy-moments-gaussian-quadratics/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/noisy-moments-gaussian-quadratics/citation.bib",
       "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaStabilityVerification.md",
-      "abstract": "The paper gives dimension-independent total variation bounds from finitely many normalized moments of centered Gaussian quadratic polynomials. Exact agreement gives exponential decay. With a common error budget, exponential accuracy requires order n² bits per moment in the worst case. Under a fixed positive lower bound on independent normal variance in the stated range, the requirement drops to order n log n bits."
+      "abstract": "The paper gives dimension-independent total variation bounds from finitely many normalized moments of centered Gaussian quadratic polynomials. Exact agreement gives exponential decay. With a common error budget, exponential accuracy requires order n² bits per moment in the worst case. Under a fixed positive lower bound on independent normal variance in the stated range, the requirement drops to order n log n bits.",
+      "related_questions": [],
+      "cited_identifiers": []
     },
     {
       "title": "Matching 2N+1 moments with N noncentral gamma terms",
@@ -301,14 +547,26 @@
         "fixed shapes",
         "Hermite interpolation",
         "2N+1 moments",
-        "非中心伽马分布 非中心卡方分布 精确矩匹配"
+        "noncentral chi-squared",
+        "Gaussian quadratic forms",
+        "moment compression",
+        "Gaussian chaos",
+        "非中心伽马分布 非中心卡方分布 精确矩匹配 非中心卡方 矩压缩"
       ],
       "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/noncentral-gamma-moment-matching/",
       "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/NoncentralCompression.md",
+      "selected": true,
       "number": "14",
+      "date": "2027-01-01",
       "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/noncentral-gamma-moment-matching/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/noncentral-gamma-moment-matching/citation.bib",
       "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/NoncentralCompressionVerification.md",
-      "abstract": "For centered Gaussian quadratic polynomials, N distinct scales suffice to match moments through order 2N+1, and order 2N+2 can fail. The construction permits linear terms and preserves original shapes before equal scales are combined. A residual normal counts as one scale. This is a count of distinct scales, which may have multiplicity. A separate construction gives an explicit exponential total variation bound while matching fewer moments."
+      "abstract": "For centered Gaussian quadratic polynomials, N distinct scales suffice to match moments through order 2N+1, and order 2N+2 can fail. The construction permits linear terms and preserves original shapes before equal scales are combined. A residual normal counts as one scale. This is a count of distinct scales, which may have multiplicity. A separate construction gives an explicit exponential total variation bound while matching fewer moments.",
+      "related_questions": [],
+      "cited_identifiers": [
+        "2610.19233v2",
+        "1409.0699v2"
+      ]
     },
     {
       "title": "How often does the Chebyshev error change sign?",
@@ -320,10 +578,38 @@
         "Martin Problem 17",
         "Best and Trudgian",
         "sign changes",
-        "切比雪夫函数 变号次数"
+        "Chebyshev function",
+        "ψ(x) − x",
+        "Riemann zeta zeros",
+        "Martin #17 Problem 1(b)",
+        "2407.03530",
+        "切比雪夫函数 变号次数 切比雪夫误差变号"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PsiChanges.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PsiChanges.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/chebyshev-psi-sign-changes/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PsiChanges.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/chebyshev-psi-sign-changes/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/chebyshev-psi-sign-changes/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PsiChanges.lean",
+      "abstract": "Under the finite independence condition (B) of Best and Trudgian on the first 100 positive zeta ordinates, the lower limit of the number of strict sign changes of ψ(x) − x through T divided by log T exceeds 9.30. This addresses Problem 1(b) in Martin’s contribution #17. The numerical certificate checks the estimates used in the argument. Condition (B) remains an external input.",
+      "related_questions": [
+        {
+          "label": "Greg Martin · #17, Problem 1(b)",
+          "kind": "Conditional result",
+          "note": "The sign-change bound uses a finite input from Best and Trudgian.",
+          "url": "https://arxiv.org/pdf/2407.03530v1#page=7"
+        }
+      ],
+      "cited_identifiers": [
+        "1209.3843v3",
+        "1910.14203v3",
+        "10.1090/mcom/4053",
+        "2408.10399v2",
+        "2407.03530v1",
+        "10.4064/aa-45-1-65-74",
+        "2309.08729v3"
+      ]
     },
     {
       "title": "Small increments and sign changes of the Chebyshev error",
@@ -335,10 +621,36 @@
         "sign change density",
         "zeta zero ordinates",
         "RH",
-        "对数密度 相邻误差"
+        "ψ(x) − x",
+        "Riemann hypothesis",
+        "logarithmic density",
+        "short increments",
+        "zeta zeros",
+        "对数密度 相邻误差 切比雪夫误差"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PsiIncrements.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PsiIncrements.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/chebyshev-error-short-increments/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PsiIncrements.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/chebyshev-error-short-increments/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/chebyshev-error-short-increments/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PsiIncrements.lean",
+      "abstract": "Assume RH and the stated restriction on integer relations after deleting a sparse set of zero ordinates. The logarithmic density of opposite signs of the Chebyshev error at x and x exp(h) has order √(h log(1/h)) as h decreases to zero. The paper identifies the leading constant and deduces that the number of sign changes grows faster than log T.",
+      "related_questions": [
+        {
+          "label": "Greg Martin · #17, Problem 1(c)",
+          "kind": "Conditional result",
+          "note": "Assumes RH and an additional restriction on relations among zero ordinates. The question under RH alone remains open here.",
+          "url": "https://arxiv.org/pdf/2407.03530v1#page=7"
+        }
+      ],
+      "cited_identifiers": [
+        "2407.03530v1",
+        "2309.08729v3",
+        "2408.10399v2",
+        "2603.20093v2",
+        "1209.3843v3"
+      ]
     },
     {
       "title": "Real moments of the derivative of the Riemann zeta function at simple zeros on the critical line",
@@ -350,14 +662,55 @@
         "simple zeros",
         "negative moments",
         "critical line",
-        "黎曼ζ函数 导数负矩"
+        "Ng Problem 2",
+        "2606.12376",
+        "derivative moments",
+        "zeta prime",
+        "ζ′(ρ)",
+        "simple critical zeros",
+        "黎曼ζ函数 导数负矩 负矩"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SimpleZeroMoments.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SimpleZeroMoments.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/simple-zeta-zero-derivative-moments/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SimpleZeroMoments.md",
+      "selected": false,
+      "date": "2026-12-31",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/simple-zeta-zero-derivative-moments/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/simple-zeta-zero-derivative-moments/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SimpleZeroMoments.lean",
+      "abstract": "For every real moment parameter the paper gives an unconditional lower bound for weighted derivative moments on a separated set of simple zeros of the Riemann zeta function. The numerator may include powers of |ζ(2ρ)|. The quotient bound addresses the corrected exponent in Ng’s Problem 2. A further local zero count condition gives a two-sided estimate on a selected family.",
+      "related_questions": [
+        {
+          "label": "Nathan Ng · #5, Problem 2",
+          "kind": "Corrected problem",
+          "note": "The problem list contains an exponent misprint. The paper uses the correction discussed by Pearce-Crump.",
+          "url": "https://arxiv.org/abs/2407.03530v1"
+        },
+        {
+          "label": "Nathan Ng · Problem 2, corrected exponent",
+          "kind": "Moment bound",
+          "note": "Gives the exponent for the quotient moment on a selected set of simple zeros. The positive coefficient at k = 1 is unspecified.",
+          "url": "https://arxiv.org/abs/2606.12376v2"
+        }
+      ],
+      "cited_identifiers": [
+        "2606.12376v2",
+        "2407.03530v1",
+        "2505.11295v1",
+        "10.32469/10355/109524",
+        "2208.06922v1",
+        "2106.03057v1",
+        "2610.26841v2",
+        "1410.2433v1",
+        "1901.08423v1",
+        "2007.13154v1",
+        "10.5281/zenodo.25082711",
+        "1404.3080v2",
+        "2612.25550v1"
+      ]
     },
     {
       "title": "The generalized Sun inequality from 3078, with a sharp cubic bound",
-      "question": "One starting point for the generalized Sun inequality",
+      "question": "What is the least common starting point for the generalized Sun inequality?",
       "question_zh": "广义孙氏不等式能否给出统一起点？",
       "area": "Prime distribution",
       "keywords": [
@@ -365,10 +718,35 @@
         "Liouville function",
         "prime factors with multiplicity",
         "3078",
-        "刘维尔函数 质因子"
+        "Johnston Leong Tudzi Conjecture 1.4",
+        "2408.04143",
+        "generalized Liouville function",
+        "Ω(n)",
+        "刘维尔函数 质因子 孙智伟不等式"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SunPoint.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SunPoint.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/generalized-sun-inequality/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SunPoint.md",
+      "selected": false,
+      "date": "2026-12-31",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/generalized-sun-inequality/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/generalized-sun-inequality/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SunPoint.lean",
+      "abstract": "For every real a ≥ 2 the manuscript gives a sharp cubic upper bound for the normalized sum of (−a) raised to the number of prime factors counted with multiplicity. The common starting point 3078 is best possible. This addresses Conjecture 1.4 of Johnston, Leong and Tudzi using the external estimates and reported computations specified in Section 1.",
+      "related_questions": [
+        {
+          "label": "Johnston, Leong and Tudzi · Conjecture 1.4",
+          "kind": "Uniform bound",
+          "note": "A common threshold for all parameters at least two, subject to the external estimates and reported computations in Section 1.",
+          "url": "https://arxiv.org/abs/2408.04143v3"
+        }
+      ],
+      "cited_identifiers": [
+        "2408.04143v3",
+        "1204.6689v13",
+        "10.5281/zenodo.23575284",
+        "10.5281/zenodo.23575496",
+        "2007.14537v2"
+      ]
     },
     {
       "title": "The unique maximizing phase for the generalized Sun profile when the parameter is at least seven",
@@ -379,10 +757,31 @@
         "Sun inequality",
         "extremal phase",
         "powers of two",
-        "孙氏不等式 极大相位"
+        "generalized Liouville function",
+        "dyadic phases",
+        "limsup",
+        "孙氏不等式 极大相位 广义刘维尔函数"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PhasePeak.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PhasePeak.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/sun-profile-maximizer/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PhasePeak.md",
+      "selected": false,
+      "date": "2026-12-31",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/sun-profile-maximizer/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/sun-profile-maximizer/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PhasePeak.lean",
+      "abstract": "For real parameters at least seven, the limiting profile of the generalized Sun sum has a unique maximizing phase at powers of two. A convergent series over odd integers gives the limiting supremum. A dyadic estimate yields a strict gap away from that phase.",
+      "related_questions": [
+        {
+          "label": "Johnston, Leong and Tudzi · Section 5",
+          "kind": "Related extremum",
+          "note": "The limiting phase is studied for parameters at least seven.",
+          "url": "https://arxiv.org/abs/2408.04143v3"
+        }
+      ],
+      "cited_identifiers": [
+        "10.5281/zenodo.23575496",
+        "2408.04143v3"
+      ]
     },
     {
       "title": "Monogenic cubic fields ordered by discriminant",
@@ -394,10 +793,38 @@
         "power integral basis",
         "discriminants",
         "abc conjecture",
-        "单生成数域 幂整基"
+        "Bhargava Shankar Wang Remark 5.6",
+        "1611.09806",
+        "Swaminathan",
+        "Le",
+        "cubic number fields",
+        "generators",
+        "单生成数域 幂整基 三次数域 单生成"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MonogenicCubics.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MonogenicCubics.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/monogenic-cubic-fields/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MonogenicCubics.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/monogenic-cubic-fields/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/monogenic-cubic-fields/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MonogenicCubics.lean",
+      "abstract": "Assuming the ordinary abc conjecture, the paper counts monogenic cubic fields of either discriminant sign with an error of order X to the power 2/3 + ε. It also bounds generator classes in fields with multiple generators and gives unconditional estimates with a cutoff. Swaminathan and Le also obtained the field asymptotic. Le obtained the same error exponent.",
+      "related_questions": [
+        {
+          "label": "Bhargava, Shankar and Wang · Remark 5.6, equation (42)",
+          "kind": "Conditional cubic case",
+          "note": "Under abc. The field asymptotic overlaps with Swaminathan and Le. The paper also counts generator classes.",
+          "url": "https://arxiv.org/pdf/1611.09806v3#page=26"
+        }
+      ],
+      "cited_identifiers": [
+        "1611.09806v3",
+        "2612.05546",
+        "2612.06259",
+        "2611.31390v1",
+        "2010.15744v1",
+        "2609.33027v1"
+      ]
     },
     {
       "title": "Exceptional primes and rigidity for binary cubic forms",
@@ -408,10 +835,37 @@
         "binary cubic forms",
         "represented primes",
         "integral equivalence",
-        "二元三次型 素数表示"
+        "prime representation",
+        "cyclic cubic fields",
+        "unimodular equivalence",
+        "fixed prime divisor",
+        "二元三次型 素数表示 二元三次齐次式"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/CubicPrimes.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/CubicPrimes.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/binary-cubic-forms-prime-values/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/CubicPrimes.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/binary-cubic-forms-prime-values/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/binary-cubic-forms-prime-values/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/CubicPrimes.lean",
+      "abstract": "For primitive irreducible integral binary cubic forms without a fixed prime divisor, a finite criterion tests inclusion of their represented positive primes up to finitely many exceptions. The paper describes all finite symmetric differences and bounds the number of integral classes with almost equal prime sets by seven, or four for noncyclic fields. It gives examples attaining both bounds.",
+      "related_questions": [
+        {
+          "label": "Stanley Yao Xiao · Problem 11, closing paragraph",
+          "kind": "Motivation",
+          "note": "Studies which primes the forms share and how their representations are related. The asymptotic counting question is separate.",
+          "url": "https://arxiv.org/pdf/2407.03530v1#page=5"
+        }
+      ],
+      "cited_identifiers": [
+        "2407.03530v1",
+        "1008.2268v1",
+        "10.1112/plms/84.2.257",
+        "2206.03733v3",
+        "1605.03427v2",
+        "2404.11231v1",
+        "10.1112/S0024611503014497"
+      ]
     },
     {
       "title": "Prescribing the three radicals of a primitive sum",
@@ -423,10 +877,31 @@
         "primitive sum",
         "coprime triples",
         "a+b=c",
-        "互素三元组 根基"
+        "rad(a) rad(b) rad(c)",
+        "squarefree kernel",
+        "primitive triples",
+        "abc triples",
+        "互素三元组 根基 平方自由核"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/RadicalCounts.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/RadicalCounts.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/prescribed-radicals-abc/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/RadicalCounts.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/prescribed-radicals-abc/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/prescribed-radicals-abc/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/RadicalCounts.lean",
+      "abstract": "Let a + b = c with a and b positive and coprime. For 6/17 ≤ r ≤ 1 the paper gives an unconditional lower bound of order X^(3r−1) for triples with X < c < 2X and all three radicals comparable to X^r. The ratio a/c can be restricted to a fixed open interval. Unequal exponents are also treated.",
+      "related_questions": [
+        {
+          "label": "Daniel M. Kane · Conjecture 2 on restricted radical sizes",
+          "kind": "Lower bound in a range",
+          "note": "Uses separate cutoffs for the three radicals. The equal exponent estimate applies from 6/17 to one.",
+          "url": "https://arxiv.org/abs/1104.2635v2"
+        }
+      ],
+      "cited_identifiers": [
+        "1104.2635v2"
+      ]
     },
     {
       "title": "Simultaneous radical limits at primitive integral points",
@@ -438,10 +913,33 @@
         "heptahedron",
         "abc conjecture",
         "simultaneous radical limits",
-        "七面体猜想 根基极限"
+        "radical heptahedron",
+        "abc triples",
+        "rad(a) rad(b) rad(c)",
+        "prime factors",
+        "Martin Simpson question",
+        "七面体猜想 根基极限 七面体问题"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/RadicalLimits.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/RadicalLimits.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/martin-simpson-radical-limits/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/RadicalLimits.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/martin-simpson-radical-limits/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/martin-simpson-radical-limits/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/RadicalLimits.lean",
+      "abstract": "Under ordinary abc, the normalized logarithms of the three radicals of a primitive sum have as their limit set the region of the unit cube with coordinate sum at least one. The construction accommodates a prescribed limiting ratio and fixed primitive residue classes. This addresses the Martin–Simpson question. Computable thresholds use additional effective inputs.",
+      "related_questions": [
+        {
+          "label": "Martin and Simpson · Simultaneous radical limits",
+          "kind": "Conditional result",
+          "note": "Uses ordinary abc for the limit set. Computable thresholds use stronger inputs.",
+          "url": "https://personal.math.ubc.ca/~gerg/index.shtml?abstract=TDSLPRAC"
+        }
+      ],
+      "cited_identifiers": [
+        "10.1070/IM1980v014n02ABEH001096",
+        "1104.2635v2"
+      ]
     },
     {
       "title": "Simultaneous higher-root counts and prime ideal races",
@@ -453,10 +951,36 @@
         "higher-root counts",
         "metabelian groups",
         "Chebyshev bias",
-        "素理想竞赛 高次根计数"
+        "Chebotarev density theorem",
+        "Frobenius conjugacy classes",
+        "k-th roots",
+        "素理想竞赛 高次根计数 数域素理想竞赛"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/RootTables.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/RootTables.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/prime-ideal-races-higher-roots/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/RootTables.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/prime-ideal-races-higher-roots/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/prime-ideal-races-higher-roots/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/RootTables.lean",
+      "abstract": "A single finite metabelian group realizes many simultaneous patterns of higher-root counts on commuting elements of equal order and equal conjugacy class size. Its order is polynomial in the range of prescribed counts for fixed exponent data. A regular embedding and the Chebotarev theorem transfer the patterns to counts of prime ideals above rational primes.",
+      "related_questions": [
+        {
+          "label": "Hayani · Definition 3.1 and Question 2",
+          "kind": "Related construction",
+          "note": "Prescribes simultaneous patterns of root counts with the comparison used in this version of Hayani’s paper.",
+          "url": "https://arxiv.org/pdf/2607.23150v1#page=37"
+        }
+      ],
+      "cited_identifiers": [
+        "2607.23150v1",
+        "10.5281/zenodo.25683915",
+        "2404.06804v1",
+        "1508.05667v1",
+        "2001.05428v2",
+        "2012.12245v2",
+        "1803.02823v3"
+      ]
     },
     {
       "title": "A gap in the orders of finite groups with unequal higher-root counts",
@@ -468,10 +992,32 @@
         "higher roots",
         "Galois group order",
         "finite groups",
-        "最小群阶 伽罗瓦群"
+        "Hayani minimum relative degree",
+        "Chebyshev bias",
+        "prime ideal races",
+        "squarefree root counts",
+        "最小群阶 伽罗瓦群 素理想竞赛"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/HigherRootMinima.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/HigherRootMinima.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/minimum-group-order-higher-roots/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/HigherRootMinima.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/minimum-group-order-higher-roots/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/minimum-group-order-higher-roots/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/HigherRootMinima.lean",
+      "abstract": "For two elements of equal order, suppose the first difference of squarefree root counts occurs at 2p for an odd prime p. The paper gives a gap in possible group orders and exact minima for p = 7, 11, 13 and 31. The group results are unconditional. Their interpretation as a prime ideal bias uses Hayani’s analytic hypotheses.",
+      "related_questions": [
+        {
+          "label": "Hayani · Question 1 on the minimum relative degree",
+          "kind": "Partial classification",
+          "note": "Chen previously disproved the universal formula. The manuscript gives a gap in possible orders and exact minima at four primes.",
+          "url": "https://arxiv.org/abs/2607.23150v1"
+        }
+      ],
+      "cited_identifiers": [
+        "2607.23150v1",
+        "10.5281/zenodo.25683915"
+      ]
     },
     {
       "title": "The size of a metabelian group with prescribed prime-root counts",
@@ -482,10 +1028,36 @@
         "prime-root counts",
         "metabelian groups",
         "conjugacy classes",
-        "素数次根 共轭类"
+        "finite groups",
+        "p-th roots",
+        "arithmetic progressions",
+        "equal class sizes",
+        "素数次根 共轭类 有限群 共轭类大小"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PrimeTables.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PrimeTables.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/metabelian-prime-root-counts/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PrimeTables.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/metabelian-prime-root-counts/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/metabelian-prime-root-counts/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PrimeTables.lean",
+      "abstract": "For distinct primes p and q, how large must a metabelian group of exponent pq be to realize N different p-th root counts on q-elements with equal class sizes? The least logarithm of the group order is comparable to the order of q modulo p times log q times log N. The upper bound still holds for counts in arithmetic progression.",
+      "related_questions": [
+        {
+          "label": "Hayani · Definition 3.1 and Question 2",
+          "kind": "Restricted class",
+          "note": "Bounds group size for a fixed metabelian exponent and equal class sizes.",
+          "url": "https://arxiv.org/abs/2607.23150v1"
+        }
+      ],
+      "cited_identifiers": [
+        "2607.23150v1",
+        "10.5281/zenodo.25683915",
+        "2404.06804v1",
+        "10.1007/BF01760002",
+        "10.1142/S1005386717000062",
+        "2012.12245v2"
+      ]
     },
     {
       "title": "When do completely split primes first take the lead?",
@@ -497,10 +1069,38 @@
         "completely split primes",
         "first lead",
         "prime races",
-        "切博塔廖夫 完全分裂素数"
+        "Chebyshev bias",
+        "prime ideal races",
+        "Artin L-functions",
+        "dihedral groups",
+        "prime number races",
+        "切博塔廖夫 完全分裂素数 素理想竞赛"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/ChebotarevLeads.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/ChebotarevLeads.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/chebotarev-prime-race-first-lead/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/ChebotarevLeads.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/chebotarev-prime-race-first-lead/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/chebotarev-prime-race-first-lead/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/ChebotarevLeads.lean",
+      "abstract": "Under the stated Artin holomorphy and Riemann hypotheses, the paper bounds the first norm at which the normalized count of completely split primes leads that of a given nonidentity Frobenius class. The bound allows common zeros. A dihedral family gives a smaller waiting time against reflections. The separate bias estimate uses an extra multiplicity bound.",
+      "related_questions": [
+        {
+          "label": "Alexandre Bailleul · Problem 9",
+          "kind": "Conditional case",
+          "note": "Considers first leads by completely split primes under the stated Artin hypotheses.",
+          "url": "https://arxiv.org/pdf/2407.03530v1#page=5"
+        }
+      ],
+      "cited_identifiers": [
+        "2407.03530v1",
+        "2001.05428v2",
+        "10.1017/S0305004119000100",
+        "2404.06804v1",
+        "2603.20093v2",
+        "2012.12245v2",
+        "2607.23150v1"
+      ]
     },
     {
       "title": "Frobenius classes at growing division level and shrinking heat time",
@@ -513,10 +1113,31 @@
         "Sato–Tate",
         "division fields",
         "heat kernel",
-        "椭圆曲线 热核 除法域"
+        "torsion points",
+        "relative entropy",
+        "shrinking targets",
+        "non-CM elliptic curves",
+        "椭圆曲线 热核 除法域 相对熵 弗罗贝尼乌斯共轭类"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/FrobeniusHeat.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/FrobeniusHeat.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/sato-tate-division-fields/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/FrobeniusHeat.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/sato-tate-division-fields/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/sato-tate-division-fields/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/FrobeniusHeat.lean",
+      "abstract": "For a non-CM rational elliptic curve, the joint distribution records a division-field Frobenius class and a heat-smoothed Sato–Tate angle. Under the specified cuspidal transfers the paper gives relative entropy convergence in a logarithmic range. A critical-line hypothesis for nonconstant modes extends the result to polynomial scales. The converse identifies a sparsity obstruction.",
+      "related_questions": [],
+      "cited_identifiers": [
+        "10.1007/978-1-4757-5673-9",
+        "10.1007/978-0-387-09494-6",
+        "10.1007/978-1-4612-0851-8",
+        "10.1007/978-1-4757-5927-3",
+        "21743631",
+        "2610.36464v2",
+        "10.1007/BF01405086",
+        "10.1007/BFb0070263"
+      ]
     },
     {
       "title": "The bias in the greatest prime factor race modulo four",
@@ -528,10 +1149,45 @@
         "greatest prime factor",
         "Dickman function",
         "modulo 4",
-        "最大素因子 狄克曼函数"
+        "MathOverflow 433862",
+        "largest prime factor",
+        "Chebyshev bias",
+        "Dirichlet beta function",
+        "smooth numbers",
+        "最大素因子 狄克曼函数 最大质因子"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SinhaBias.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SinhaBias.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/greatest-prime-factor-race/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SinhaBias.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/greatest-prime-factor-race/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/greatest-prime-factor-race/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SinhaBias.lean",
+      "abstract": "Assuming the Riemann hypothesis for the Dirichlet beta function, the paper estimates the excess of integers whose greatest prime factor is 3 modulo 4 over those for which it is 1 modulo 4. A weighted sum and a Dickman integral describe the lead. This addresses Sinha’s Question 2 on MathOverflow. Whether there is a further tie after 3 remains open here.",
+      "related_questions": [
+        {
+          "label": "Sinha · MathOverflow 433862, Question 2",
+          "kind": "Conditional result",
+          "note": "Assumes RH for the Dirichlet beta function. The question about another tie remains open here.",
+          "url": "https://mathoverflow.net/questions/433862/do-primes-of-the-form-4k1-ever-lead-the-greatest-prime-factor-race"
+        },
+        {
+          "label": "Alexandre Bailleul · Problem 18, final request",
+          "kind": "Conditional result",
+          "note": "Estimates the signed character sum in the greatest prime factor race subject to RH for the Dirichlet beta function.",
+          "url": "https://arxiv.org/pdf/2407.03530v1#page=7"
+        }
+      ],
+      "cited_identifiers": [
+        "1703.08194v4",
+        "10.4064/aa-71-3-229-251",
+        "2409.05761v1",
+        "2407.03530v1",
+        "10.4153/S0008439522000601",
+        "2512.23302v3",
+        "2608.06435v1",
+        "2609.10324v1"
+      ]
     },
     {
       "title": "Trace disagreement on GL₃ and components of joint parameter groups",
@@ -544,10 +1200,35 @@
         "strong multiplicity one",
         "trace disagreement",
         "cubic induction",
-        "强重数一 迹匹配"
+        "Nahid Walji",
+        "Satake traces",
+        "GL₃",
+        "matching density",
+        "multiplicity one",
+        "强重数一 迹匹配 自守表示 迹不等密度"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/WaljiDensity.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/WaljiDensity.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/walji-gl3-trace-disagreement/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/WaljiDensity.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/walji-gl3-trace-disagreement/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/walji-gl3-trace-disagreement/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/WaljiDensity.lean",
+      "abstract": "Under the specified common parameter, compatibility, prime sum and classification inputs, inequivalent unitary cuspidal GL(3) representations have trace disagreement density 2/7, 1/3 or at least 10/27 when induction from characters over all cubic extensions is excluded. The paper treats Walji’s question, classifies the two smallest densities and gives a conditional example at 5/18 when only cyclic cubic induction is excluded.",
+      "related_questions": [
+        {
+          "label": "Nahid Walji · Question 1.1 and the GL(3) prediction",
+          "kind": "Conditional result",
+          "note": "Uses the specified parameter and analytic inputs. Exclusion of induction from all cubic extensions is important.",
+          "url": "https://arxiv.org/pdf/1812.11232v3#page=1"
+        }
+      ],
+      "cited_identifiers": [
+        "1812.11232v3",
+        "1607.07586v2",
+        "10.4064/aa170120-1-5",
+        "10.1142/S1793042121500494"
+      ]
     },
     {
       "title": "Distinct quadratic discriminants and unramified alternating extensions",
@@ -559,10 +1240,27 @@
         "distinct discriminants",
         "alternating groups",
         "unramified extensions",
-        "二次数域 交错群 判别式"
+        "unramified A_n extensions",
+        "quadratic fields",
+        "Galois extensions",
+        "real and imaginary quadratic fields",
+        "二次数域 交错群 判别式 不分歧扩张"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/DistinctDiscriminants.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/DistinctDiscriminants.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/unramified-alternating-extensions/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/DistinctDiscriminants.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/unramified-alternating-extensions/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/unramified-alternating-extensions/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/DistinctDiscriminants.lean",
+      "abstract": "For every fixed n ≥ 5 the manuscript gives an unconditional lower bound for the number of distinct real or imaginary quadratic fields of absolute discriminant at most X admitting an everywhere unramified alternating extension with group Aₙ. The exponent is (2n−1)/(n(n−1)) minus any fixed positive ε. A fixed finite set of rational primes can also be avoided.",
+      "related_questions": [],
+      "cited_identifiers": [
+        "10.1090/S0002-9939-2012-11231-6",
+        "1103.5728v2",
+        "1611.09806v3",
+        "2207.05592v1"
+      ]
     },
     {
       "title": "Critical erasure of prime traces and completion by automorphic induction",
@@ -574,10 +1272,23 @@
         "prime erasures",
         "critical density",
         "trace recovery",
-        "自守诱导 迹恢复"
+        "strong multiplicity one",
+        "trace matrix",
+        "automorphic representations",
+        "singular values",
+        "induced character",
+        "自守诱导 迹恢复 迹矩阵 奇异值"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PrimeErasure.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PrimeErasure.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/critical-density-prime-traces/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PrimeErasure.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/critical-density-prime-traces/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/critical-density-prime-traces/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PrimeErasure.lean",
+      "abstract": "At the critical erased weight, when can the least singular value of a weighted matrix of prime traces become small? Under the stated parameter, analytic and window hypotheses, near degeneracy forces the family to contain almost all constituents of an induced character in squared degree. The paper quantifies the contributions of missing constituents and surviving Frobenius mass.",
+      "related_questions": [],
+      "cited_identifiers": []
     },
     {
       "title": "A quintic field in the joint Hecke spectrum of a compact tower",
@@ -589,10 +1300,25 @@
         "quintic fields",
         "compact towers",
         "spectral multiplicity",
-        "谱重数 五次数域"
+        "Hecke eigenvalues",
+        "automorphic induction",
+        "Laplace spectrum",
+        "S5 quintic",
+        "PGL(25)",
+        "谱重数 五次数域 拉普拉斯谱 五次数域"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/QuinticSpectrum.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/QuinticSpectrum.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/hecke-spectrum-quintic-field/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/QuinticSpectrum.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/hecke-spectrum-quintic-field/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/hecke-spectrum-quintic-field/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/QuinticSpectrum.lean",
+      "abstract": "Under forward finite-image reciprocity, an S₅ quintic field gives subspaces in one Laplace eigenspace of a compact tower for an inner form of PGL(25) over the Gaussian rationals. The paper studies their multiplicities, simultaneous Hecke targets and finite tests for the inducing field. Identifying the first positive eigenvalue and the full operator bound require additional Ramanujan inputs.",
+      "related_questions": [],
+      "cited_identifiers": [
+        "0704.2920v1"
+      ]
     },
     {
       "title": "Simultaneous edge values in all quadratic subfields of a multiquadratic field",
@@ -604,10 +1330,24 @@
         "multiquadratic fields",
         "symmetric powers",
         "L-functions at one",
-        "二次扭曲 对称幂 极值"
+        "extreme values of L-functions",
+        "elliptic curves",
+        "symmetric power L-functions",
+        "Walsh norm",
+        "二次扭曲 对称幂 极值 边界值 椭圆曲线"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/TwistExtremes.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/TwistExtremes.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/quadratic-twists-edge-values/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/TwistExtremes.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/quadratic-twists-edge-values/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/quadratic-twists-edge-values/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/TwistExtremes.lean",
+      "abstract": "Under the arithmetic hypotheses of Section 2 the manuscript studies simultaneous large and small values at s = 1 across all quadratic subfields of a multiquadratic field. The twists involve odd total degree mixed symmetric powers of pairwise geometrically nonisogenous non-CM elliptic curves. A joint trace integral and a Walsh norm describe the worst prescribed pattern as the rank grows.",
+      "related_questions": [],
+      "cited_identifiers": [
+        "2610.40267v1"
+      ]
     },
     {
       "title": "Zeros and poles in the same short interval after cancellation",
@@ -620,10 +1360,22 @@
         "cancellation",
         "poles",
         "short intervals",
-        "零极点抵消 短区间"
+        "quotient of Dedekind zeta functions",
+        "common zeros",
+        "distinct zeros",
+        "critical strip",
+        "零极点抵消 短区间 ζ函数之商 公共零点"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/ZetaSeparation.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/ZetaSeparation.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/zeta-zeros-poles-cancellation/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/ZetaSeparation.md",
+      "selected": false,
+      "date": "2026-12-30",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/zeta-zeros-poles-cancellation/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/zeta-zeros-poles-cancellation/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/ZetaSeparation.lean",
+      "abstract": "For distinct Dedekind zeta functions of equal degree at least three, many disjoint intervals of length two contain both zeros and poles of their quotient after exact cancellation. The paper counts each sign with multiplicity. This field result and a separate result for quadratic fields use classical inputs. The automorphic pattern results assume additional critical-line and pair hypotheses.",
+      "related_questions": [],
+      "cited_identifiers": []
     },
     {
       "title": "Joint Sato–Tate in logarithmic dimension",
@@ -635,10 +1387,25 @@
         "non-CM elliptic curves",
         "logarithmic dimension",
         "Chebyshev moments",
-        "联合等分布 符号模式"
+        "simultaneous sign patterns",
+        "Frobenius traces",
+        "effective Sato–Tate",
+        "elliptic curves",
+        "Grand Riemann hypothesis",
+        "联合等分布 符号模式 弗罗贝尼乌斯迹"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/JointSatoTate.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/JointSatoTate.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/joint-sato-tate-growing-dimension/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/JointSatoTate.md",
+      "selected": false,
+      "date": "2026-12-29",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/joint-sato-tate-growing-dimension/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/joint-sato-tate-growing-dimension/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/JointSatoTate.lean",
+      "abstract": "For geometrically pairwise nonisogenous non-CM elliptic curves over the rationals, the paper bounds how many simultaneous strict signs of Frobenius traces are realized by primes in a dyadic interval. Under the stated lift, Grand Riemann, equidistribution and conductor conditions, all patterns occur up to a logarithmically growing dimension. The norm optimum for the supported test does not settle the prime threshold.",
+      "related_questions": [],
+      "cited_identifiers": [
+        "10.5281/zenodo.24733411"
+      ]
     },
     {
       "title": "One imaginary quadratic field, growing ranks and a fixed matching set",
@@ -650,10 +1417,22 @@
         "prescribed splitting",
         "Euler matching density",
         "7/9",
-        "类域塔 局部匹配"
+        "Artin reciprocity",
+        "imaginary quadratic field",
+        "strong multiplicity one",
+        "trace matching",
+        "类域塔 局部匹配 虚二次数域 欧拉因子"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/ClassTower.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/ClassTower.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/class-field-tower-euler-matching/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/ClassTower.md",
+      "selected": false,
+      "date": "2026-12-29",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/class-field-tower-euler-matching/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/class-field-tower-euler-matching/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/ClassTower.lean",
+      "abstract": "Under the finite-image reciprocity input, a class field tower with prescribed splitting gives families of growing rank over one imaginary quadratic field. Each pair has the same Euler matching set of density 7/9. Ordinary traces agree on sets with density tending to one, and eventually vanish at each place in a single set of density one.",
+      "related_questions": [],
+      "cited_identifiers": []
     },
     {
       "title": "How long can the first mismatch wait?",
@@ -664,10 +1443,22 @@
         "least distinguishing prime",
         "effective multiplicity one",
         "Frobenius",
-        "首个区分素数 有效重数一"
+        "first differing Euler factor",
+        "imaginary quadratic fields",
+        "Artin representations",
+        "conductor one",
+        "首个区分素数 有效重数一 首个不相等的欧拉因子"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/DelayedMismatch.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/DelayedMismatch.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/least-distinguishing-prime/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/DelayedMismatch.md",
+      "selected": false,
+      "date": "2026-12-29",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/least-distinguishing-prime/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/least-distinguishing-prime/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/DelayedMismatch.lean",
+      "abstract": "Assuming the finite-image Artin correspondence, the paper constructs rank-14 pairs over many imaginary quadratic fields of absolute discriminant at most X. Their local polynomials match with density 7/9 and agree above every rational prime through a constant times log X log log log X. The construction delays the least distinguishing prime while ruling out twist equivalence.",
+      "related_questions": [],
+      "cited_identifiers": []
     },
     {
       "title": "A pair of unramified icosahedral cusp forms of degree three",
@@ -679,13 +1470,25 @@
         "Artin reciprocity",
         "GL(3)",
         "density 3/5",
-        "二十面体表示 阿廷互反律"
+        "icosahedral Artin representations",
+        "A5 extensions",
+        "real quadratic fields",
+        "strong multiplicity one",
+        "二十面体表示 阿廷互反律 实二次数域"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/Icosahedral.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/Icosahedral.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/icosahedral-cusp-forms/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/Icosahedral.md",
+      "selected": false,
+      "date": "2026-12-29",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/icosahedral-cusp-forms/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/icosahedral-cusp-forms/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/Icosahedral.lean",
+      "abstract": "The splitting fields of a family of quintic polynomials yield A₅ extensions of infinitely many real quadratic fields, unramified at finite places. Under finite-image Artin reciprocity with local compatibility, the associated self-dual cuspidal GL(3) pair has Euler matching density 3/5. The local polynomials are congruent modulo √5 at every finite place.",
+      "related_questions": [],
+      "cited_identifiers": []
     },
     {
-      "title": "The point-stabilizer law from A_7 to A_6",
+      "title": "The point-stabilizer law from A₇ to A₆",
       "question": "What survives the restriction from A₇ to its point stabilizer A₆?",
       "question_zh": "从 A₇ 限制到 A₆ 后局部匹配密度如何变化？",
       "area": "Langlands and Galois representations",
@@ -694,13 +1497,25 @@
         "alternating groups A7 and A6",
         "GL(5)",
         "density 7/9",
-        "点稳定子 交错群"
+        "branching rule",
+        "A7 to A6",
+        "Euler polynomials",
+        "restriction of representations",
+        "点稳定子 交错群 群表示限制 分支律"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PointStabilizer.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PointStabilizer.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/alternating-groups-point-stabilizer/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PointStabilizer.md",
+      "selected": false,
+      "date": "2026-12-29",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/alternating-groups-point-stabilizer/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/alternating-groups-point-stabilizer/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PointStabilizer.lean",
+      "abstract": "Restricting two degree-14 characters of A₇ to the point stabilizer A₆ leaves a common degree-nine summand and two inequivalent degree-five characters. The remaining Euler polynomials match on a proportion 7/9 of the group. The finite character calculation is separate from its automorphic interpretation via the stated correspondence.",
+      "related_questions": [],
+      "cited_identifiers": []
     },
     {
-      "title": "Ordinary traces and local polynomials for the A_7 tensor family",
+      "title": "Ordinary traces and local polynomials for the A₇ tensor family",
       "question": "Can traces usually agree while Euler factors almost always differ?",
       "question_zh": "迹匹配率能否趋于一而特征多项式匹配率趋于零？",
       "area": "Langlands and Galois representations",
@@ -709,10 +1524,22 @@
         "tensor products",
         "trace matching",
         "Artin parameters",
-        "特征多项式 欧拉因子 张量积"
+        "strong multiplicity one",
+        "A7 representations",
+        "Hamming distance",
+        "characteristic polynomials",
+        "特征多项式 欧拉因子 张量积 特征标 海明距离"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/TraceGap.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/TraceGap.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/trace-vs-euler-factor-matching/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/TraceGap.md",
+      "selected": false,
+      "date": "2026-12-29",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/trace-vs-euler-factor-matching/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/trace-vs-euler-factor-matching/citation.bib",
+      "lean": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/TraceGap.lean",
+      "abstract": "For tensor products indexed by words in two degree-14 representations of A₇, the paper compares agreement of ordinary traces and full characteristic polynomials. For complementary words the first probability tends to one and the second tends to zero. The finite calculation uses the Hamming distance. Arithmetic applications use the stated reciprocity input.",
+      "related_questions": [],
+      "cited_identifiers": []
     },
     {
       "title": "Many low Dedekind zeros in shrinking intervals",
@@ -724,10 +1551,36 @@
         "ERH",
         "shrinking intervals",
         "low-lying zeros",
-        "扩展黎曼假设 低零点"
+        "Odlyzko Open Problem 6.2",
+        "Dedekind zeta function",
+        "lowest zero",
+        "extended Riemann hypothesis",
+        "扩展黎曼假设 低零点 低位零点"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/LowDedekindZeros.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/LowDedekindZeros.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/low-dedekind-zeros-erh/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/LowDedekindZeros.md",
+      "selected": false,
+      "date": "2026-12-31",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/low-dedekind-zeros-erh/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/low-dedekind-zeros-erh/citation.bib",
+      "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/LowDedekindZerosVerification.md",
+      "abstract": "Assuming the extended Riemann hypothesis for a Dedekind zeta function, the paper counts positive zeros below (3π/2 + ε)/log W, where W is the degree plus the logarithm of the absolute discriminant. A bound for every short interval yields distinct positive ordinates. The paper addresses Odlyzko’s Open Problem 6.2 and gives a variant for nonnegative Artin characters.",
+      "related_questions": [
+        {
+          "label": "Odlyzko · Open Problem 6.2, p. 132",
+          "kind": "Conditional result",
+          "note": "A bound under ERH for low positive ordinates in intervals of length comparable to 1/log W.",
+          "url": "https://www.numdam.org/item/JTNB_1990__2_1_119_0.pdf#page=15"
+        }
+      ],
+      "cited_identifiers": [
+        "1504.01833v1",
+        "10.5802/jtnb.22",
+        "10.4064/aa-95-1-61-65",
+        "2401.10936v1",
+        "2610.16010v2",
+        "2511.13898v2"
+      ]
     },
     {
       "title": "Unconditionally many positive Dedekind zeros approaching the real axis",
@@ -738,10 +1591,33 @@
         "unconditional low zeros",
         "Dedekind zeta",
         "shrinking intervals",
-        "实轴附近 非平凡零点"
+        "Odlyzko Open Problem 6.2",
+        "lowest Dedekind zeta zero",
+        "root discriminant",
+        "实轴附近 非平凡零点 低位零点 戴德金ζ函数"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/StripZeros.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/StripZeros.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/unconditional-low-dedekind-zeros/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/StripZeros.md",
+      "selected": false,
+      "date": "2026-12-31",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/unconditional-low-dedekind-zeros/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/unconditional-low-dedekind-zeros/citation.bib",
+      "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/StripZerosVerification.md",
+      "abstract": "For W equal to the degree plus the logarithm of the absolute discriminant, the least strictly positive ordinate of a Dedekind zeta zero is at most (π/4 + o(1))/log log W. The paper counts low zeros with multiplicity and gives a growing lower bound for the number of distinct ordinates in each fixed interval starting at zero. The argument treats Odlyzko’s Open Problem 6.2 without ERH or a root discriminant restriction.",
+      "related_questions": [
+        {
+          "label": "Odlyzko · Open Problem 6.2, p. 132",
+          "kind": "Unconditional bound",
+          "note": "Counts positive ordinates tending to zero, with a separate lower bound for distinct ordinates.",
+          "url": "https://www.numdam.org/item/JTNB_1990__2_1_119_0.pdf#page=15"
+        }
+      ],
+      "cited_identifiers": [
+        "2610.16010v2",
+        "10.5802/jtnb.22",
+        "2511.13898v2",
+        "2401.10936v1"
+      ]
     },
     {
       "title": "Separated zeros in short intervals, uniformly in the degree",
@@ -753,10 +1629,25 @@
         "uniform in degree",
         "short intervals",
         "L-functions",
-        "分离零点 次数一致"
+        "Riemann zeta function",
+        "zero spacing",
+        "analytic conductor",
+        "分离零点 次数一致 黎曼ζ函数 零点间距"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/UniformGaps.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/UniformGaps.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/separated-zeros-short-intervals/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/UniformGaps.md",
+      "selected": false,
+      "date": "2026-12-31",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/separated-zeros-short-intervals/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/separated-zeros-short-intervals/citation.bib",
+      "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/UniformGapsVerification.md",
+      "abstract": "In every fixed punctured interval around a sufficiently large height t, the paper finds at least a constant times log log |t| zeros of the Riemann zeta function separated in the complex plane. Their ordinates need not be distinct. The main estimate holds uniformly in the degree for the stated class of L-functions and allows prescribed disk deletions.",
+      "related_questions": [],
+      "cited_identifiers": [
+        "2511.13898v2",
+        "10.1515/crll.2000.075",
+        "2609.07918v2"
+      ]
     },
     {
       "title": "Zeros in butterfly regions and the error term in Littlewood's gap bound",
@@ -767,10 +1658,25 @@
         "Littlewood gap bound",
         "butterfly region",
         "zeros off the critical line",
-        "蝴蝶区域 利特尔伍德 间隙"
+        "Littlewood bound",
+        "gaps between zeros",
+        "short intervals",
+        "L-functions",
+        "蝴蝶区域 利特尔伍德 间隙 零点间距"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/Butterfly.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/Butterfly.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/littlewood-gap-butterfly-regions/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/Butterfly.md",
+      "selected": false,
+      "date": "2026-12-31",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/littlewood-gap-butterfly-regions/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/littlewood-gap-butterfly-regions/citation.bib",
+      "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/ButterflyVerification.md",
+      "abstract": "The paper counts separated L-function zeros in regions whose vertical width increases away from the critical line. A weighted estimate permits prescribed disk deletions. For ordinary short intervals the method gives a secondary term in Littlewood’s bound for gaps between zeros. The proof controls the contour error using the contribution of exterior zeros.",
+      "related_questions": [],
+      "cited_identifiers": [
+        "10.1515/crll.2000.075",
+        "2511.13898v2"
+      ]
     },
     {
       "title": "Separated low zeros of Dedekind zeta functions",
@@ -781,10 +1687,33 @@
         "Dedekind zeta",
         "zero clusters",
         "separated low zeros",
-        "戴德金零点 聚簇"
+        "Odlyzko",
+        "low-lying zeros",
+        "zero spacing",
+        "root discriminant",
+        "戴德金零点 聚簇 戴德金ζ函数 根判别式"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SeparatedDedekind.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SeparatedDedekind.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/separated-low-dedekind-zeros/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SeparatedDedekind.md",
+      "selected": false,
+      "date": "2026-12-31",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/separated-low-dedekind-zeros/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/separated-low-dedekind-zeros/citation.bib",
+      "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SeparatedDedekindVerification.md",
+      "abstract": "For W equal to the degree plus the logarithm of the absolute discriminant, the paper finds at least a constant times log log W low positive Dedekind zeta zeros separated by more than W^(−ε). Their heights are below (1+δ)π/(4 log log W). This is unconditional, including for bounded root discriminant. A second bound counts multiplicity after disk and band deletions.",
+      "related_questions": [
+        {
+          "label": "Odlyzko · Open Problem 6.2, p. 132",
+          "kind": "Separation estimate",
+          "note": "Counts distinct complex points with a quantitative separation condition even for bounded root discriminant.",
+          "url": "https://www.numdam.org/item/JTNB_1990__2_1_119_0.pdf#page=15"
+        }
+      ],
+      "cited_identifiers": [
+        "1210.6868v1",
+        "2610.16010v2",
+        "2511.13898v2"
+      ]
     },
     {
       "title": "Fourier tests on sectors and low zeros of Dedekind zeta functions",
@@ -796,10 +1725,36 @@
         "sector constraints",
         "explicit formula",
         "Dedekind zeta",
-        "傅里叶检验函数 扇形约束"
+        "Fourier transform",
+        "extremal functions",
+        "butterfly regions",
+        "pole value",
+        "傅里叶检验函数 扇形约束 显式公式 戴德金ζ函数"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SectorTests.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SectorTests.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/sector-signs-explicit-formula/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SectorTests.md",
+      "selected": false,
+      "date": "2027-01-01",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/sector-signs-explicit-formula/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/sector-signs-explicit-formula/citation.bib",
+      "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SectorTestsVerification.md",
+      "abstract": "For sector-constrained test functions in the explicit formula, the paper bounds the logarithm of the normalized pole value from above and below. The growth law changes at q = 3 for an opening angle π/q. Higher Fourier differences move the transition. The application counts low Dedekind zeta zeros of positive ordinate in a butterfly region.",
+      "related_questions": [
+        {
+          "label": "Odlyzko · Open Problem 6.2, p. 132",
+          "kind": "Related region",
+          "note": "Uses sector tests for zeros in a region that widens away from the critical line.",
+          "url": "https://www.numdam.org/item/JTNB_1990__2_1_119_0.pdf#page=15"
+        }
+      ],
+      "cited_identifiers": [
+        "1504.01833v1",
+        "2610.16010v2",
+        "2511.13898v2",
+        "1904.11328v1",
+        "2408.01186v1",
+        "2003.10771"
+      ]
     },
     {
       "title": "Sampling Fourier signs at primes and the cost of the pole",
@@ -810,10 +1765,25 @@
         "prime sampling",
         "Fourier sign conditions",
         "pole bound",
-        "素数采样 傅里叶符号 极点界"
+        "explicit formula",
+        "Fourier transform",
+        "prime logarithms",
+        "archimedean terms",
+        "素数采样 傅里叶符号 极点界 显式公式 极点值"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SampledPoles.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SampledPoles.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/prime-samples-fourier-signs/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SampledPoles.md",
+      "selected": false,
+      "date": "2027-01-01",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/prime-samples-fourier-signs/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/prime-samples-fourier-signs/citation.bib",
+      "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SampledPolesVerification.md",
+      "abstract": "When do Fourier signs sampled at logarithms of primes force the value at the pole to approach the strip maximum? For the sector tests the manuscript gives sufficient archimedean conditions. Without them the pole can vanish even with the sign imposed at every integer logarithm. The paper also bounds the extra strip width that excludes this construction.",
+      "related_questions": [],
+      "cited_identifiers": [
+        "1708.04122",
+        "10.1112/S1461157000000656"
+      ]
     },
     {
       "title": "A sharp tail weight for Fourier signs at primes",
@@ -824,10 +1794,27 @@
         "Fourier signs at primes",
         "zero-free half-plane",
         "tail weights",
-        "无零半平面 尾权"
+        "Fourier transform",
+        "prime logarithms",
+        "arithmetic progressions",
+        "prime samples",
+        "无零半平面 尾权 算术级数 傅里叶变换"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PrimeMoments.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PrimeMoments.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/prime-sampling-tail-weights/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PrimeMoments.md",
+      "selected": false,
+      "date": "2027-01-01",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/prime-sampling-tail-weights/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/prime-sampling-tail-weights/citation.bib",
+      "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PrimeMomentsVerification.md",
+      "abstract": "Assuming a fixed zero-free half-plane for the Riemann zeta function, a log log t weight on the real tail is sharp for control on the closed strip from prime Fourier signs. Necessity holds unconditionally. The paper also gives unconditional sufficient weights and studies sampling one reduced residue class under a uniform hypothesis for Dirichlet L-functions.",
+      "related_questions": [],
+      "cited_identifiers": [
+        "2306.10680v1",
+        "2404.08380",
+        "2610.12853",
+        "2311.16371"
+      ]
     },
     {
       "title": "How many prime Fourier signs can be omitted?",
@@ -838,10 +1825,27 @@
         "missing Fourier signs",
         "cancellation threshold",
         "prime sampling",
-        "缺失符号 抵消阈值"
+        "extremal Fourier analysis",
+        "omitted primes",
+        "logarithmic intervals",
+        "pole cancellation",
+        "缺失符号 抵消阈值 极点抵消 素数采样"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MissingSigns.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MissingSigns.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/missing-prime-fourier-signs/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MissingSigns.md",
+      "selected": false,
+      "date": "2027-01-01",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/missing-prime-fourier-signs/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/missing-prime-fourier-signs/citation.bib",
+      "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MissingSignsVerification.md",
+      "abstract": "For a sector test with the specified tail control, charge an omitted prime p a weight (log p)/p. The limiting total charge required for pole cancellation is 4π/tan θ. Near this threshold the exceptional primes concentrate in one logarithmic interval. The paper distinguishes the unconditional result for the larger tail weight from the smaller-weight estimates.",
+      "related_questions": [],
+      "cited_identifiers": [
+        "1904.11328v1",
+        "2408.01186v1",
+        "2606.02299",
+        "2302.05308v4"
+      ]
     },
     {
       "title": "The exact pole bound with missing Fourier signs",
@@ -852,10 +1856,34 @@
         "sharp pole curve",
         "missing prime signs",
         "bandlimited functions",
-        "极点曲线 带限函数"
+        "extremal Fourier analysis",
+        "Fourier sign conditions",
+        "positive sets",
+        "pole cancellation",
+        "极点曲线 带限函数 正值集 素数采样"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PoleCurve.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PoleCurve.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/sharp-pole-bound-missing-signs/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PoleCurve.md",
+      "selected": false,
+      "date": "2027-01-01",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/sharp-pole-bound-missing-signs/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/sharp-pole-bound-missing-signs/citation.bib",
+      "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PoleCurveVerification.md",
+      "abstract": "The paper determines how much of the strip maximum must remain at the pole when a weighted budget of prime Fourier signs is omitted. The limiting minimum stays at one through two thirds of the cancellation threshold, then follows a cosine curve. Near equality on the decreasing part forces concentration. The proof gives a positive-set inequality for bandlimited functions.",
+      "related_questions": [
+        {
+          "label": "Carneiro, Ismoilov and Ramos · EP1",
+          "kind": "Related extremal problem",
+          "note": "The bound on positive sets of bandlimited functions enters a sharp estimate for missing Fourier signs.",
+          "url": "https://arxiv.org/pdf/2408.01186v1#page=3"
+        }
+      ],
+      "cited_identifiers": [
+        "2408.01186v1",
+        "2302.05308v4",
+        "2606.02299",
+        "1904.11328v1"
+      ]
     },
     {
       "title": "Halfspace depth at the mean of a Dirichlet law",
@@ -867,10 +1895,34 @@
         "Tukey depth",
         "halfspace depth",
         "Eriksson",
-        "狄利克雷分布 图基深度 中位数"
+        "Tukey median",
+        "halfspace median",
+        "simplex",
+        "Dirichlet law",
+        "狄利克雷分布 图基深度 中位数 图基中位数 单纯形"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/DirichletDepth.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/DirichletDepth.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/dirichlet-distribution-tukey-depth/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/DirichletDepth.md",
+      "selected": false,
+      "date": "2027-01-01",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/dirichlet-distribution-tukey-depth/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/dirichlet-distribution-tukey-depth/citation.bib",
+      "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/DirichletDepthVerification.md",
+      "abstract": "Eriksson determined the halfspace depth and stationary directions at the mean of a Dirichlet distribution. This manuscript gives a slice argument using conditional moments, bounds with prescribed signs and the criterion for the mean to be deepest. It studies the second-order change of depth and the analytic behavior of the Tukey median near equal parameters.",
+      "related_questions": [
+        {
+          "label": "Eriksson · Theorem 1 and Corollary 4",
+          "kind": "Extension",
+          "note": "The mean result is due to Eriksson. The paper studies depth as the evaluation point moves.",
+          "url": "https://airr.science/papers/ARR-2026-1598PK68ZV86TVZ5/"
+        }
+      ],
+      "cited_identifiers": [
+        "1705.04974v2",
+        "2005.08204v4",
+        "1706.00666v4",
+        "1404.0122v2"
+      ]
     },
     {
       "title": "Modes, inflection points and thresholds for Gaussian trace estimation",
@@ -882,10 +1934,34 @@
         "Gaussian trace estimation",
         "Stepaniants",
         "Colbrook",
-        "高斯迹估计 众数 拐点"
+        "Hallman",
+        "stochastic trace estimation",
+        "Gaussian quadratic forms",
+        "relative error",
+        "absolute error",
+        "高斯迹估计 众数 拐点 随机迹估计"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/TraceThresholds.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/TraceThresholds.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/gaussian-trace-estimation-thresholds/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/TraceThresholds.md",
+      "selected": false,
+      "date": "2027-01-01",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/gaussian-trace-estimation-thresholds/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/gaussian-trace-estimation-thresholds/citation.bib",
+      "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/TraceThresholdsVerification.md",
+      "abstract": "Stepaniants established the relative and absolute trace bounds after Colbrook disproved two auxiliary bounds. This manuscript studies replacement bounds for the modes and inflection points used in Gaussian trace estimation. It gives first-order constants for arbitrary pairs, a three-exponential counterexample and sharpness tests for individual tails near extremal spectra.",
+      "related_questions": [
+        {
+          "label": "Hallman · Conjectures 1 and 2",
+          "kind": "Related bounds",
+          "note": "Stepaniants proved the trace bounds. This paper studies mode and inflection thresholds after Colbrook’s counterexamples.",
+          "url": "https://arxiv.org/pdf/2411.15454v1#page=9"
+        }
+      ],
+      "cited_identifiers": [
+        "2411.15454v1",
+        "1710.11023v3",
+        "1601.04731v1"
+      ]
     },
     {
       "title": "Skewness, tail crossings and stability for signed noncentral gamma sums",
@@ -896,10 +1972,27 @@
         "signed noncentral gamma sums",
         "skewness deficit",
         "tail crossing",
-        "偏度亏损 尾概率交点"
+        "Eriksson",
+        "probability of exceeding the mean",
+        "Gaussian quadratic polynomials",
+        "gamma distribution",
+        "偏度亏损 尾概率交点 超过均值的概率 偏度"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaSigns.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaSigns.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/noncentral-gamma-tail-crossings/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaSigns.md",
+      "selected": false,
+      "date": "2027-01-01",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/noncentral-gamma-tail-crossings/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/noncentral-gamma-tail-crossings/citation.bib",
+      "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaSignsVerification.md",
+      "abstract": "For signed noncentral gamma sums of variance one, the manuscript compares the excess probability of exceeding the mean with a third moment deficit. It identifies the sharp range of scaled shifts of two tail crossings as the minimum shape grows. Repeated Gaussian measurements give estimates at a prescribed distance from rank one.",
+      "related_questions": [],
+      "cited_identifiers": [
+        "1705.04974v2",
+        "1404.0122v2",
+        "1406.6106v1",
+        "1607.02689v1"
+      ]
     },
     {
       "title": "Two tail crossings and three density crossings for signed gamma sums",
@@ -911,10 +2004,27 @@
         "density crossings",
         "Gaussian measurements",
         "repeated measurements",
-        "伽马和 密度交叉"
+        "Gaussian quadratic forms",
+        "signed gamma sums",
+        "survival functions",
+        "noncentral gamma",
+        "伽马和 密度交叉 伽马分布 高斯二次型"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaCrossings.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaCrossings.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-density-crossings/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaCrossings.md",
+      "selected": false,
+      "date": "2027-01-01",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-density-crossings/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-density-crossings/citation.bib",
+      "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaCrossingsVerification.md",
+      "abstract": "Against a standardized gamma reference the manuscript interlaces two survival crossings and three density crossings, apart from equality. A shape floor of five suffices in the general case and two in the central case. For repeated Gaussian quadratics these correspond to ten measurements with a linear term and four without.",
+      "related_questions": [],
+      "cited_identifiers": [
+        "2411.15454v1",
+        "2008.05121v2",
+        "1710.11023v3",
+        "1404.5886v1"
+      ]
     },
     {
       "title": "Sharp fourth-order comparisons at fixed skewness",
@@ -926,10 +2036,24 @@
         "fixed skewness",
         "noncentral gamma sums",
         "fourth moment",
-        "四阶凸序 偏度 四阶矩"
+        "Gaussian quadratic polynomials",
+        "fourth-order stochastic dominance",
+        "fourth moment range",
+        "四阶凸序 偏度 四阶矩 高斯二次多项式 四阶矩范围"
       ],
-      "url": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaOrder.md",
-      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaOrder.md"
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/fourth-convex-order-skewness/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaOrder.md",
+      "selected": false,
+      "date": "2027-01-01",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/fourth-convex-order-skewness/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/fourth-convex-order-skewness/citation.bib",
+      "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaOrderVerification.md",
+      "abstract": "At fixed skewness and variance one, the paper bounds the expectation of every test with convex second derivative for centered Gaussian quadratic polynomials. One normal coordinate and a weighted difference of two squares attain the respective extrema. An ordered path realizes each intermediate fourth moment in two dimensions. The comparison extends to signed noncentral gamma sums with a positive shape floor.",
+      "related_questions": [],
+      "cited_identifiers": [
+        "2609.05914v1",
+        "2005.00905v2"
+      ]
     }
   ]
 }
