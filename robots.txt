@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yanshaoqwq.github.io/gln-corollaries/sitemap.xml
