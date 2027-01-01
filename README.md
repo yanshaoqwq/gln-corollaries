@@ -574,6 +574,21 @@ the diameter in the fifth Zolotarev metric.
 See the [verification record](GammaFifthVerification.md),
 [Lean proofs](GammaFifth.lean) and [finite checks](GammaFifthChecks.py).
 
+## How many scales approximate an entire gamma sum?
+
+[Gamma compression](GammaCompression.md) gives an approximation
+with $N$ terms and total variation error $O_D(q_D^N/N)$ for
+signed centered gamma sums with shapes at least $D>0$ and
+optional normal noise. For Gaussian quadratic forms we can keep
+integer degrees of freedom, take $q_D=\sqrt{\sqrt2-1}$ and
+match through moment $\lceil N/2\rceil-1$. Examples rule out a
+uniform superexponential rate even if the fit can change its
+mean, variance and shapes. The paper also gives sharp counts of
+distinct nonzero scales for exact matching with integer
+multiplicities, including the parity effect of a two-sided cap.
+See the [verification record](GammaCompressionVerification.md),
+[Lean proofs](GammaCompression.lean) and [finite checks](GammaCompressionChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |

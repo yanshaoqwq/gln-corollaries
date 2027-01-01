@@ -494,6 +494,21 @@ a gap. See the [verification record](GammaFifthVerification.md)
 for the comparison with earlier results on power sums and
 higher convex orders.
 
+## Exact matching and total variation for gamma sums
+
+[Riener](https://arxiv.org/abs/1409.0699v2) gives a degree
+principle for sparse symmetric constraints. For approximation
+by gamma convolutions see [Furman, Kuznetsov and Miles](https://variancejournal.org/article/141992.pdf)
+and [Clark](https://arxiv.org/abs/2610.19233v2). The
+[compression paper](GammaCompression.md) keeps the shape floor,
+can preserve integer multiplicities and gives a uniform total
+variation bound over signed inputs. Its lower bound uses a
+matrix built from logarithmic derivatives. Compare the
+trigonometric moment matrices for Gaussian mixtures in
+[Ma, Wu and Yang](https://arxiv.org/abs/2404.08913v2).
+The [verification record](GammaCompressionVerification.md)
+details the different constraints, metrics and proofs.
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
