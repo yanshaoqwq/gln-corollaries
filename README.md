@@ -1,6 +1,6 @@
 # Cubic fields, radicals, Frobenius traces, automorphic spectra and values of $L$-functions
 
-**[Find a manuscript by topic · 中英文选题检索](https://yanshaoqwq.github.io/gln-corollaries/)** · [All 56 questions](TOPICS.md) · [Problem sources](https://yanshaoqwq.github.io/gln-corollaries/problems/) · [14 selected papers in one PDF](https://github.com/yanshaoqwq/gln-corollaries/releases/download/selected-v1.0.0/Selected-Manuscripts.pdf)
+**[Find a manuscript by topic · 中英文选题检索](https://yanshaoqwq.github.io/gln-corollaries/)** · [All 56 questions](TOPICS.md) · [Problem sources](https://yanshaoqwq.github.io/gln-corollaries/problems/) · [14 selected papers in one PDF](https://github.com/yanshaoqwq/gln-corollaries/releases/download/selected-v1.0.0/Selected-Manuscripts.pdf) · [Zenodo record (14 selected papers)](https://zenodo.org/records/25875492)
 
 > **yanshao** · All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.
 >
