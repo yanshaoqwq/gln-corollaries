@@ -6,9 +6,9 @@
 >
 > 声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。
 
-The numbered manuscripts have a standalone full text, an individual PDF and a verification note. The other entries lead to the corresponding GitHub manuscripts. Open each source for the hypotheses and the scope of its formal or numerical checks. The prime applications in Papers 01 and 02 use hypothesis (H) of Paper 01.
+All 56 indexed manuscripts have a standalone full-text page and a PDF. The selected fourteen also appear in one volume with separate verification notes. Open each source for the hypotheses and the scope of its formal or numerical checks. The prime applications in Papers 01 and 02 use hypothesis (H) of Paper 01.
 
-可按问题、术语或人名检索。带编号的 14 篇提供全文、独立 PDF 和验证说明。其余条目链接到 GitHub 原稿。各篇的条件、书面论证和形式化范围请以原稿及验证说明为准。
+可按问题、术语或人名检索。56 篇均有独立全文页和 PDF。精选的 14 篇另收入合集，并提供独立验证说明。各篇的条件、书面论证和形式化范围请以原稿及验证说明为准。
 
 ## Areas
 
@@ -76,7 +76,7 @@ exceptional Tate classes · dimension 27 · Wei Xie · generating polynomials ·
 
 [Full text](https://yanshaoqwq.github.io/gln-corollaries/papers/tate-polynomials-dimension-27/) · [PDF](https://yanshaoqwq.github.io/gln-corollaries/papers/tate-polynomials-dimension-27/manuscript.pdf) · [Source](FirstPower/Dimension27/Dimension27.md) · [Verification](FirstPower/Dimension27/VERIFICATION.md)
 
-### [Frobenius classes at growing division level and shrinking heat time](FrobeniusHeat.md)
+### [Frobenius classes at growing division level and shrinking heat time](https://yanshaoqwq.github.io/gln-corollaries/papers/sato-tate-division-fields/)
 
 How finely can primes sample a division field and a Sato–Tate angle?
 
@@ -84,9 +84,9 @@ How finely can primes sample a division field and a Sato–Tate angle?
 
 elliptic curves · Frobenius classes · Sato–Tate · division fields · heat kernel · 椭圆曲线 热核 除法域
 
-[Read manuscript](FrobeniusHeat.md) · [Lean](FrobeniusHeat.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/sato-tate-division-fields/) · [Lean](FrobeniusHeat.lean)
 
-### [Joint Sato–Tate in logarithmic dimension](JointSatoTate.md)
+### [Joint Sato–Tate in logarithmic dimension](https://yanshaoqwq.github.io/gln-corollaries/papers/joint-sato-tate-growing-dimension/)
 
 How many strict sign patterns can primes realize?
 
@@ -94,7 +94,7 @@ How many strict sign patterns can primes realize?
 
 joint Sato–Tate · non-CM elliptic curves · logarithmic dimension · Chebyshev moments · 联合等分布 符号模式
 
-[Read manuscript](JointSatoTate.md) · [Lean](JointSatoTate.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/joint-sato-tate-growing-dimension/) · [Lean](JointSatoTate.lean)
 
 <a id="field-1"></a>
 
@@ -120,7 +120,7 @@ Dirichlet L-functions · least conductor cutoff · Zhao · first zero · primiti
 
 [Full text](https://yanshaoqwq.github.io/gln-corollaries/papers/dirichlet-zero-conductor-cutoffs/) · [PDF](https://yanshaoqwq.github.io/gln-corollaries/papers/dirichlet-zero-conductor-cutoffs/manuscript.pdf) · [Source](DirichletCutoffs.md) · [Verification](DirichletCutoffsVerification.md)
 
-### [How often does the Chebyshev error change sign?](PsiChanges.md)
+### [How often does the Chebyshev error change sign?](https://yanshaoqwq.github.io/gln-corollaries/papers/chebyshev-psi-sign-changes/)
 
 How often does the Chebyshev error change sign?
 
@@ -128,9 +128,9 @@ How often does the Chebyshev error change sign?
 
 Chebyshev psi error · Martin Problem 17 · Best and Trudgian · sign changes · 切比雪夫函数 变号次数
 
-[Read manuscript](PsiChanges.md) · [Lean](PsiChanges.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/chebyshev-psi-sign-changes/) · [Lean](PsiChanges.lean)
 
-### [Small increments and sign changes of the Chebyshev error](PsiIncrements.md)
+### [Small increments and sign changes of the Chebyshev error](https://yanshaoqwq.github.io/gln-corollaries/papers/chebyshev-error-short-increments/)
 
 How often do nearby values of the Chebyshev error have opposite signs?
 
@@ -138,9 +138,9 @@ How often do nearby values of the Chebyshev error have opposite signs?
 
 Chebyshev function · sign change density · zeta zero ordinates · RH · 对数密度 相邻误差
 
-[Read manuscript](PsiIncrements.md) · [Lean](PsiIncrements.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/chebyshev-error-short-increments/) · [Lean](PsiIncrements.lean)
 
-### [Real moments of the derivative of the Riemann zeta function at simple zeros on the critical line](SimpleZeroMoments.md)
+### [Real moments of the derivative of the Riemann zeta function at simple zeros on the critical line](https://yanshaoqwq.github.io/gln-corollaries/papers/simple-zeta-zero-derivative-moments/)
 
 How much of a derivative moment can simple zeros on the critical line supply?
 
@@ -148,9 +148,9 @@ How much of a derivative moment can simple zeros on the critical line supply?
 
 Riemann zeta derivative · simple zeros · negative moments · critical line · 黎曼ζ函数 导数负矩
 
-[Read manuscript](SimpleZeroMoments.md) · [Lean](SimpleZeroMoments.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/simple-zeta-zero-derivative-moments/) · [Lean](SimpleZeroMoments.lean)
 
-### [Zeros and poles in the same short interval after cancellation](ZetaSeparation.md)
+### [Zeros and poles in the same short interval after cancellation](https://yanshaoqwq.github.io/gln-corollaries/papers/zeta-zeros-poles-cancellation/)
 
 Can many zeros and poles survive in the same short interval?
 
@@ -158,9 +158,9 @@ Can many zeros and poles survive in the same short interval?
 
 Dedekind zeta · zero separation · cancellation · poles · short intervals · 零极点抵消 短区间
 
-[Read manuscript](ZetaSeparation.md) · [Lean](ZetaSeparation.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/zeta-zeros-poles-cancellation/) · [Lean](ZetaSeparation.lean)
 
-### [Many low Dedekind zeros in shrinking intervals](LowDedekindZeros.md)
+### [Many low Dedekind zeros in shrinking intervals](https://yanshaoqwq.github.io/gln-corollaries/papers/low-dedekind-zeros-erh/)
 
 How many positive Dedekind zeros lie near the real axis?
 
@@ -168,9 +168,9 @@ How many positive Dedekind zeros lie near the real axis?
 
 Dedekind zeta · ERH · shrinking intervals · low-lying zeros · 扩展黎曼假设 低零点
 
-[Read manuscript](LowDedekindZeros.md) · [Verification](LowDedekindZerosVerification.md) · [Lean](LowDedekindZeros.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/low-dedekind-zeros-erh/) · [Verification](LowDedekindZerosVerification.md) · [Lean](LowDedekindZeros.lean)
 
-### [Unconditionally many positive Dedekind zeros approaching the real axis](StripZeros.md)
+### [Unconditionally many positive Dedekind zeros approaching the real axis](https://yanshaoqwq.github.io/gln-corollaries/papers/unconditional-low-dedekind-zeros/)
 
 How many positive Dedekind zeros approach the real axis unconditionally?
 
@@ -178,9 +178,9 @@ How many positive Dedekind zeros approach the real axis unconditionally?
 
 unconditional low zeros · Dedekind zeta · shrinking intervals · 实轴附近 非平凡零点
 
-[Read manuscript](StripZeros.md) · [Verification](StripZerosVerification.md) · [Lean](StripZeros.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/unconditional-low-dedekind-zeros/) · [Verification](StripZerosVerification.md) · [Lean](StripZeros.lean)
 
-### [Separated zeros in short intervals, uniformly in the degree](UniformGaps.md)
+### [Separated zeros in short intervals, uniformly in the degree](https://yanshaoqwq.github.io/gln-corollaries/papers/separated-zeros-short-intervals/)
 
 How many separated zeros must a short interval contain?
 
@@ -188,9 +188,9 @@ How many separated zeros must a short interval contain?
 
 separated zeros · uniform in degree · short intervals · L-functions · 分离零点 次数一致
 
-[Read manuscript](UniformGaps.md) · [Verification](UniformGapsVerification.md) · [Lean](UniformGaps.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/separated-zeros-short-intervals/) · [Verification](UniformGapsVerification.md) · [Lean](UniformGaps.lean)
 
-### [Zeros in butterfly regions and the error term in Littlewood's gap bound](Butterfly.md)
+### [Zeros in butterfly regions and the error term in Littlewood's gap bound](https://yanshaoqwq.github.io/gln-corollaries/papers/littlewood-gap-butterfly-regions/)
 
 How narrow can the centre of a butterfly region be?
 
@@ -198,9 +198,9 @@ How narrow can the centre of a butterfly region be?
 
 Littlewood gap bound · butterfly region · zeros off the critical line · 蝴蝶区域 利特尔伍德 间隙
 
-[Read manuscript](Butterfly.md) · [Verification](ButterflyVerification.md) · [Lean](Butterfly.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/littlewood-gap-butterfly-regions/) · [Verification](ButterflyVerification.md) · [Lean](Butterfly.lean)
 
-### [Separated low zeros of Dedekind zeta functions](SeparatedDedekind.md)
+### [Separated low zeros of Dedekind zeta functions](https://yanshaoqwq.github.io/gln-corollaries/papers/separated-low-dedekind-zeros/)
 
 How many low Dedekind zeros remain after removing clusters?
 
@@ -208,7 +208,7 @@ How many low Dedekind zeros remain after removing clusters?
 
 Dedekind zeta · zero clusters · separated low zeros · 戴德金零点 聚簇
 
-[Read manuscript](SeparatedDedekind.md) · [Verification](SeparatedDedekindVerification.md) · [Lean](SeparatedDedekind.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/separated-low-dedekind-zeros/) · [Verification](SeparatedDedekindVerification.md) · [Lean](SeparatedDedekind.lean)
 
 <a id="field-2"></a>
 
@@ -244,7 +244,7 @@ bandlimited functions · Bessel zeros · exponential type · power weights · po
 
 [Full text](https://yanshaoqwq.github.io/gln-corollaries/papers/bandlimited-positive-set-length/) · [PDF](https://yanshaoqwq.github.io/gln-corollaries/papers/bandlimited-positive-set-length/manuscript.pdf) · [Source](BesselLengths.md) · [Verification](BesselLengthsVerification.md)
 
-### [Fourier tests on sectors and low zeros of Dedekind zeta functions](SectorTests.md)
+### [Fourier tests on sectors and low zeros of Dedekind zeta functions](https://yanshaoqwq.github.io/gln-corollaries/papers/sector-signs-explicit-formula/)
 
 What does a sector sign cost in the explicit formula?
 
@@ -252,9 +252,9 @@ What does a sector sign cost in the explicit formula?
 
 Fourier test functions · sector constraints · explicit formula · Dedekind zeta · 傅里叶检验函数 扇形约束
 
-[Read manuscript](SectorTests.md) · [Verification](SectorTestsVerification.md) · [Lean](SectorTests.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/sector-signs-explicit-formula/) · [Verification](SectorTestsVerification.md) · [Lean](SectorTests.lean)
 
-### [Sampling Fourier signs at primes and the cost of the pole](SampledPoles.md)
+### [Sampling Fourier signs at primes and the cost of the pole](https://yanshaoqwq.github.io/gln-corollaries/papers/prime-samples-fourier-signs/)
 
 Do signs at the primes control the pole?
 
@@ -262,9 +262,9 @@ Do signs at the primes control the pole?
 
 prime sampling · Fourier sign conditions · pole bound · 素数采样 傅里叶符号 极点界
 
-[Read manuscript](SampledPoles.md) · [Verification](SampledPolesVerification.md) · [Lean](SampledPoles.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/prime-samples-fourier-signs/) · [Verification](SampledPolesVerification.md) · [Lean](SampledPoles.lean)
 
-### [A sharp tail weight for Fourier signs at primes](PrimeMoments.md)
+### [A sharp tail weight for Fourier signs at primes](https://yanshaoqwq.github.io/gln-corollaries/papers/prime-sampling-tail-weights/)
 
 How much tail control do prime samples need?
 
@@ -272,9 +272,9 @@ How much tail control do prime samples need?
 
 Fourier signs at primes · zero-free half-plane · tail weights · 无零半平面 尾权
 
-[Read manuscript](PrimeMoments.md) · [Verification](PrimeMomentsVerification.md) · [Lean](PrimeMoments.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/prime-sampling-tail-weights/) · [Verification](PrimeMomentsVerification.md) · [Lean](PrimeMoments.lean)
 
-### [How many prime Fourier signs can be omitted?](MissingSigns.md)
+### [How many prime Fourier signs can be omitted?](https://yanshaoqwq.github.io/gln-corollaries/papers/missing-prime-fourier-signs/)
 
 How many prime Fourier signs can be omitted?
 
@@ -282,9 +282,9 @@ How many prime Fourier signs can be omitted?
 
 missing Fourier signs · cancellation threshold · prime sampling · 缺失符号 抵消阈值
 
-[Read manuscript](MissingSigns.md) · [Verification](MissingSignsVerification.md) · [Lean](MissingSigns.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/missing-prime-fourier-signs/) · [Verification](MissingSignsVerification.md) · [Lean](MissingSigns.lean)
 
-### [The exact pole bound with missing Fourier signs](PoleCurve.md)
+### [The exact pole bound with missing Fourier signs](https://yanshaoqwq.github.io/gln-corollaries/papers/sharp-pole-bound-missing-signs/)
 
 How much of the strip maximum remains at the pole?
 
@@ -292,7 +292,7 @@ How much of the strip maximum remains at the pole?
 
 sharp pole curve · missing prime signs · bandlimited functions · 极点曲线 带限函数
 
-[Read manuscript](PoleCurve.md) · [Verification](PoleCurveVerification.md) · [Lean](PoleCurve.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/sharp-pole-bound-missing-signs/) · [Verification](PoleCurveVerification.md) · [Lean](PoleCurve.lean)
 
 <a id="field-3"></a>
 
@@ -338,7 +338,7 @@ Gaussian quadratic polynomials · noncentral gamma sums · moment matching · ge
 
 [Full text](https://yanshaoqwq.github.io/gln-corollaries/papers/noncentral-gamma-moment-matching/) · [PDF](https://yanshaoqwq.github.io/gln-corollaries/papers/noncentral-gamma-moment-matching/manuscript.pdf) · [Source](NoncentralCompression.md) · [Verification](NoncentralCompressionVerification.md)
 
-### [Halfspace depth at the mean of a Dirichlet law](DirichletDepth.md)
+### [Halfspace depth at the mean of a Dirichlet law](https://yanshaoqwq.github.io/gln-corollaries/papers/dirichlet-distribution-tukey-depth/)
 
 How does Dirichlet depth change near the mean?
 
@@ -346,9 +346,9 @@ How does Dirichlet depth change near the mean?
 
 Dirichlet distribution · Tukey depth · halfspace depth · Eriksson · 狄利克雷分布 图基深度 中位数
 
-[Read manuscript](DirichletDepth.md) · [Verification](DirichletDepthVerification.md) · [Lean](DirichletDepth.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/dirichlet-distribution-tukey-depth/) · [Verification](DirichletDepthVerification.md) · [Lean](DirichletDepth.lean)
 
-### [Modes, inflection points and thresholds for Gaussian trace estimation](TraceThresholds.md)
+### [Modes, inflection points and thresholds for Gaussian trace estimation](https://yanshaoqwq.github.io/gln-corollaries/papers/gaussian-trace-estimation-thresholds/)
 
 How sharp are the Gaussian trace thresholds?
 
@@ -356,9 +356,9 @@ How sharp are the Gaussian trace thresholds?
 
 Hallman conjectures · Gaussian trace estimation · Stepaniants · Colbrook · 高斯迹估计 众数 拐点
 
-[Read manuscript](TraceThresholds.md) · [Verification](TraceThresholdsVerification.md) · [Lean](TraceThresholds.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/gaussian-trace-estimation-thresholds/) · [Verification](TraceThresholdsVerification.md) · [Lean](TraceThresholds.lean)
 
-### [Skewness, tail crossings and stability for signed noncentral gamma sums](GammaSigns.md)
+### [Skewness, tail crossings and stability for signed noncentral gamma sums](https://yanshaoqwq.github.io/gln-corollaries/papers/noncentral-gamma-tail-crossings/)
 
 Where do noncentral gamma tails cross the extremal gamma tail?
 
@@ -366,9 +366,9 @@ Where do noncentral gamma tails cross the extremal gamma tail?
 
 signed noncentral gamma sums · skewness deficit · tail crossing · 偏度亏损 尾概率交点
 
-[Read manuscript](GammaSigns.md) · [Verification](GammaSignsVerification.md) · [Lean](GammaSigns.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/noncentral-gamma-tail-crossings/) · [Verification](GammaSignsVerification.md) · [Lean](GammaSigns.lean)
 
-### [Two tail crossings and three density crossings for signed gamma sums](GammaCrossings.md)
+### [Two tail crossings and three density crossings for signed gamma sums](https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-density-crossings/)
 
 How many Gaussian measurements suffice for two crossings?
 
@@ -376,9 +376,9 @@ How many Gaussian measurements suffice for two crossings?
 
 gamma tail crossings · density crossings · Gaussian measurements · repeated measurements · 伽马和 密度交叉
 
-[Read manuscript](GammaCrossings.md) · [Verification](GammaCrossingsVerification.md) · [Lean](GammaCrossings.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-density-crossings/) · [Verification](GammaCrossingsVerification.md) · [Lean](GammaCrossings.lean)
 
-### [Sharp fourth-order comparisons at fixed skewness](GammaOrder.md)
+### [Sharp fourth-order comparisons at fixed skewness](https://yanshaoqwq.github.io/gln-corollaries/papers/fourth-convex-order-skewness/)
 
 Which quadratic polynomials are extremal at fixed skewness?
 
@@ -386,13 +386,13 @@ Which quadratic polynomials are extremal at fixed skewness?
 
 fourth convex order · fixed skewness · noncentral gamma sums · fourth moment · 四阶凸序 偏度 四阶矩
 
-[Read manuscript](GammaOrder.md) · [Verification](GammaOrderVerification.md) · [Lean](GammaOrder.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/fourth-convex-order-skewness/) · [Verification](GammaOrderVerification.md) · [Lean](GammaOrder.lean)
 
 <a id="field-4"></a>
 
 ## Prime distribution · 素数分布
 
-### [The generalized Sun inequality from 3078, with a sharp cubic bound](SunPoint.md)
+### [The generalized Sun inequality from 3078, with a sharp cubic bound](https://yanshaoqwq.github.io/gln-corollaries/papers/generalized-sun-inequality/)
 
 One starting point for the generalized Sun inequality
 
@@ -400,9 +400,9 @@ One starting point for the generalized Sun inequality
 
 Sun inequality · Liouville function · prime factors with multiplicity · 3078 · 刘维尔函数 质因子
 
-[Read manuscript](SunPoint.md) · [Lean](SunPoint.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/generalized-sun-inequality/) · [Lean](SunPoint.lean)
 
-### [The unique maximizing phase for the generalized Sun profile when the parameter is at least seven](PhasePeak.md)
+### [The unique maximizing phase for the generalized Sun profile when the parameter is at least seven](https://yanshaoqwq.github.io/gln-corollaries/papers/sun-profile-maximizer/)
 
 Where does the limiting Sun profile attain its maximum?
 
@@ -410,9 +410,9 @@ Where does the limiting Sun profile attain its maximum?
 
 Sun inequality · extremal phase · powers of two · 孙氏不等式 极大相位
 
-[Read manuscript](PhasePeak.md) · [Lean](PhasePeak.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/sun-profile-maximizer/) · [Lean](PhasePeak.lean)
 
-### [Simultaneous higher-root counts and prime ideal races](RootTables.md)
+### [Simultaneous higher-root counts and prime ideal races](https://yanshaoqwq.github.io/gln-corollaries/papers/prime-ideal-races-higher-roots/)
 
 How freely can higher roots prescribe a prime ideal race?
 
@@ -420,9 +420,9 @@ How freely can higher roots prescribe a prime ideal race?
 
 prime ideal races · higher-root counts · metabelian groups · Chebyshev bias · 素理想竞赛 高次根计数
 
-[Read manuscript](RootTables.md) · [Lean](RootTables.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/prime-ideal-races-higher-roots/) · [Lean](RootTables.lean)
 
-### [A gap in the orders of finite groups with unequal higher-root counts](HigherRootMinima.md)
+### [A gap in the orders of finite groups with unequal higher-root counts](https://yanshaoqwq.github.io/gln-corollaries/papers/minimum-group-order-higher-roots/)
 
 How small can the Galois group be when higher-root counts first differ?
 
@@ -430,9 +430,9 @@ How small can the Galois group be when higher-root counts first differ?
 
 Hayani · higher roots · Galois group order · finite groups · 最小群阶 伽罗瓦群
 
-[Read manuscript](HigherRootMinima.md) · [Lean](HigherRootMinima.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/minimum-group-order-higher-roots/) · [Lean](HigherRootMinima.lean)
 
-### [The size of a metabelian group with prescribed prime-root counts](PrimeTables.md)
+### [The size of a metabelian group with prescribed prime-root counts](https://yanshaoqwq.github.io/gln-corollaries/papers/metabelian-prime-root-counts/)
 
 How small a group can realize a progression of root counts?
 
@@ -440,9 +440,9 @@ How small a group can realize a progression of root counts?
 
 prime-root counts · metabelian groups · conjugacy classes · 素数次根 共轭类
 
-[Read manuscript](PrimeTables.md) · [Lean](PrimeTables.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/metabelian-prime-root-counts/) · [Lean](PrimeTables.lean)
 
-### [When do completely split primes first take the lead?](ChebotarevLeads.md)
+### [When do completely split primes first take the lead?](https://yanshaoqwq.github.io/gln-corollaries/papers/chebotarev-prime-race-first-lead/)
 
 When do completely split primes first take the lead?
 
@@ -450,9 +450,9 @@ When do completely split primes first take the lead?
 
 Chebotarev · completely split primes · first lead · prime races · 切博塔廖夫 完全分裂素数
 
-[Read manuscript](ChebotarevLeads.md) · [Lean](ChebotarevLeads.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/chebotarev-prime-race-first-lead/) · [Lean](ChebotarevLeads.lean)
 
-### [The bias in the greatest prime factor race modulo four](SinhaBias.md)
+### [The bias in the greatest prime factor race modulo four](https://yanshaoqwq.github.io/gln-corollaries/papers/greatest-prime-factor-race/)
 
 How large is the lead in the greatest prime factor race?
 
@@ -460,13 +460,13 @@ How large is the lead in the greatest prime factor race?
 
 Sinha Question 2 · greatest prime factor · Dickman function · modulo 4 · 最大素因子 狄克曼函数
 
-[Read manuscript](SinhaBias.md) · [Lean](SinhaBias.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/greatest-prime-factor-race/) · [Lean](SinhaBias.lean)
 
 <a id="field-5"></a>
 
 ## Fields and Diophantine equations · 数域与丢番图方程
 
-### [Monogenic cubic fields ordered by discriminant](MonogenicCubics.md)
+### [Monogenic cubic fields ordered by discriminant](https://yanshaoqwq.github.io/gln-corollaries/papers/monogenic-cubic-fields/)
 
 How many cubic fields have a power integral basis?
 
@@ -474,9 +474,9 @@ How many cubic fields have a power integral basis?
 
 monogenic cubic fields · power integral basis · discriminants · abc conjecture · 单生成数域 幂整基
 
-[Read manuscript](MonogenicCubics.md) · [Lean](MonogenicCubics.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/monogenic-cubic-fields/) · [Lean](MonogenicCubics.lean)
 
-### [Exceptional primes and rigidity for binary cubic forms](CubicPrimes.md)
+### [Exceptional primes and rigidity for binary cubic forms](https://yanshaoqwq.github.io/gln-corollaries/papers/binary-cubic-forms-prime-values/)
 
 When can binary cubics represent the same primes?
 
@@ -484,9 +484,9 @@ When can binary cubics represent the same primes?
 
 binary cubic forms · represented primes · integral equivalence · 二元三次型 素数表示
 
-[Read manuscript](CubicPrimes.md) · [Lean](CubicPrimes.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/binary-cubic-forms-prime-values/) · [Lean](CubicPrimes.lean)
 
-### [Prescribing the three radicals of a primitive sum](RadicalCounts.md)
+### [Prescribing the three radicals of a primitive sum](https://yanshaoqwq.github.io/gln-corollaries/papers/prescribed-radicals-abc/)
 
 How often can three radicals have prescribed sizes?
 
@@ -494,9 +494,9 @@ How often can three radicals have prescribed sizes?
 
 radical of an integer · primitive sum · coprime triples · a+b=c · 互素三元组 根基
 
-[Read manuscript](RadicalCounts.md) · [Lean](RadicalCounts.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/prescribed-radicals-abc/) · [Lean](RadicalCounts.lean)
 
-### [Simultaneous radical limits at primitive integral points](RadicalLimits.md)
+### [Simultaneous radical limits at primitive integral points](https://yanshaoqwq.github.io/gln-corollaries/papers/martin-simpson-radical-limits/)
 
 Which triples of radicals occur in a primitive sum?
 
@@ -504,9 +504,9 @@ Which triples of radicals occur in a primitive sum?
 
 Martin–Simpson · heptahedron · abc conjecture · simultaneous radical limits · 七面体猜想 根基极限
 
-[Read manuscript](RadicalLimits.md) · [Lean](RadicalLimits.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/martin-simpson-radical-limits/) · [Lean](RadicalLimits.lean)
 
-### [Distinct quadratic discriminants and unramified alternating extensions](DistinctDiscriminants.md)
+### [Distinct quadratic discriminants and unramified alternating extensions](https://yanshaoqwq.github.io/gln-corollaries/papers/unramified-alternating-extensions/)
 
 How many quadratic fields admit an unramified alternating extension?
 
@@ -514,13 +514,13 @@ How many quadratic fields admit an unramified alternating extension?
 
 Kedlaya · distinct discriminants · alternating groups · unramified extensions · 二次数域 交错群 判别式
 
-[Read manuscript](DistinctDiscriminants.md) · [Lean](DistinctDiscriminants.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/unramified-alternating-extensions/) · [Lean](DistinctDiscriminants.lean)
 
 <a id="field-6"></a>
 
 ## Langlands and Galois representations · 朗兰兹与伽罗瓦表示
 
-### [Trace disagreement on GL₃ and components of joint parameter groups](WaljiDensity.md)
+### [Trace disagreement on GL₃ and components of joint parameter groups](https://yanshaoqwq.github.io/gln-corollaries/papers/walji-gl3-trace-disagreement/)
 
 How often must two cuspidal traces differ?
 
@@ -528,9 +528,9 @@ GL₃ 尖点表示的迹在多大密度上必须不同？
 
 Walji · GL(3) · strong multiplicity one · trace disagreement · cubic induction · 强重数一 迹匹配
 
-[Read manuscript](WaljiDensity.md) · [Lean](WaljiDensity.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/walji-gl3-trace-disagreement/) · [Lean](WaljiDensity.lean)
 
-### [Critical erasure of prime traces and completion by automorphic induction](PrimeErasure.md)
+### [Critical erasure of prime traces and completion by automorphic induction](https://yanshaoqwq.github.io/gln-corollaries/papers/critical-density-prime-traces/)
 
 How much can missing prime data hide?
 
@@ -538,9 +538,9 @@ How much can missing prime data hide?
 
 automorphic induction · prime erasures · critical density · trace recovery · 自守诱导 迹恢复
 
-[Read manuscript](PrimeErasure.md) · [Lean](PrimeErasure.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/critical-density-prime-traces/) · [Lean](PrimeErasure.lean)
 
-### [A quintic field in the joint Hecke spectrum of a compact tower](QuinticSpectrum.md)
+### [A quintic field in the joint Hecke spectrum of a compact tower](https://yanshaoqwq.github.io/gln-corollaries/papers/hecke-spectrum-quintic-field/)
 
 Which field produced a Hecke eigenfunction?
 
@@ -548,9 +548,9 @@ Which field produced a Hecke eigenfunction?
 
 Hecke spectrum · quintic fields · compact towers · spectral multiplicity · 谱重数 五次数域
 
-[Read manuscript](QuinticSpectrum.md) · [Lean](QuinticSpectrum.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/hecke-spectrum-quintic-field/) · [Lean](QuinticSpectrum.lean)
 
-### [Simultaneous edge values in all quadratic subfields of a multiquadratic field](TwistExtremes.md)
+### [Simultaneous edge values in all quadratic subfields of a multiquadratic field](https://yanshaoqwq.github.io/gln-corollaries/papers/quadratic-twists-edge-values/)
 
 Can all quadratic twists meet independent targets?
 
@@ -558,9 +558,9 @@ Can all quadratic twists meet independent targets?
 
 quadratic twists · multiquadratic fields · symmetric powers · L-functions at one · 二次扭曲 对称幂 极值
 
-[Read manuscript](TwistExtremes.md) · [Lean](TwistExtremes.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/quadratic-twists-edge-values/) · [Lean](TwistExtremes.lean)
 
-### [One imaginary quadratic field, growing ranks and a fixed matching set](ClassTower.md)
+### [One imaginary quadratic field, growing ranks and a fixed matching set](https://yanshaoqwq.github.io/gln-corollaries/papers/class-field-tower-euler-matching/)
 
 Can a fixed field support growing ranks with a common Euler matching set?
 
@@ -568,9 +568,9 @@ Can a fixed field support growing ranks with a common Euler matching set?
 
 class field towers · prescribed splitting · Euler matching density · 7/9 · 类域塔 局部匹配
 
-[Read manuscript](ClassTower.md) · [Lean](ClassTower.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/class-field-tower-euler-matching/) · [Lean](ClassTower.lean)
 
-### [How long can the first mismatch wait?](DelayedMismatch.md)
+### [How long can the first mismatch wait?](https://yanshaoqwq.github.io/gln-corollaries/papers/least-distinguishing-prime/)
 
 How long can the first local mismatch be delayed?
 
@@ -578,9 +578,9 @@ How long can the first local mismatch be delayed?
 
 least distinguishing prime · effective multiplicity one · Frobenius · 首个区分素数 有效重数一
 
-[Read manuscript](DelayedMismatch.md) · [Lean](DelayedMismatch.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/least-distinguishing-prime/) · [Lean](DelayedMismatch.lean)
 
-### [A pair of unramified icosahedral cusp forms of degree three](Icosahedral.md)
+### [A pair of unramified icosahedral cusp forms of degree three](https://yanshaoqwq.github.io/gln-corollaries/papers/icosahedral-cusp-forms/)
 
 Where do two unramified icosahedral cusp forms agree?
 
@@ -588,9 +588,9 @@ Where do two unramified icosahedral cusp forms agree?
 
 icosahedral representations · Artin reciprocity · GL(3) · density 3/5 · 二十面体表示 阿廷互反律
 
-[Read manuscript](Icosahedral.md) · [Lean](Icosahedral.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/icosahedral-cusp-forms/) · [Lean](Icosahedral.lean)
 
-### [The point-stabilizer law from A_7 to A_6](PointStabilizer.md)
+### [The point-stabilizer law from A_7 to A_6](https://yanshaoqwq.github.io/gln-corollaries/papers/alternating-groups-point-stabilizer/)
 
 What survives the restriction from A₇ to its point stabilizer A₆?
 
@@ -598,9 +598,9 @@ What survives the restriction from A₇ to its point stabilizer A₆?
 
 point stabilizer · alternating groups A7 and A6 · GL(5) · density 7/9 · 点稳定子 交错群
 
-[Read manuscript](PointStabilizer.md) · [Lean](PointStabilizer.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/alternating-groups-point-stabilizer/) · [Lean](PointStabilizer.lean)
 
-### [Ordinary traces and local polynomials for the A_7 tensor family](TraceGap.md)
+### [Ordinary traces and local polynomials for the A_7 tensor family](https://yanshaoqwq.github.io/gln-corollaries/papers/trace-vs-euler-factor-matching/)
 
 Can traces usually agree while Euler factors almost always differ?
 
@@ -608,7 +608,7 @@ Can traces usually agree while Euler factors almost always differ?
 
 Euler factors · tensor products · trace matching · Artin parameters · 特征多项式 欧拉因子 张量积
 
-[Read manuscript](TraceGap.md) · [Lean](TraceGap.lean)
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/trace-vs-euler-factor-matching/) · [Lean](TraceGap.lean)
 
 ## Attribution and use
 
