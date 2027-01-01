@@ -348,6 +348,18 @@ the pole. The [initial omission](PrimeMoments.md#7-a-gap-that-hides-the-pole)
 has a different scale. See [§7](MissingSigns.md#7-comparisons)
 and the [verification record](MissingSignsVerification.md).
 
+## The pole curve and the measure of a positive set
+
+[Carneiro, Ismoilov and Ramos](https://arxiv.org/abs/2408.01186v1)
+solve a last-sign-change problem under de Branges assumptions.
+[The pole curve](PoleCurve.md) allows a disconnected, even unbounded
+positive set. A partial fraction decomposition reduces a bound on
+its total length to single intervals of the same length. Optimizing
+the frequency and phase of a cosine weight gives the full sharp
+bound up to the [cancellation threshold](MissingSigns.md).
+See [the weighted consequence](PoleCurve.md#8-a-weighted-consequence-and-comparisons)
+and the [verification record](PoleCurveVerification.md).
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.

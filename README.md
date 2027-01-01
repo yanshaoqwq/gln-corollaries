@@ -438,6 +438,21 @@ optimal pole fraction on both sides of the threshold.
 See the [verification record](MissingSignsVerification.md),
 [Lean proofs](MissingSigns.lean) and [numerical tests](MissingSignsChecks.py).
 
+## How much of the strip maximum remains at the pole?
+
+Let $L=4\pi/\tan\theta$ be the cancellation threshold above.
+[The exact pole curve](PoleCurve.md) gives the limiting minimum
+of $-f(iR/2)/M$ for a missing sign budget $0\le b\le L$,
+where $M$ is the supremum of the modulus on the strip. The limit stays
+at one up to $2L/3$, then decreases as $2\cos(\pi b/(2L))$.
+Throughout the decreasing part, near equality forces the
+exceptions into a single interval and determines the limiting
+complex values along the edge after modulation. The proof includes
+a sharp inequality for the positive set of a bandlimited function
+and the maximum modulus of its transform.
+See the [verification record](PoleCurveVerification.md),
+[Lean proofs](PoleCurve.lean) and [numerical tests](PoleCurveChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |
