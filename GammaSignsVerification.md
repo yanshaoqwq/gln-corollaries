@@ -4,7 +4,9 @@
 arithmetic hypothesis or numerical assumption. The comparison
 at the mean holds for every positive shape floor. The global
 two-crossing theorem assumes a sufficiently large floor. The
-argument gives no explicit numerical cutoff for that theorem.
+argument here gives no numerical cutoff. The subsequent
+[translation-kernel proof](GammaCrossings.md) supplies one
+and also counts the density crossings.
 
 ## What was known
 

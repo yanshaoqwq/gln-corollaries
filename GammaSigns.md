@@ -17,6 +17,10 @@ competitor approaches equality. [Sections 9–11](#9-a-comparison-uniform-up-to-
 give the relative expansion, the crossing locations and the
 remote tail argument.
 
+[An explicit crossing theorem](GammaCrossings.md) gives the
+count for $d_0\ge5$, or $d_0\ge2$ in the central case, and
+interlaces the two crossings with three density crossings.
+
 At the mean the excess probability is comparable to the loss
 of skewness, uniformly for $d_0$ bounded away from zero.
 For repeated Gaussian measurements we also optimize skewness

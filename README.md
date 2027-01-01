@@ -525,15 +525,26 @@ See the [verification record](TraceThresholdsVerification.md),
 [Eriksson](https://airr.science/papers/ARR-2026-1598PK68ZV86TVZ5/) determined the minimum probability of
 exceeding the mean. For signed noncentral gamma sums of
 variance one, [the skewness comparison](GammaSigns.md)
-relates the excess to a third moment. For sufficiently large
-minimum shape the survival functions cross that of the
-minimizer exactly twice, except at equality. The first shifts
+relates the excess to a third moment. The first shifts
+of the two crossings as the minimum shape grows
 have sharp range $[2\sqrt2-3,1)$ after scaling by the square
 root of the minimum shape.
 [Repeated Gaussian samples](GammaSigns.md#13-sharp-bounds-at-a-prescribed-distance)
 give sharp constants at a prescribed distance from rank one.
 See the [verification record](GammaSignsVerification.md),
 [Lean proofs](GammaSigns.lean) and [finite checks](GammaSignsChecks.py).
+
+## How many Gaussian measurements suffice for two crossings?
+
+[The explicit crossing theorem](GammaCrossings.md) interlaces
+two survival crossings with three density crossings against
+the standardized gamma reference, apart from equality. Shape
+five suffices, or two in the central case. For repeated
+Gaussian quadratics this gives ten measurements with a linear
+term or four without. The comparison also allows a reference
+chosen from the positive coefficients.
+See the [verification record](GammaCrossingsVerification.md),
+[Lean proofs](GammaCrossings.lean) and [finite checks](GammaCrossingsChecks.py).
 
 ## Further results and complete proofs
 

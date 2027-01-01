@@ -454,6 +454,19 @@ minimum shape is sufficiently large. The relative expansion
 controls competitors arbitrarily close to that law.
 See the [literature and verification record](GammaSignsVerification.md).
 
+## Gamma translation kernels and density crossings
+
+[Karlin's central gamma criterion in Khare, Theorem 1.2](https://arxiv.org/abs/2008.05121v2)
+and [Yu's noncentral log-concavity theorem](https://arxiv.org/abs/1106.5241v1)
+are relevant to the order-three translation result.
+[The crossing proof](GammaCrossings.md) uses a positive
+remainder in the gamma density equation, two-scale Wronskians
+and a reduction from mixtures to pairs. It gives explicit
+shape bounds and counts crossings with a fixed gamma law.
+For the role of Gaussian smoothing, earlier spectral-cap
+bounds and the precise scope of the Lean proofs, see the
+[verification record](GammaCrossingsVerification.md).
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
