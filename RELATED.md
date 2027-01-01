@@ -406,6 +406,22 @@ calculation from [the local theorem](SphericalCaps.md) selects
 the parameter once all other sign patterns have been excluded.
 See [the proof checks](WeightedIntervalsVerification.md).
 
+## Halfspace depth of Dirichlet laws
+
+[Paindaveine and Van Bever, Theorem 2](https://arxiv.org/abs/1705.04974v2)
+give the symmetric depth formula for parameters up to one.
+Their [Tyler shape depth, Theorem 3.5](https://arxiv.org/abs/1706.00666v4)
+includes the unrestricted minimum for real quadratic spherical
+harmonics. [Arab, Oliveira and Wiklund, Corollary 7](https://arxiv.org/pdf/2005.08204v4#page=8)
+compare the beta probabilities at their means.
+[The Dirichlet result](DirichletDepth.md) classifies stationary
+cuts by their conditional moments. It covers arbitrary positive
+parameters, gives the equality and inertia conditions and proves
+the extension asked about in §4 of the simplex paper.
+[The local expansion](DirichletDepth.md#5-moving-the-point)
+also describes the deepest point for parameters near symmetry.
+See the [proof checks](DirichletDepthVerification.md).
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.

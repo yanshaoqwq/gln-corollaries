@@ -496,6 +496,18 @@ quadrature nodes and rules out a bounded positive interval.
 See the [verification record](WeightedIntervalsVerification.md),
 [Lean proofs](WeightedIntervals.lean) and [numerical checks](WeightedIntervalsChecks.py).
 
+## Which halfspace through a Dirichlet mean has least mass?
+
+For a Dirichlet vector $D$ with any positive parameters, choose
+an index $i$ of smallest parameter. [The depth at the mean](DirichletDepth.md)
+equals $\Pr(D_i>E D_i)$, and only these cuts attain it. This
+answers the question of [Paindaveine and Van Bever, §4](https://arxiv.org/pdf/1705.04974v2#page=10)
+for symmetric parameters above one. The mean is a deepest point
+exactly for equal parameters. The proof gives all local minima,
+sharp bounds for prescribed signs and the quadratic expansion
+of depth near the mean. See the [verification record](DirichletDepthVerification.md),
+[Lean proofs](DirichletDepth.lean) and [finite tests](DirichletDepthChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |
