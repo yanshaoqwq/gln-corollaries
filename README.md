@@ -496,28 +496,28 @@ quadrature nodes and rules out a bounded positive interval.
 See the [verification record](WeightedIntervalsVerification.md),
 [Lean proofs](WeightedIntervals.lean) and [numerical checks](WeightedIntervalsChecks.py).
 
-## Which halfspace through a Dirichlet mean has least mass?
+## How does Dirichlet depth change near the mean?
 
-For a Dirichlet vector $D$ with any positive parameters, choose
-an index $i$ of smallest parameter. [The depth at the mean](DirichletDepth.md)
-equals $\Pr(D_i>E D_i)$, and only these cuts attain it. This
-answers the question of [Paindaveine and Van Bever, §4](https://arxiv.org/pdf/1705.04974v2#page=10)
-for symmetric parameters above one. The mean is a deepest point
-exactly for equal parameters. The proof gives all local minima,
-sharp bounds for prescribed signs and the quadratic expansion
-of depth near the mean. See the [verification record](DirichletDepthVerification.md),
+[Eriksson](https://airr.science/papers/ARR-2026-1598PK68ZV86TVZ5/) gives the depth and stationary
+directions at the mean for arbitrary positive parameters.
+[The slice proof](DirichletDepth.md) uses conditional moments,
+gives bounds with prescribed signs and shows that the mean is
+deepest exactly at symmetry.
+[Moving the point](DirichletDepth.md#5-moving-the-point) gives
+the second-order expansion of depth and the analytic median
+near equal parameters. See the [verification record](DirichletDepthVerification.md),
 [Lean proofs](DirichletDepth.lean) and [finite tests](DirichletDepthChecks.py).
 
-## Where do the extremal bounds for Gaussian trace estimation hold?
+## How sharp are the Gaussian trace thresholds?
 
-[The trace thresholds](TraceThresholds.md) prove
-[Hallman's Conjectures 3 and 4](https://arxiv.org/pdf/2411.15454v1#page=11)
-for relative and absolute error. Three exponentials of scales
-$1,1,1/2$ disprove the two proposed upper bounds in
-Conjectures 1 and 2. The lower mode bound holds. The proof
-gives replacement bounds with sharp first-order constants
-and explains why smaller cutoffs suffice for comparisons
-with the extremal spectra. See the [verification record](TraceThresholdsVerification.md),
+[Colbrook](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/references/colbrook-transfer-2026-09-11/manuscripts/04_gamma_auxiliary_counterexamples.tex) disproved two auxiliary bounds.
+Stepaniants proved the conjectured trace bounds for
+[relative](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/randomized-and-low-rank-approximation/RA-12/solution.md) and [absolute](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/randomized-and-low-rank-approximation/RA-13/solution.md) error.
+[The threshold paper](TraceThresholds.md) gives replacement
+bounds with sharp first-order constants for arbitrary pairs,
+a three-exponential counterexample and sharpness tests for
+individual tails along paths to the extremal spectra.
+See the [verification record](TraceThresholdsVerification.md),
 [Lean proofs](TraceThresholds.lean) and [finite checks](TraceThresholdsChecks.py).
 
 ## Further results and complete proofs

@@ -1,19 +1,18 @@
 # Halfspace depth at the mean of a Dirichlet law
 
-For a Dirichlet vector with arbitrary positive parameters, the
-shallowest halfspace through the mean cuts off one vertex. The
-vertex must have a smallest parameter. Every vertex gives a strict
-local minimum, and we determine the other stationary cuts away
-from the vertices. For equal parameters this proves the extension
-to parameters above one asked about by
+[Eriksson, Theorem 1 and Corollary 4](https://airr.science/papers/ARR-2026-1598PK68ZV86TVZ5/) determine the
+depth at the mean for every Dirichlet law, the minimizing
+directions and the signature at every critical cut. This includes
+the extension above shape one asked about by
 [Paindaveine and Van Bever, §4](https://arxiv.org/pdf/1705.04974v2#page=10).
-For unequal parameters the mean is never a deepest point.
+Here we give a proof by the first two moments on the cutting
+hyperplane. We also impose prescribed signs, with applications
+to quadratic spherical harmonics of given inertia.
 
-The proof uses the first two moments on the cutting hyperplane.
-It gives sharp bounds with prescribed signs, including bounds
-for quadratic spherical harmonics with prescribed inertia.
-A separate calculation gives the second-order expansion of depth
-at the mean and describes the Tukey median near equal parameters.
+[The expansion in §5](#5-moving-the-point) gives the
+second-order change in depth as the point moves and the analytic
+dependence of the Tukey median on the parameters near symmetry.
+For unequal parameters the mean is never a deepest point.
 
 ## 1. Results
 

@@ -414,12 +414,13 @@ Their [Tyler shape depth, Theorem 3.5](https://arxiv.org/abs/1706.00666v4)
 includes the unrestricted minimum for real quadratic spherical
 harmonics. [Arab, Oliveira and Wiklund, Corollary 7](https://arxiv.org/pdf/2005.08204v4#page=8)
 compare the beta probabilities at their means.
-[The Dirichlet result](DirichletDepth.md) classifies stationary
-cuts by their conditional moments. It covers arbitrary positive
-parameters, gives the equality and inertia conditions and proves
-the extension asked about in §4 of the simplex paper.
-[The local expansion](DirichletDepth.md#5-moving-the-point)
-also describes the deepest point for parameters near symmetry.
+[Eriksson, Theorem 1 and Corollary 4](https://airr.science/papers/ARR-2026-1598PK68ZV86TVZ5/)
+give the depth for arbitrary positive parameters and classify
+critical cuts. This settles the extension asked about in §4 of
+the simplex paper. [The conditional moment proof](DirichletDepth.md)
+also treats prescribed signs and inertia. The
+[expansion at a moving point](DirichletDepth.md#5-moving-the-point)
+describes the deepest point for parameters near symmetry.
 See the [proof checks](DirichletDepthVerification.md).
 
 ## Thresholds for Gaussian trace estimation
@@ -428,14 +429,15 @@ See the [proof checks](DirichletDepthVerification.md).
 comparisons to modes and inflections of augmented gamma sums.
 [Roosta-Khorasani and Székely](https://arxiv.org/abs/1601.04731v1)
 give the earlier majorization result for nonnegative weights.
+[Colbrook](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/references/colbrook-transfer-2026-09-11/manuscripts/04_gamma_auxiliary_counterexamples.tex) gave counterexamples to the two auxiliary
+upper bounds. Stepaniants proved the relative and absolute
+trace inequalities in [RA-12](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/randomized-and-low-rank-approximation/RA-12/solution.md) and [RA-13](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/randomized-and-low-rank-approximation/RA-13/solution.md).
+His identities at modes and inflections and the minimum
+positive donor are central to the argument.
 Using [Kwaśnicki's bell-shape result](https://arxiv.org/pdf/1710.11023v3#page=3),
-[the threshold paper](TraceThresholds.md) bounds the mode and
-both changes of convexity by evaluating convolution identities
-at a density maximum and a slope extremum. Two of Hallman's
-general upper cutoffs fail even for positive scales. Transfers
-from a smallest positive coefficient and a separate treatment
-of negative weights give both proposed cutoffs for the
-[trace estimator](TraceThresholds.md#6-trace-estimation).
+[the threshold paper](TraceThresholds.md) obtains estimates
+for arbitrary augmented pairs with sharp first-order shifts,
+and treats signed transfers by using small positive recipients.
 See the [proof checks](TraceThresholdsVerification.md).
 
 ## Search scope and limitations

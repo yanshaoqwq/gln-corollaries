@@ -32,6 +32,36 @@ a sum of two tails need not follow from those examples.
 
 ## Inputs and related work
 
+The first version missed three manuscripts in *Open Problems
+in NLA*, all dated 11 September 2026. All four conjectures in
+the table have earlier answers there, using the mode estimate
+below for the lower inequality in Conjecture 1.
+
+* [Matthew J. Colbrook, Propositions 2.1 and 3.1](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/references/colbrook-transfer-2026-09-11/manuscripts/04_gamma_auxiliary_counterexamples.tex)
+  disproves the auxiliary upper bounds. His four shape-$1/2$
+  variables at scales $1,1,1/2,1/2$ yield the augmented law
+  $G_3+E/2$. Our three exponentials give $G_4+E/2$.
+* [George Stepaniants, RA-12, Lemmas 2–4](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/randomized-and-low-rank-approximation/RA-12/solution.md)
+  bounds the mode between the mean minus the largest scale
+  and the mean minus the smallest. This gives the lower bound
+  in Conjecture 1, using the endpoint mode for total shape at
+  most one. He chooses the smallest positive donor, proves the
+  capped comparison and passes to a single gamma by subdivision.
+  These are also the main steps for Conjecture 3 here.
+* [Stepaniants, RA-13, §§3–8](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/randomized-and-low-rank-approximation/RA-13/solution.md)
+  proves Conjecture 4, including signed one-sided comparisons.
+  His equation (6) is our (7), with measure weights $d_iD_i$
+  and any missing mass at zero. His path transfers from a group
+  of equal minimum negative scales, joining groups when they
+  meet. Our path uses fresh positive recipients of small scale.
+  Both proofs finish the positive part by the minimum donor rule.
+
+The questions pursued in §§3–5 here include the sharp
+first-order shifts for unrestricted pairs in (9), actual
+transfer reversals and sharpness of the individual-tail
+cutoffs in (11) and (12). The formal and numerical checks
+below concern the present proofs.
+
 * [Roosta-Khorasani and Székely, Theorem 1](https://arxiv.org/abs/1601.04731v1)
   study majorization for nonnegative weights. Their upper
   cutoff there is $(2\alpha+1)s/(2\beta)$ with $s$ the sum
@@ -73,9 +103,9 @@ inspected, [two-spectra-cfar](https://github.com/dIHlHIb/two-spectra-cfar)
 uses separate constraints on two exponential sums, and
 [gamma-convolutions-stochastic-orders](https://github.com/dylanireland/gamma-convolutions-stochastic-orders)
 considers the right spread and star orders. Some citation
-queries were rate limited. We did not locate the same answers
-to the four conjectures in the material checked. This search
-is incomplete and establishes no priority claim.
+queries were rate limited. The reference to RA-13 in
+[Eriksson, §1](https://airr.science/papers/ARR-2026-1AHZ4KQ8HJ8SYBHX/)
+led to the NLA collection cited above. The search is incomplete.
 
 ## Proof details to check
 

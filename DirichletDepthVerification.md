@@ -7,6 +7,20 @@ independent finite checks.
 
 ## Comparisons
 
+* [Lluis Eriksson, *Sharp centroid cuts for gamma laws and Gaussian quadratics*, v1](https://airr.science/papers/ARR-2026-1598PK68ZV86TVZ5/)
+  appeared on 25 December 2026. Theorem 1 gives the depth, the
+  equality cases and a stronger bound in terms of the total
+  shape of the top level. Corollary 4 gives the critical cuts,
+  Hessian signatures and exclusion of further local extrema.
+  Together these cover the classification in our Theorem 1.
+  Theorem 2 there also covers our affine gamma comparison (11)
+  and allows noncentralities, a Gaussian component and countably
+  many variables. Our first version missed this source.
+  Eriksson follows a fractional linear path of normals and
+  integrates a square on the simplex. Here (5) uses a radial
+  cutoff to obtain mixed moments. The prescribed-sign problem
+  in (2) fixes the available indices on each side. Moving the
+  point in §5 gives the local depth and median results.
 * [Paindaveine and Van Bever, v2](https://arxiv.org/abs/1705.04974v2)
   prove the symmetric depth formula for normalized iid positive
   variables with concave distribution function. For the gamma
@@ -46,9 +60,9 @@ and on betting. The
 [betting repository](https://github.com/mathdiscoveries/horizon-law-for-undefeated-horse-race-bets)
 cites the simplex result in a different setting.
 OpenAlex rate limited searches. Some Semantic Scholar requests
-also reached rate limits. We did not locate the general
-classification in the material checked. This search makes no
-claim of priority.
+also reached rate limits. A subsequent search of the AIRR
+catalog located the classification cited above. Coverage
+remains incomplete.
 
 ## Proof checks
 

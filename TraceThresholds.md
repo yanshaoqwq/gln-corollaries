@@ -1,16 +1,19 @@
 # Modes, inflection points and thresholds for Gaussian trace estimation
 
-One sum of **three independent exponentials** disproves both
-proposed upper cutoffs in
-[Hallman, Conjectures 1 and 2](https://arxiv.org/pdf/2411.15454v1#page=9).
-The weights are $1,1,1/2$. The lower cutoff in Conjecture 1
-holds. We prove [Conjectures 3 and 4](https://arxiv.org/pdf/2411.15454v1#page=11)
-for the trace estimator at the proposed thresholds by
-choosing a particular sequence of transfers. We give
-replacements for both upper cutoffs and prove
-sharpness of their first-order constants. The replacements
-give explicit ranges for the comparisons of distributions in
-Hallman's Theorems 2 and 4, including indefinite forms.
+[Colbrook](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/references/colbrook-transfer-2026-09-11/manuscripts/04_gamma_auxiliary_counterexamples.tex) disproved the
+upper bounds in [Hallman's Conjectures 1 and 2](https://arxiv.org/pdf/2411.15454v1#page=9).
+Stepaniants proved [Conjecture 3](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/randomized-and-low-rank-approximation/RA-12/solution.md) and
+[Conjecture 4](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/randomized-and-low-rank-approximation/RA-13/solution.md) at the stated trace thresholds.
+These results and the key identities used below are recorded
+in *Open Problems in NLA* on 11 September 2026.
+
+We study the cutoffs for arbitrary augmented pairs. We give
+replacement upper bounds with sharp first-order constants and
+a counterexample using three exponentials of scales $1,1,1/2$.
+We also give a path using small positive recipients for the
+signed trace bound and show sharpness of the individual-tail
+cutoffs along paths to the extremal spectra. See the
+[detailed comparison](TraceThresholdsVerification.md#inputs-and-related-work).
 
 ## 1. The thresholds
 
@@ -112,6 +115,10 @@ Gaussian probes.
 
 ## 3. Two derivative identities at an extremum
 
+The mode argument uses the identity of
+[Stepaniants, RA-12, Lemma 2](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/randomized-and-low-rank-approximation/RA-12/solution.md).
+Equation (7) is the finite-sum form of
+[Stepaniants, RA-13, equation (6)](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/65c865e13754b1687ab3794ab22db9cd8550304c/randomized-and-low-rank-approximation/RA-13/solution.md).
 We prove the estimates first with a small independent Gaussian
 added. Let $X=\sum_i a_i G_{d_i}+\tau Z$ with $\tau>0$, dropping
 zero terms. Denote its mean by $M$, its variance by $V$, its
@@ -360,9 +367,10 @@ The cap of the perturbed pair tends to one.
 
 The failures in §2 do not propagate to
 [Hallman's Conjectures 3 and 4](https://arxiv.org/pdf/2411.15454v1#page=11).
-We prove both. The key is to choose the donor of each transfer,
-and for signed spectra to first divide the negative variance
-among arbitrarily small positive scales.
+We give proofs of both results of Stepaniants. We use his
+choice of a smallest positive donor in the positive part of
+the argument. For signed spectra we first divide the negative
+variance among arbitrarily small positive scales.
 
 **Lemma 2.** Suppose every active scale is positive and the
 transfer takes weight from a smallest active scale $b$ to a
