@@ -520,6 +520,21 @@ individual tails along paths to the extremal spectra.
 See the [verification record](TraceThresholdsVerification.md),
 [Lean proofs](TraceThresholds.lean) and [finite checks](TraceThresholdsChecks.py).
 
+## Where do noncentral gamma tails cross the extremal gamma tail?
+
+[Eriksson](https://airr.science/papers/ARR-2026-1598PK68ZV86TVZ5/) determined the minimum probability of
+exceeding the mean. For signed noncentral gamma sums of
+variance one, [the skewness comparison](GammaSigns.md)
+relates the excess to a third moment. For sufficiently large
+minimum shape the survival functions cross that of the
+minimizer exactly twice, except at equality. The first shifts
+have sharp range $[2\sqrt2-3,1)$ after scaling by the square
+root of the minimum shape.
+[Repeated Gaussian samples](GammaSigns.md#13-sharp-bounds-at-a-prescribed-distance)
+give sharp constants at a prescribed distance from rank one.
+See the [verification record](GammaSignsVerification.md),
+[Lean proofs](GammaSigns.lean) and [finite checks](GammaSignsChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |

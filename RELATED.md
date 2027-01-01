@@ -440,6 +440,20 @@ for arbitrary augmented pairs with sharp first-order shifts,
 and treats signed transfers by using small positive recipients.
 See the [proof checks](TraceThresholdsVerification.md).
 
+## Noncentral gamma sums and repeated Gaussian measurements
+
+[Eriksson's centroid theorem](https://airr.science/papers/ARR-2026-1598PK68ZV86TVZ5/) gives the sharp minimum,
+equality cases and common-shape quartic stability.
+His [standardized envelope](https://airr.science/papers/ARR-2026-1AHZ4KQ8HJ8SYBHX/) treats signed central
+sums of a common shape. The [noncentral norm problem](https://airr.science/papers/ARR-2026-6W48CJEYM39X7RT0/)
+has a fixed mean and nonnegative coefficients.
+[The skewness comparison](GammaSigns.md) uses a fixed variance,
+allows noncentralities and either sign, and compares the whole
+survival function with a single central gamma law when the
+minimum shape is sufficiently large. The relative expansion
+controls competitors arbitrarily close to that law.
+See the [literature and verification record](GammaSignsVerification.md).
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.
