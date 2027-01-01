@@ -1,5 +1,13 @@
 # How much do finitely many moments tell us about a Gaussian quadratic polynomial?
 
+**yanshao**  ·  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+> All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.
+>
+> 声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。
+
+[Index](README.md) · [Original file](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaStability.md) · [PDF](papers/13-GammaStability.pdf)
+
 Two centered Gaussian quadratic polynomials of variance one
 with matching moments through order $n+2$ have total variation
 distance at most $C e^{-cn}$. The number of variables, the

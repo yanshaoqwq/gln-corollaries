@@ -1,5 +1,13 @@
 # The smallest positive set for ultraspherical weights
 
+**yanshao**  ·  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+> All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.
+>
+> 声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。
+
+[Index](README.md) · [Original file](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/WeightedIntervals.md) · [PDF](papers/09-WeightedIntervals.pdf)
+
 For every real $\alpha>0$ we use $(1-t^2)^\alpha$ both to take
 the mean and to measure the positive set on $[-1,1]$. Among
 nonzero polynomials of mean zero we determine the smallest

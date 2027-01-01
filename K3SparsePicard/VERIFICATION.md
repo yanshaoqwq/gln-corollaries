@@ -1,8 +1,16 @@
 # Verification and public sources
 
+**yanshao**  ·  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+> All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.
+>
+> 声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。
+
+[Index](../README.md) · [Original file](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/K3SparsePicard/VERIFICATION.md)
+
 ## Reproduce the checks
 
-The repository's default Lake project uses Lean alone. This optional proof uses Lean 4.34.1 and the [same pinned Mathlib](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612) as [MathlibProofs](../MathlibProofs/README.md). Use a checkout of that revision with compiled dependencies. Run `lake exe cache get` there if needed. The PowerShell commands below start in the root of gln-corollaries.
+The repository's default Lake project uses Lean alone. This optional proof uses Lean 4.34.1 and the [same pinned Mathlib](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612) as [MathlibProofs](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MathlibProofs/README.md). Use a checkout of that revision with compiled dependencies. Run `lake exe cache get` there if needed. The PowerShell commands below start in the root of gln-corollaries.
 
 ```powershell
 $env:MATHLIB_ROOT = 'C:\path\to\mathlib4'

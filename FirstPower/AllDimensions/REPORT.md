@@ -1,5 +1,13 @@
 # How long can divisor generation persist on powers?
 
+**yanshao**  ·  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+> All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.
+>
+> 声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。
+
+[Index](../../README.md) · [Original file](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/FirstPower/AllDimensions/REPORT.md)
+
 For an ordinary absolutely simple abelian variety $B$ over a finite field, let $t$ be the first power with a geometric rational Tate class outside the divisor algebra. Maximize **finite** $t$ over all such $g$-dimensional varieties in one characteristic and call the result $T_p(g)$, with empty maximum one.
 
 The [paper](Powers.md) proves an upper bound for every dimension and a matching leading term along specified sequences. It allows non-Galois Frobenius fields throughout the upper bound.

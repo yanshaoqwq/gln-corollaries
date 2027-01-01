@@ -1,5 +1,13 @@
 # The exact pole bound with missing Fourier signs
 
+**yanshao**  ·  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+> All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.
+>
+> 声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。
+
+[Index](README.md) · [Original file](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PoleCurve.md)
+
 How much of the maximum modulus of a sector test must still occur
 at the pole if we drop some of the prime sign constraints?
 There is a range in which the loss tends to zero. It extends
@@ -16,7 +24,7 @@ comes out of the proof.
 ## 1. Results
 
 Use the definitions and hypotheses of
-[MissingSigns, §1](MissingSigns.md#1-statements).
+[MissingSigns, §1](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MissingSigns.md#1-statements).
 In particular, for $0<\alpha<1$ put
 
 $$
@@ -53,7 +61,7 @@ The four versions are as follows.
 
 Here **Z** and **D** are the fixed zero-free half-plane assumptions
 for $\zeta$ and uniformly for Dirichlet $L$-functions respectively.
-See [PrimeMoments, §1](PrimeMoments.md#1-definitions-and-results)
+See [PrimeMoments, §1](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PrimeMoments.md#1-definitions-and-results)
 for their precise form and the separate upstream input.
 Take $C_*$ sufficiently large and $c_0>0$ sufficiently small as
 in MissingSigns. Write
@@ -75,7 +83,7 @@ $$
 $$
 
 The same holds if one also requires $F(0)>0$ and both
-[archimedean coefficients](SampledPoles.md#1-tests-and-statements)
+[archimedean coefficients](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SampledPoles.md#1-tests-and-statements)
 positive. One can charge violations starting anywhere between
 $\log 2$ and $c_0 E$. In particular the lower bound applies to arbitrary omitted
 sets of the indicated weight, since only violations cost anything.
@@ -110,7 +118,7 @@ $$
 $$
 
 At $b=L$ the same conclusion is the critical case of
-[MissingSigns, Theorem 2](MissingSigns.md#1-statements).
+[MissingSigns, Theorem 2](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MissingSigns.md#1-statements).
 At $2L/3$ even tests with no violations attain the limiting bound,
 so this rigidity does not extend to that endpoint.
 
@@ -205,7 +213,7 @@ Consequently to prove (5) it suffices by the triangle inequality
 to treat one interval, which we may centre at zero and enlarge
 to $(-u,u)$. For $s=0$ the claim follows directly by integration.
 For $u\le 2\pi/3$ we need only the case $u=2\pi/3$.
-The case $u=\pi$ is [MissingSigns, Lemma 3](MissingSigns.md#3-the-sign-of-a-bandlimited-limit).
+The case $u=\pi$ is [MissingSigns, Lemma 3](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MissingSigns.md#3-the-sign-of-a-bandlimited-limit).
 
 ## 3. Positive quadrature for a cosine weight
 
@@ -380,7 +388,7 @@ For $0<x<1/3$ and $u\le3\pi/4$ the function
 $V(t)(1+2c\cos(xt+\beta))$ in (8), with $t$ again the
 integration variable, has band $1+x$ and positive set of
 length at most $2u<2\pi/(1+x)$. Strictness follows from
-[MissingSigns, Lemma 3](MissingSigns.md#3-the-sign-of-a-bandlimited-limit)
+[MissingSigns, Lemma 3](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MissingSigns.md#3-the-sign-of-a-bandlimited-limit)
 by scaling.
 
 It remains to consider $u>3\pi/4$ and $n\ge3$. Here
@@ -502,7 +510,7 @@ Hence there is only one interval. This completes Theorem 3.
 We explain why the full complex modulus in (2) obeys the
 band-one inequality even when several widely separated groups
 of violations contribute. Use the functions from
-[MissingSigns, §2](MissingSigns.md#2-three-facts-about-the-edge),
+[MissingSigns, §2](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MissingSigns.md#2-three-facts-about-the-edge),
 
 $$
  \begin{aligned}
@@ -543,7 +551,7 @@ decay assumption there replaced by summability of the suprema
 on unit intervals, proved as for (11) above. More explicitly,
 for prime samples insert damping $e^{-\epsilon s}$, use inversion
 of $V$ over $[-A,A]$ and apply
-[PrimeMoments, (9)](PrimeMoments.md#3-a-smoothed-comparison-with-the-prime-measure)
+[PrimeMoments, (9)](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PrimeMoments.md#3-a-smoothed-comparison-with-the-prime-measure)
 to replace $d\mu$ by $ds$. The cutoff covers every frequency
 $x+y$ for $|y|\le A$, with a uniform error $o(1)$ times
 $\|\widehat V\|_1$. Take $\epsilon\downarrow0$ using the bounded
@@ -555,7 +563,7 @@ is one for $|x|\le A$ by $H_{|x|}/H_0=1+o(1)$ there.
 ### A finite extraction
 
 Consider a sequence with $b(f)\to b\le L$, $\rho\to r$.
-As in [MissingSigns, §4](MissingSigns.md#4-extracting-the-exceptional-interval),
+As in [MissingSigns, §4](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MissingSigns.md#4-extracting-the-exceptional-interval),
 for any centres $T_i\ge4H_0$ with pairwise distances tending
 to infinity we can take subsequences with
 
@@ -657,13 +665,13 @@ the infimum of the sum of both errors over $T\ge4H_0$.
 ## 7. Attaining the curve
 
 For $b\le2L/3$ use the background test of
-[SectorTests, Proposition 2](SectorTests.md#1-growth-on-a-disk-and-at-the-pole).
+[SectorTests, Proposition 2](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SectorTests.md#1-growth-on-a-disk-and-at-the-pole).
 For $2L/3<b\le L$, choose $D<A$ near $A$ and $2\pi/3<u<Db/2$
 near $Ab/2$. The function $K(y)=K_u(y/D)$ is continuous, real,
 even and supported on $[-D,D]$. Its transform
 $D H_u(Dt)$ is nonpositive outside $(-u/D,u/D)$.
 
-Apply [MissingSigns, (21)–(26)](MissingSigns.md#6-placing-the-interval-and-attaining-the-slope)
+Apply [MissingSigns, (21)–(26)](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MissingSigns.md#6-placing-the-interval-and-attaining-the-slope)
 to this $K$. Those formulas use only these support, continuity
 and sign properties for the smoothing and estimates.
 Explicitly, convolve $K$ with
@@ -756,14 +764,14 @@ radius for trigonometric polynomials with a symmetric measure.
 [Logan's problem A](https://arxiv.org/pdf/1904.11328v1#page=1)
 gives the critical shape at $u=\pi$ in the positive definite
 setting. The comparison in
-[MissingSigns, §7](MissingSigns.md#7-comparisons)
+[MissingSigns, §7](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MissingSigns.md#7-comparisons)
 concerns the passage to prime samples.
 
-[MissingSigns](MissingSigns.md) gives the cancellation threshold,
+[MissingSigns](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/MissingSigns.md) gives the cancellation threshold,
 the critical limiting shape and the two-sided derivative there.
 Formula (2) determines the entire curve up to that threshold.
 It gives the same left slope $A/2$ in the deficit $L-b$.
 We do not determine the curve for $b>L$, or a rate uniform
 relative to a vanishing deficit. See the
-[verification record](PoleCurveVerification.md) for the
+[verification record](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/PoleCurveVerification.md) for the
 analytic dependencies, Lean scope and numerical checks.

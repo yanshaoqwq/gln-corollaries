@@ -1,5 +1,13 @@
 # Sharp fourth-order comparisons at fixed skewness
 
+**yanshao**  ·  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+> All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.
+>
+> 声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。
+
+[Index](README.md) · [Original file](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaOrder.md)
+
 Fix the variance and third moment of a centered quadratic polynomial
 of independent standard normals. A polynomial in one normal variable
 minimizes the expectation of every test function with convex second
@@ -126,7 +134,7 @@ $D(1\pm m)/2$ at $D=1/2$. At interior $m$ these shapes fall
 below the imposed bound. In the central case the upper estimate
 in (3) follows by using Pang's chord on the shorter interval proved
 in §3. The upper bound on $h$ alone already appears in
-[the skewness paper, (19)](GammaSigns.md#10-the-two-crossings-near-the-mean).
+[the skewness paper, (19)](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaSigns.md#10-the-two-crossings-near-the-mean).
 The lower law, the comparison allowing linear terms and the ordered
 path require further arguments. We give the proofs below.
 
@@ -553,6 +561,6 @@ Consequently an extension to these powers at **all shifts** is
 impossible. This argument does not settle the unshifted extremum
 in this range.
 
-See the [verification record](GammaOrderVerification.md) for the
-literature comparison, the scope of the [Lean file](GammaOrder.lean)
-and the [independent finite checks](GammaOrderChecks.py).
+See the [verification record](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaOrderVerification.md) for the
+literature comparison, the scope of the [Lean file](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaOrder.lean)
+and the [independent finite checks](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/GammaOrderChecks.py).

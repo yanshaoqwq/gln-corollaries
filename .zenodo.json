@@ -1,0 +1,33 @@
+{
+  "title": "Frobenius angles and Tate classes, low zeros, positive sets, and Gaussian quadratic forms — Fourteen mathematical manuscripts with computational checks",
+  "creators": [
+    {
+      "name": "yanshao"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "description": "<p><strong>All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.</strong></p><p>声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。</p><p>This collection brings together fourteen manuscripts and their reproducibility materials. It treats near relations among Frobenius angles, the first appearance of exceptional Tate classes, low zeros of zeta and Dirichlet L-functions, extremal positive sets and the approximation of Gaussian quadratic forms. It includes a classification in dimension 27, a finite certificate for the conductor cutoff at height two and a sharp moment matching bound in terms of the number of distinct scales.</p><p>The mathematical arguments are unreviewed. The Lean files establish selected statements, and the numerical checks have the scope given in each verification note. The arithmetic applications in Papers 01 and 02 assume hypothesis (H) of Paper 01.</p><p><a href=\"https://github.com/yanshaoqwq/gln-corollaries/blob/selected-v1.0.0/Selected-Manuscripts.pdf\">Read the 153-page volume</a> · <a href=\"https://github.com/yanshaoqwq/gln-corollaries/blob/selected-v1.0.0/README.md\">Individual papers and verification notes</a></p><ol><li>Prescribed Frobenius angles, excess Picard rank and interval discrepancy</li><li>Poisson approximation for near relations among Frobenius angles</li><li>How late can exceptional Tate classes first appear on a self-power?</li><li>The first exceptional self-power in every prime-power dimension</li><li>Five exceptional Tate polynomials in dimension 27</li><li>The three largest first zero heights of Dedekind zeta functions</li><li>Sharp conductor cutoffs for the lowest Dirichlet zero from height two onwards</li><li>Local minima of positive area on a sphere</li><li>The smallest positive set for ultraspherical weights</li><li>The length of a positive set for power weights</li><li>Fifth moments of gamma sums can have a gap</li><li>Compressing gamma sums with exponentially small total variation error</li><li>How much do finitely many moments tell us about a Gaussian quadratic polynomial?</li><li>Matching 2N+1 moments with N noncentral gamma terms</li></ol><p>The manuscripts and documentation are licensed under CC BY 4.0. The accompanying original code is licensed under the MIT License.</p>",
+  "keywords": [
+    "Frobenius angles",
+    "Tate classes",
+    "K3 surfaces",
+    "Dedekind zeta functions",
+    "Dirichlet L-functions",
+    "ultraspherical polynomials",
+    "bandlimited functions",
+    "Gaussian quadratic forms",
+    "noncentral gamma distributions",
+    "moment matching",
+    "Lean 4"
+  ],
+  "notes": "Source revision ef48c83e5b3dad2571b5dae44bd9b94374529312. The manuscripts and documentation are licensed under CC BY 4.0. The accompanying original code is licensed under the MIT License. The archive contains a reading guide, individual PDFs, Markdown sources, Lean files, verification notes and executable checks. The research is presented for independent examination.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/yanshaoqwq/gln-corollaries/tree/ef48c83e5b3dad2571b5dae44bd9b94374529312",
+      "relation": "isDerivedFrom"
+    }
+  ]
+}

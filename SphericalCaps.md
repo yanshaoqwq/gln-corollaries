@@ -1,5 +1,13 @@
 # Local minima of positive area on a sphere
 
+**yanshao**  ·  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+> All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.
+>
+> 声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。
+
+[Index](README.md) · [Original file](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/SphericalCaps.md) · [PDF](papers/08-SphericalCaps.pdf)
+
 Tilting one latitude puts a strong restriction on a local
 minimum. If the polynomial depends on one coordinate, each sign change
 must put the positive side toward a nearest pole. This leaves one cap

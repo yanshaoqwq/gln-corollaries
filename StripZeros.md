@@ -1,5 +1,13 @@
 # Unconditionally many positive Dedekind zeros approaching the real axis
 
+**yanshao**  ·  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+> All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.
+>
+> 声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。
+
+[Index](README.md) · [Original file](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/StripZeros.md)
+
 Let $K$ be a number field of degree $n$ and absolute discriminant $D$.
 Put $W=n+\log D$. For an interval $I$ write $N_K(I)$ for the number of
 zeros $\rho=\beta+i\gamma$ of $\zeta_K$ with $0<\beta<1$ and $\gamma\in I$,
@@ -414,10 +422,10 @@ $k=\log^* W-\log^*(Cu_0)-2$ whenever positive proves (15).
 * [Kala, Theorems 1.1–1.2](https://arxiv.org/abs/2401.10936v1)
   studies the first **positive critical-line** ordinate under GRH.
   Our zeros can lie anywhere in the open critical strip. The
-  [companion paper](LowDedekindZeros.md) assumes ERH and reaches
+  [companion paper](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/LowDedekindZeros.md) assumes ERH and reaches
   the smaller scale $1/\log W$ uniformly in the centre of the interval.
   The present proof uses neither ERH nor any recent general
   automorphy or zero-location assertion.
 
-See the [verification record](StripZerosVerification.md) for the
+See the [verification record](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/StripZerosVerification.md) for the
 scope of the Lean proofs, independent checks and literature search.

@@ -1,5 +1,13 @@
 # Detecting exceptional classes on powers
 
+**yanshao**  ·  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+> All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.
+>
+> 声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。
+
+[Index](../README.md) · [Original file](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/FirstPower/REPORT.md)
+
 For each prime $p$ there exists an ordinary absolutely simple abelian variety $B$ of dimension 1024 over a finite field of characteristic $p$ such that
 
 - every geometric rational Tate class on $B^k$ is a linear combination of products of divisors for **all** $1\le k<2^{58}$,

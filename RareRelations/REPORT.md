@@ -1,5 +1,13 @@
 # Near relations, sampling and repeated hits
 
+**yanshao**  ·  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+> All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.
+>
+> 声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。
+
+[Index](../README.md) · [Original file](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/RareRelations/REPORT.md)
+
 For eigenvalues $e^{\pm2\pi i t_i}$, a small value of $\|m\cdot t\|_{\mathbb T}$ means a product of powers is close to one. At size $H$ we allow integer exponents of max norm at most $H$ and an error at most $z/H^r$. Each pair of exponents and nearest integer is counted once, up to sign. Both parts of the pair must be divided to remove a common factor.
 
 [The paper](PoissonRelations.md) compares the full vector of labeled primitive counts with independent Poisson variables. It allows any compact set of observation heights, including a single height, an irregular grid, and a continuous scan. For a grid $h_0<\cdots<h_n$ the mean parameter for all primitive hits is

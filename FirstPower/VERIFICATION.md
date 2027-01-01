@@ -1,5 +1,13 @@
 # Verification and source coverage
 
+**yanshao**  ·  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+> All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.
+>
+> 声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。
+
+[Index](../README.md) · [Original file](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/FirstPower/VERIFICATION.md)
+
 ## Running the checks
 
 Use Lean 4.34.1 with a built checkout of [Mathlib d13f23b](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612), its dependencies and compiled modules. Run `lake exe cache get` in that checkout if necessary. This optional file is separate from the repository's base Lean build. From the repository root in PowerShell run

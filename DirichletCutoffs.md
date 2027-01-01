@@ -1,5 +1,13 @@
 # Sharp conductor cutoffs for the lowest Dirichlet zero from height two onwards
 
+**yanshao**  ·  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+> All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.
+>
+> 声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。
+
+[Index](README.md) · [Original file](https://github.com/yanshaoqwq/gln-corollaries/blob/ef48c83e5b3dad2571b5dae44bd9b94374529312/DirichletCutoffs.md) · [PDF](papers/07-DirichletCutoffs.pdf)
+
 ## 1. The cutoff function
 
 For a primitive Dirichlet character $\chi$ of conductor $q>1$ put
