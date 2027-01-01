@@ -1,5 +1,35 @@
 # Cubic fields, radicals, Frobenius traces, automorphic spectra and values of $L$-functions
 
+**[Find a manuscript by topic · 中英文选题检索](https://yanshaoqwq.github.io/gln-corollaries/)** · [All 56 questions](TOPICS.md) · [14 selected papers in one PDF](https://github.com/yanshaoqwq/gln-corollaries/releases/download/selected-v1.0.0/Selected-Manuscripts.pdf)
+
+> **yanshao** · All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.
+>
+> 声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。
+
+<details>
+<summary>Selected papers by research question · 14 篇精选稿</summary>
+
+Each title links to a standalone article with its abstract, full text, PDF and verification notes. The [release](https://github.com/yanshaoqwq/gln-corollaries/releases/tag/selected-v1.0.0) contains all fourteen papers. The Frobenius applications in the first two papers assume the analytic hypothesis (H) of the first paper.
+
+| Paper | Subject | Full text |
+| --- | --- | --- |
+| 01 | K3 surfaces, Picard rank jumps, Lang–Trotter problem | [Prescribed Frobenius angles, excess Picard rank and interval discrepancy](https://yanshaoqwq.github.io/gln-corollaries/papers/k3-picard-rank-jumps/) |
+| 02 | Frobenius angles, Poisson approximation, Diophantine approximation | [Poisson approximation for near relations among Frobenius angles](https://yanshaoqwq.github.io/gln-corollaries/papers/frobenius-angle-poisson/) |
+| 03 | Tate classes, abelian varieties over finite fields, powers of abelian varieties | [How late can exceptional Tate classes first appear on a self-power?](https://yanshaoqwq.github.io/gln-corollaries/papers/exceptional-tate-self-powers/) |
+| 04 | exceptional Tate classes, prime-power dimension, ordinary simple abelian varieties | [The first exceptional self-power in every prime-power dimension](https://yanshaoqwq.github.io/gln-corollaries/papers/prime-power-tate-classes/) |
+| 05 | exceptional Tate classes, dimension 27, Wei Xie | [Five exceptional Tate polynomials in dimension 27](https://yanshaoqwq.github.io/gln-corollaries/papers/tate-polynomials-dimension-27/) |
+| 06 | Dedekind zeta function, first zero height, lowest zero | [The three largest first zero heights of Dedekind zeta functions](https://yanshaoqwq.github.io/gln-corollaries/papers/largest-dedekind-first-zeros/) |
+| 07 | Dirichlet L-functions, least conductor cutoff, Zhao | [Sharp conductor cutoffs for the lowest Dirichlet zero from height two onwards](https://yanshaoqwq.github.io/gln-corollaries/papers/dirichlet-zero-conductor-cutoffs/) |
+| 08 | Yudin problem, spherical polynomials, positive area | [Local minima of positive area on a sphere](https://yanshaoqwq.github.io/gln-corollaries/papers/yudin-spherical-caps/) |
+| 09 | Gegenbauer weights, ultraspherical weight, Jacobi polynomials | [The smallest positive set for ultraspherical weights](https://yanshaoqwq.github.io/gln-corollaries/papers/ultraspherical-positive-sets/) |
+| 10 | bandlimited functions, Bessel zeros, exponential type | [The length of a positive set for power weights](https://yanshaoqwq.github.io/gln-corollaries/papers/bandlimited-positive-set-length/) |
+| 11 | fifth moment problem, gamma sums, moment space | [Fifth moments of gamma sums can have a gap](https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-fifth-moment-gaps/) |
+| 12 | gamma sum approximation, Gaussian quadratic forms, generalized chi-square | [Compressing gamma sums with exponentially small total variation error](https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-sum-compression/) |
+| 13 | noisy moments, total variation distance, Gaussian quadratic polynomials | [How much do finitely many moments tell us about a Gaussian quadratic polynomial?](https://yanshaoqwq.github.io/gln-corollaries/papers/noisy-moments-gaussian-quadratics/) |
+| 14 | Gaussian quadratic polynomials, noncentral gamma sums, moment matching | [Matching 2N+1 moments with N noncentral gamma terms](https://yanshaoqwq.github.io/gln-corollaries/papers/noncentral-gamma-moment-matching/) |
+
+</details>
+
 Each paper states its arithmetic hypotheses. Where a paper invokes [constantterm/gln at revision 9924a35](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean), the cited statements are assumptions. See [what Lean proves](#reproduce-the-lean-proofs) for the scope of the accompanying modules.
 
 The [cubic field count without a cutoff](MonogenicCubics.md#results) and the [radical limits](RadicalLimits.md#the-arithmetic-hypothesis) assume [ordinary $abc$](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/ABC/Main.lean#L46-L48). The computable thresholds in the second paper use [additional effective statements](RadicalLimits.md#the-arithmetic-hypothesis). We take the cited statements of `openai/math` as hypotheses.
