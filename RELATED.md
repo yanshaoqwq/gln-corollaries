@@ -374,6 +374,23 @@ a sharp lower bound on how far a near-minimizer must move.
 See [§8](BesselLengths.md#8-comparisons) and
 [the verification record](BesselLengthsVerification.md).
 
+## Positive area on a sphere
+
+[Deikalova (2006)](https://elar.urfu.ru/handle/10995/24601)
+gives the order in the degree for both the unrestricted and
+the zonal problem. For the one-dimensional weighted problem,
+[Tikhanovtseva (2010)](https://www.mathnet.ru/eng/timm664)
+already obtained asymmetric exterior intervals in degree two.
+[Ismoilov, Corollary 5](https://arxiv.org/pdf/2606.02299v1#page=8)
+gives single-cap upper bounds in all degrees.
+[The local classification](SphericalCaps.md) tests zonal candidates
+against all spherical perturbations of the allowed degree.
+For even degrees on $S^d$ with $d>2$ it gives a strict improvement,
+a unique optimal pair in the proposed family, and the first
+correction to the area gain. See
+[§7](SphericalCaps.md#7-comparison-with-earlier-results)
+and the [verification record](SphericalCapsVerification.md).
+
 ## Search scope and limitations
 
 The discriminant comparison uses the four arXiv versions cited above. The dates are version dates. It does not survey all results on discriminant multiplicities or the special case of quintic fields.

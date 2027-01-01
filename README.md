@@ -468,6 +468,20 @@ of an explicit profile in weighted $L^1$.
 See the [verification record](BesselLengthsVerification.md),
 [Lean proofs](BesselLengths.lean) and [numerical tests](BesselLengthsChecks.py).
 
+## Which spherical caps minimize positive area locally?
+
+A mean-zero polynomial on $S^d$ can have a very small positive
+set. [The classification](SphericalCaps.md) finds all axially
+symmetric local minima under arbitrary perturbations of degree
+at most $k$, for $d\ge2$. There is one orbit. Odd degrees give
+a single cap, as do even degrees on $S^2$. For $d>2$ and
+$k=2n$ two unequal opposite caps improve the single-cap bound
+by order $n^{-d-2d/(d-2)}$ at fixed $d$. The excess area
+controls squared distance to the orbit locally. The global
+minimum among all polynomials remains open.
+See the [verification record](SphericalCapsVerification.md),
+[Lean proofs](SphericalCaps.lean) and [numerical tests](SphericalCapsChecks.py).
+
 ## Further results and complete proofs
 
 | Result | Written proof | Lean verification |
