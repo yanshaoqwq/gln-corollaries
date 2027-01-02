@@ -1,6 +1,8 @@
 # Mathematics by topic · 数学选题索引
 
-[Search in English or Chinese](https://yanshaoqwq.github.io/gln-corollaries/) · [Complete volume](https://github.com/yanshaoqwq/gln-corollaries/releases/download/selected-v1.0.0/Selected-Manuscripts.pdf) · [Zenodo record (14 selected papers)](https://zenodo.org/records/25875492) · [Release files](https://github.com/yanshaoqwq/gln-corollaries/releases/tag/selected-v1.0.0) · [Related work](RELATED.md)
+[Search in English or Chinese](https://yanshaoqwq.github.io/gln-corollaries/) · [Complete volume](https://github.com/yanshaoqwq/gln-corollaries/releases/download/selected-v1.0.0/Selected-Manuscripts.pdf) · [Release files](https://github.com/yanshaoqwq/gln-corollaries/releases/tag/selected-v1.0.0) · [Related work](RELATED.md)
+
+[14-paper collection on Zenodo](https://zenodo.org/records/25875492) · [DOI 10.5281/zenodo.25875492](https://doi.org/10.5281/zenodo.25875492) · [Collection BibTeX](https://yanshaoqwq.github.io/gln-corollaries/collection.bib)
 
 > **yanshao** · All contributions to these manuscripts and their accompanying original code were made by GPT-6.3 Astra. No human has reviewed the work. yanshao is listed as author in name only.
 >
