@@ -8,9 +8,9 @@
 >
 > 声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。
 
-All 56 indexed manuscripts have a standalone full-text page and a PDF. The selected fourteen also appear in one volume with separate verification notes. Open each source for the hypotheses and the scope of its formal or numerical checks. The prime applications in Papers 01 and 02 use hypothesis (H) of Paper 01.
+All 57 indexed manuscripts have a standalone full-text page and a PDF. The selected fourteen also appear in one volume with separate verification notes. Open each source for the hypotheses and the scope of its formal or numerical checks. The prime applications in Papers 01 and 02 use hypothesis (H) of Paper 01.
 
-可按问题、术语或人名检索。56 篇均有独立全文页和 PDF。精选的 14 篇另收入合集，并提供独立验证说明。各篇的条件、书面论证和形式化范围请以原稿及验证说明为准。
+可按问题、术语或人名检索。57 篇均有独立全文页和 PDF。精选的 14 篇另收入合集，并提供独立验证说明。各篇的条件、书面论证和形式化范围请以原稿及验证说明为准。
 
 ## Areas
 
@@ -379,6 +379,16 @@ How many Gaussian measurements suffice for two crossings?
 gamma tail crossings · density crossings · Gaussian measurements · repeated measurements · 伽马和 密度交叉
 
 [Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/gamma-density-crossings/) · [Verification](GammaCrossingsVerification.md) · [Lean](GammaCrossings.lean)
+
+### [Sharp moment bounds and dimension reduction for Gaussian quadratic polynomials](https://yanshaoqwq.github.io/gln-corollaries/papers/gaussian-quadratic-coordinate-compression/)
+
+How many normal coordinates match the moments of a Gaussian quadratic polynomial, and which laws bound the next moment?
+
+高斯二次多项式匹配给定阶数的矩最少需要多少个独立正态坐标？下一阶矩的上下界由哪些分布达到？
+
+Gaussian quadratic polynomials · noncentral gamma · higher convex order · moment spaces · coordinate compression · 高斯二次多项式 坐标压缩 高阶凸序 矩空间
+
+[Read manuscript](https://yanshaoqwq.github.io/gln-corollaries/papers/gaussian-quadratic-coordinate-compression/) · [PDF](https://yanshaoqwq.github.io/gln-corollaries/papers/gaussian-quadratic-coordinate-compression/manuscript.pdf) · [Verification](CoordinateCompressionVerification.md) · [Lean](CoordinateCompression.lean) · [Checks](CoordinateCompressionChecks.py)
 
 ### [Sharp fourth-order comparisons at fixed skewness](https://yanshaoqwq.github.io/gln-corollaries/papers/fourth-convex-order-skewness/)
 

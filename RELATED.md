@@ -509,6 +509,20 @@ trigonometric moment matrices for Gaussian mixtures in
 The [verification record](GammaCompressionVerification.md)
 details the different constraints, metrics and proofs.
 
+## Gaussian coordinate count and higher convex order
+
+[The coordinate paper](CoordinateCompression.md) counts independent
+normals with multiplicity. [The previous bound](NoncentralCompression.md)
+counts distinct scales. The new sign count controls the actual
+coordinate count and also gives extremal laws for all orders.
+[Pang, Theorem 2.1](https://arxiv.org/abs/2609.05914v1) gives a
+fourth-order gamma envelope for Gaussian quadratic forms.
+[Fourth-order comparisons](GammaOrder.md) treat skewness with
+linear terms and a shape floor. For higher orders the new extremizers
+stay within the fixed shape class. The next moment fills an interval,
+whereas [central sums with variable shapes](GammaFifth.md) can have
+a gap. See the [verification record](CoordinateCompressionVerification.md).
+
 ## Exact fitting with noncentral parameters
 
 [Noncentral compression](NoncentralCompression.md) matches

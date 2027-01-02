@@ -1,6 +1,6 @@
 # Cubic fields, radicals, Frobenius traces, automorphic spectra and values of $L$-functions
 
-**[Find a manuscript by topic · 中英文选题检索](https://yanshaoqwq.github.io/gln-corollaries/)** · [All 56 questions](TOPICS.md) · [Problem sources](https://yanshaoqwq.github.io/gln-corollaries/problems/) · [14 selected papers in one PDF](https://github.com/yanshaoqwq/gln-corollaries/releases/download/selected-v1.0.0/Selected-Manuscripts.pdf)
+**[Find a manuscript by topic · 中英文选题检索](https://yanshaoqwq.github.io/gln-corollaries/)** · [All 57 questions](TOPICS.md) · [Problem sources](https://yanshaoqwq.github.io/gln-corollaries/problems/) · [14 selected papers in one PDF](https://github.com/yanshaoqwq/gln-corollaries/releases/download/selected-v1.0.0/Selected-Manuscripts.pdf)
 
 [14-paper collection on Zenodo](https://zenodo.org/records/25875492) · [DOI 10.5281/zenodo.25875492](https://doi.org/10.5281/zenodo.25875492) · [Collection BibTeX](https://yanshaoqwq.github.io/gln-corollaries/collection.bib)
 
@@ -636,6 +636,21 @@ from a fixed frequency interval. The results cover signed
 noncentral gamma sums with a shape floor.
 See the [verification record](GammaStabilityVerification.md),
 [Lean proofs](GammaStability.lean) and [finite checks](GammaStabilityChecks.py).
+
+## How many Gaussian coordinates match the first moments?
+
+[Sharp moment bounds and dimension reduction](https://yanshaoqwq.github.io/gln-corollaries/papers/gaussian-quadratic-coordinate-compression/) give a unique
+law on $N$ normal coordinates matching a centered Gaussian quadratic
+polynomial through degree $2N+1$. A linear term is allowed. This law
+minimizes the next moment, while $N+1$ coordinates give the maximum
+and every intermediate value. Both bounds hold in higher convex order.
+The paper gives the odd-order analogues and the exact condition on
+allowed input shapes for a common fitted gamma shape.
+
+See the [manuscript](CoordinateCompression.md),
+[verification record](CoordinateCompressionVerification.md),
+[Lean proofs](CoordinateCompression.lean) and
+[exact checks](CoordinateCompressionChecks.py).
 
 ## How many moments can a noncentral fit match exactly?
 
