@@ -5,8 +5,17 @@
   "disclosure_zh": "声明：均由gpt6.3astra贡献，未经人工审核，作者仅挂名。",
   "selected_collection": {
     "@type": "Collection",
-    "name": "Frobenius angles and Tate classes, low zeros, positive sets, and Gaussian quadratic forms",
-    "url": "https://github.com/yanshaoqwq/gln-corollaries/releases/tag/selected-v1.0.0"
+    "@id": "https://doi.org/10.5281/zenodo.25875492",
+    "name": "Frobenius angles and Tate classes, low zeros, positive sets, and Gaussian quadratic forms — Fourteen mathematical manuscripts with computational checks",
+    "author": {
+      "@type": "Person",
+      "name": "yanshao"
+    },
+    "url": "https://zenodo.org/records/25875492",
+    "identifier": "https://doi.org/10.5281/zenodo.25875492",
+    "version": "selected-v1.0.0",
+    "datePublished": "2027-01-01",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
   },
   "problems": "https://yanshaoqwq.github.io/gln-corollaries/problems/",
   "papers": [
