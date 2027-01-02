@@ -2063,6 +2063,55 @@
         "2609.05914v1",
         "2005.00905v2"
       ]
+    },
+    {
+      "title": "Sharp moment bounds and dimension reduction for Gaussian quadratic polynomials",
+      "question": "How many normal coordinates match the moments of a Gaussian quadratic polynomial, and which laws bound the next moment?",
+      "question_zh": "高斯二次多项式匹配给定阶数的矩最少需要多少个独立正态坐标？下一阶矩的上下界由哪些分布达到？",
+      "area": "Probability",
+      "keywords": [
+        "Gaussian quadratic polynomials",
+        "noncentral gamma",
+        "higher convex order",
+        "moment spaces",
+        "coordinate compression",
+        "moment matching",
+        "Gaussian quadratic forms",
+        "dimension reduction",
+        "noncentral chi-square",
+        "Zolotarev distance",
+        "sixth moment",
+        "高斯二次多项式 坐标压缩 高阶凸序 矩空间 矩匹配 降维 非中心卡方 第六阶矩 独立正态坐标 矩压缩"
+      ],
+      "url": "https://yanshaoqwq.github.io/gln-corollaries/papers/gaussian-quadratic-coordinate-compression/",
+      "source": "https://github.com/yanshaoqwq/gln-corollaries/blob/657abebb6226c581dfdbbb27b042fd4a396d3188/CoordinateCompression.md",
+      "selected": false,
+      "date": "2027-01-02",
+      "pdf": "https://yanshaoqwq.github.io/gln-corollaries/papers/gaussian-quadratic-coordinate-compression/manuscript.pdf",
+      "bibtex": "https://yanshaoqwq.github.io/gln-corollaries/papers/gaussian-quadratic-coordinate-compression/citation.bib",
+      "verification": "https://github.com/yanshaoqwq/gln-corollaries/blob/657abebb6226c581dfdbbb27b042fd4a396d3188/CoordinateCompressionVerification.md",
+      "abstract": "A centered Gaussian quadratic polynomial admits a unique law on at most N independent normal coordinates with matching moments through degree 2N+1. This law minimizes the next moment. The maximum and all intermediate values are attainable in N+1 coordinates. The manuscript gives bounds in higher convex order, describes the boundary of each moment space and determines which gamma shapes allow a uniform fit.",
+      "related_questions": [
+        {
+          "label": "Ahmed et al. · Moment matching in Appendix F, F12–F13",
+          "kind": "Related methods",
+          "url": "https://arxiv.org/abs/2612.44912v1",
+          "note": "The survey discusses chi-square approximations and gamma mixtures. Here the approximating law is a sum of independent one-coordinate quadratic polynomials. The dimension counts each independent normal, including those with repeated eigenvalues."
+        },
+        {
+          "label": "Pang · Gamma envelope, Theorem 2.1",
+          "kind": "Related comparison",
+          "url": "https://arxiv.org/abs/2609.05914v1",
+          "note": "Pang compares a Gaussian quadratic form with a gamma difference at matched first three moments. This manuscript allows a linear term and gives both extremizers at each moment order in the fixed-shape class."
+        }
+      ],
+      "cited_identifiers": [
+        "2612.44912v1",
+        "2609.05914v1",
+        "1306.4872v1",
+        "2303.09512v2",
+        "2610.19233v2"
+      ]
     }
   ]
 }
